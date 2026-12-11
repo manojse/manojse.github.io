@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate TDS deduction for salary, interest, rent, and professional payments. TDS calculator with rates and exemption limits.">
+    <title>TDS Calculator - Tax Deducted at Source Calculator | Skrollmates</title>
+    <link rel="canonical" href="https://skrollmates.com/calculators/tax/tds-calculator.html">
+    <meta property="og:title" content="TDS Calculator - Tax Deducted at Source Calculator">
+    <meta property="og:description" content="Calculate TDS deduction for different income types with rates and exemption limits.">
+    <meta property="og:url" content="https://skrollmates.com/calculators/tax/tds-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="robots" content="index, follow">
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <link rel="stylesheet" href="/assets/css/calculator.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TDS Calculator",
+        "description": "Calculate Tax Deducted at Source for different income types",
+        "url": "https://skrollmates.com/calculators/tax/tds-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+    <style>
+        /* Page-specific styles (shared calculator styles live in /assets/css/calculator.css) */
+        .tds-rates-table {
+            width: 100%;
+            background: white;
+            border-radius: 8px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .tds-rates-table h4 {
+            background: #0f766e;
+            color: white;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .exemption-info {
+            background: #f0fdf4;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #16a34a;
+        }
+
+        .exemption-info h4 {
+            margin-top: 0;
+            color: #15803d;
+        }
+
+        .certificate-section {
+            background: #fffbeb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #d97706;
+        }
+
+        .certificate-section h4 {
+            margin-top: 0;
+            color: #e65100;
+        }
+
+        .threshold-info {
+            background: #f0fdfa;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-size: 14px;
+            color: #4a148c;
+        }
+    </style>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false" data-current="true">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html" aria-current="page">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main" class="calculator-container">
+        <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#tax">Tax &amp; Salary</a></li><li aria-current="page">TDS Calculator</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Tax & Salary", "item": "https://skrollmates.com/calculators/#tax"}, {"@type": "ListItem", "position": 4, "name": "TDS Calculator", "item": "https://skrollmates.com/calculators/tax/tds-calculator.html"}]}</script>
+        <!-- breadcrumb:end -->
+        <h1>TDS Calculator</h1>
+        <p>Calculate Tax Deducted at Source for different types of income including salary, interest, rent, and professional payments.</p>
+        
+        <div class="calc-grid">
+            <div class="inputs-section">
+                <div class="input-group">
+                    <label class="input-label" for="incomeType">Income Type</label>
+                    <select id="incomeType" class="select-field">
+                        <option value="salary">Salary (Section 192)</option>
+                        <option value="interest" selected>Interest on Securities (Section 193)</option>
+                        <option value="interest-others">Interest - Others (Section 194A)</option>
+                        <option value="rent">Rent (Section 194I)</option>
+                        <option value="professional">Professional/Technical Services (Section 194J)</option>
+                        <option value="commission">Commission/Brokerage (Section 194H)</option>
+                        <option value="contractor">Contractor (Section 194C)</option>
+                        <option value="fd">Fixed Deposit Interest (Section 194A)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" class="input-field" value="100000" min="0" step="1000">
+                    <div class="threshold-info" id="thresholdInfo">
+                        TDS applicable if amount > ₹40,000 per year
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="payeeType">Payee Type</label>
+                    <select id="payeeType" class="select-field">
+                        <option value="individual">Individual/HUF</option>
+                        <option value="company">Company</option>
+                        <option value="firm">Partnership Firm</option>
+                        <option value="other">Other Entity</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="panStatus">PAN Status</label>
+                    <select id="panStatus" class="select-field">
+                        <option value="available" selected>PAN Available</option>
+                        <option value="not-available">PAN Not Available</option>
+                    </select>
+                </div>
+                
+                <div class="certificate-section">
+                    <h4>Lower/NIL TDS Certificate</h4>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="hasLowerTDS">
+                        <label for="hasLowerTDS">I have Lower/NIL TDS Certificate</label>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label class="input-label" for="certificateRate">Certificate Rate (%)</label>
+                        <input type="number" id="certificateRate" class="input-field" value="0" min="0" max="30" step="0.1" disabled>
+                    </div>
+                </div>
+                
+                <button onclick="calculateTDS()" class="calc-btn">Calculate TDS</button>
+                <button onclick="printResults()" class="print-btn">Print Results</button>
+                
+                <div class="exemption-info">
+                    <h4>Key Points</h4>
+                    <ul style="margin: 0; padding-left: 20px;">
+                        <li>TDS rates vary by income type and payee category</li>
+                        <li>Higher rates apply if PAN is not provided</li>
+                        <li>Thresholds determine when TDS is applicable</li>
+                        <li>Lower/NIL TDS certificates can reduce deduction</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div class="results-panel">
+                    <h3 style="margin-top: 0; margin-bottom: 25px;">TDS Calculation</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Gross Amount:</span>
+                        <span class="result-value" id="grossAmount">₹1,00,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">TDS Rate:</span>
+                        <span class="result-value" id="tdsRate">10.0%</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">TDS Amount:</span>
+                        <span class="result-value" id="tdsAmount">₹10,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Net Amount Receivable:</span>
+                        <span class="result-value" id="netAmount">₹90,000</span>
+                    </div>
+                    
+                    <div class="result-item" style="border-bottom: none;">
+                        <span class="result-label">TDS Applicable:</span>
+                        <span class="result-value" id="tdsApplicable">Yes</span>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="tdsChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="breakdown-card">
+                    <h4>TDS Breakdown</h4>
+                    <div class="breakdown-item">
+                        <span>Income Type:</span>
+                        <span id="incomeTypeDisplay">Interest on Securities</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Threshold Limit:</span>
+                        <span id="thresholdLimit">₹40,000</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Standard Rate:</span>
+                        <span id="standardRate">10.0%</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Applied Rate:</span>
+                        <span id="appliedRate">10.0%</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Net Payable:</span>
+                        <span id="netPayable">₹90,000</span>
+                    </div>
+                </div>
+                
+                <div class="tds-rates-table">
+                    <h4>TDS Rates Reference</h4>
+                    <div class="rates-body">
+                        <table class="rates-table">
+                            <thead>
+                                <tr>
+                                    <th>Income Type</th>
+                                    <th>Section</th>
+                                    <th>Rate</th>
+                                    <th>Threshold</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr onclick="setIncomeType('salary')">
+                                    <td>Salary</td>
+                                    <td>192</td>
+                                    <td><span class="rate-badge">As per slab</span></td>
+                                    <td>₹2.5L</td>
+                                </tr>
+                                <tr onclick="setIncomeType('interest')">
+                                    <td>Interest on Securities</td>
+                                    <td>193</td>
+                                    <td><span class="rate-badge">10%</span></td>
+                                    <td>₹40K</td>
+                                </tr>
+                                <tr onclick="setIncomeType('interest-others')">
+                                    <td>Interest - Others</td>
+                                    <td>194A</td>
+                                    <td><span class="rate-badge">10%</span></td>
+                                    <td>₹40K</td>
+                                </tr>
+                                <tr onclick="setIncomeType('rent')">
+                                    <td>Rent</td>
+                                    <td>194I</td>
+                                    <td><span class="rate-badge">10%</span></td>
+                                    <td>₹2.4L</td>
+                                </tr>
+                                <tr onclick="setIncomeType('professional')">
+                                    <td>Professional Services</td>
+                                    <td>194J</td>
+                                    <td><span class="rate-badge">10%</span></td>
+                                    <td>₹30K</td>
+                                </tr>
+                                <tr onclick="setIncomeType('commission')">
+                                    <td>Commission</td>
+                                    <td>194H</td>
+                                    <td><span class="rate-badge">5%</span></td>
+                                    <td>₹15K</td>
+                                </tr>
+                                <tr onclick="setIncomeType('contractor')">
+                                    <td>Contractor Payment</td>
+                                    <td>194C</td>
+                                    <td><span class="rate-badge">1%/2%</span></td>
+                                    <td>₹30K</td>
+                                </tr>
+                                <tr onclick="setIncomeType('fd')">
+                                    <td>FD Interest</td>
+                                    <td>194A</td>
+                                    <td><span class="rate-badge">10%</span></td>
+                                    <td>₹40K</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let chartInstance = null;
+        
+        const tdsRates = {
+            'salary': { rate: 0, threshold: 250000, section: '192', name: 'Salary' },
+            'interest': { rate: 10, threshold: 40000, section: '193', name: 'Interest on Securities' },
+            'interest-others': { rate: 10, threshold: 40000, section: '194A', name: 'Interest - Others' },
+            'rent': { rate: 10, threshold: 240000, section: '194I', name: 'Rent' },
+            'professional': { rate: 10, threshold: 30000, section: '194J', name: 'Professional/Technical Services' },
+            'commission': { rate: 5, threshold: 15000, section: '194H', name: 'Commission/Brokerage' },
+            'contractor': { rate: 1, threshold: 30000, section: '194C', name: 'Contractor Payment' },
+            'fd': { rate: 10, threshold: 40000, section: '194A', name: 'Fixed Deposit Interest' }
+        };
+        
+        function calculateTDS() {
+            const incomeType = document.getElementById('incomeType').value;
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const payeeType = document.getElementById('payeeType').value;
+            const panStatus = document.getElementById('panStatus').value;
+            const hasLowerTDS = document.getElementById('hasLowerTDS').checked;
+            const certificateRate = parseFloat(document.getElementById('certificateRate').value) || 0;
+            
+            const rateInfo = tdsRates[incomeType];
+            let tdsRate = rateInfo.rate;
+            let threshold = rateInfo.threshold;
+            
+            // Adjust rates based on payee type and conditions
+            if (incomeType === 'contractor' && payeeType === 'company') {
+                tdsRate = 2; // 2% for companies
+            }
+            
+            // Higher rate if PAN not available (20% or existing rate + 20%, whichever is higher)
+            if (panStatus === 'not-available') {
+                tdsRate = Math.max(20, tdsRate + 20);
+            }
+            
+            // Apply certificate rate if available
+            if (hasLowerTDS) {
+                tdsRate = certificateRate;
+            }
+            
+            // Check if TDS is applicable
+            const isTDSApplicable = amount >= threshold;
+            const tdsAmount = isTDSApplicable ? (amount * tdsRate / 100) : 0;
+            const netAmount = amount - tdsAmount;
+            
+            // Update display
+            document.getElementById('grossAmount').textContent = '₹' + amount.toLocaleString('en-IN');
+            document.getElementById('tdsRate').textContent = tdsRate.toFixed(1) + '%';
+            document.getElementById('tdsAmount').textContent = '₹' + Math.round(tdsAmount).toLocaleString('en-IN');
+            document.getElementById('netAmount').textContent = '₹' + Math.round(netAmount).toLocaleString('en-IN');
+            document.getElementById('tdsApplicable').textContent = isTDSApplicable ? 'Yes' : 'No';
+            
+            // Update breakdown
+            document.getElementById('incomeTypeDisplay').textContent = rateInfo.name;
+            document.getElementById('thresholdLimit').textContent = '₹' + threshold.toLocaleString('en-IN');
+            document.getElementById('standardRate').textContent = rateInfo.rate.toFixed(1) + '%';
+            document.getElementById('appliedRate').textContent = tdsRate.toFixed(1) + '%';
+            document.getElementById('netPayable').textContent = '₹' + Math.round(netAmount).toLocaleString('en-IN');
+            
+            // Update threshold info
+            updateThresholdInfo(incomeType, threshold);
+            
+            // Update chart
+            updateChart(netAmount, tdsAmount);
+        }
+        
+        function updateThresholdInfo(incomeType, threshold) {
+            const thresholdInfo = document.getElementById('thresholdInfo');
+            const rateInfo = tdsRates[incomeType];
+            
+            if (incomeType === 'salary') {
+                thresholdInfo.textContent = 'TDS as per income tax slabs';
+            } else {
+                thresholdInfo.textContent = `TDS applicable if amount > ₹${threshold.toLocaleString('en-IN')} per year`;
+            }
+        }
+        
+        function updateChart(netAmount, tdsAmount) {
+            const ctx = document.getElementById('tdsChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            const data = [];
+            const labels = [];
+            const colors = [];
+            
+            if (netAmount > 0) {
+                labels.push('Net Amount');
+                data.push(Math.round(netAmount));
+                colors.push('#16a34a');
+            }
+            
+            if (tdsAmount > 0) {
+                labels.push('TDS Deducted');
+                data.push(Math.round(tdsAmount));
+                colors.push('#dc2626');
+            }
+            
+            if (data.length === 0) {
+                data.push(1);
+                labels.push('No TDS');
+                colors.push('#e2e8f0');
+            }
+            
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors,
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#0f172a',
+                                padding: 15,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    if (label === 'No TDS') return label;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${label}: ₹${value.toLocaleString('en-IN')} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function setIncomeType(type) {
+            document.getElementById('incomeType').value = type;
+            calculateTDS();
+        }
+        
+        function printResults() {
+            window.print();
+        }
+        
+        // Handle certificate checkbox
+        document.getElementById('hasLowerTDS').addEventListener('change', function() {
+            const certificateRate = document.getElementById('certificateRate');
+            certificateRate.disabled = !this.checked;
+            if (!this.checked) {
+                certificateRate.value = 0;
+            }
+            calculateTDS();
+        });
+        
+        // Calculate on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateTDS();
+            
+            // Auto-calculate on input change
+            ['incomeType', 'amount', 'payeeType', 'panStatus', 'certificateRate'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateTDS);
+                document.getElementById(id).addEventListener('change', calculateTDS);
+            });
+            
+            document.getElementById('hasLowerTDS').addEventListener('change', calculateTDS);
+        });
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

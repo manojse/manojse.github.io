@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Skrollmates — shared calculator styles
+   Used by every calculator except the loan/EMI family (emi-calculator.css).
+   Class names match the existing calculator markup.
+   ========================================================================== */
+
+/* ---------- Page shell ---------- */
+.calculator-container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 32px 20px 24px;
+}
+.calculator-container > h1 { margin-bottom: 8px; }
+.calculator-container > h1 + p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 720px;
+    margin-bottom: 28px;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.inputs-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 28px;
+    min-width: 0;
+}
+
+.results-section {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+    min-width: 0;
+}
+
+/* ---------- Inputs ---------- */
+.input-group { margin-bottom: 20px; }
+
+.input-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.input-field,
+.select-field {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.input-field:hover,
+.select-field:hover { border-color: var(--subtle); }
+.input-field:focus,
+.select-field:focus {
+    outline: none;
+    border-color: var(--brand-500);
+    box-shadow: var(--ring);
+}
+.select-field {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+}
+.input-group small { display: block; margin-top: 6px; color: var(--muted) !important; font-size: 0.825rem; }
+
+.inputs-section input[type="checkbox"],
+.inputs-section input[type="radio"] { accent-color: var(--brand); }
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.checkbox-group input[type="checkbox"] { width: 18px; height: 18px; margin: 0; }
+
+/* Segmented mode switch */
+.calc-mode {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 24px;
+    background: var(--surface-3);
+    border-radius: 12px;
+}
+.mode-button {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.mode-button:hover { color: var(--ink); }
+.mode-button.active { background: var(--surface); color: var(--brand-800); box-shadow: var(--shadow-sm); }
+
+/* ---------- Buttons ---------- */
+.calc-btn,
+.print-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 10px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.calc-btn {
+    border: 1px solid transparent;
+    background: var(--brand);
+    color: #fff;
+    box-shadow: var(--shadow-xs);
+}
+.calc-btn:hover { background: var(--brand-800); }
+.print-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+}
+.print-btn:hover { background: var(--surface-3); }
+
+/* ---------- Results ---------- */
+.results-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background:
+        radial-gradient(600px 240px at 100% 0%, rgba(45, 212, 191, 0.18), transparent 60%),
+        var(--brand-900);
+    color: #fff;
+    box-shadow: var(--shadow-md);
+}
+.results-panel h2,
+.results-panel h3,
+.results-panel h4 { color: #fff; }
+.results-panel > h3:first-child {
+    font-size: 0.8rem !important;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-200) !important;
+    margin-bottom: 16px !important;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+}
+.result-item:last-child { border-bottom: 0; }
+.result-label { color: var(--muted); font-weight: 500; }
+.result-value { font-weight: 700; font-size: 1.1rem; color: var(--ink); text-align: right; }
+
+.results-panel .result-item { border-bottom-color: rgba(255, 255, 255, 0.12); }
+.results-panel .result-label { color: rgba(236, 253, 245, 0.78); }
+.results-panel .result-value { color: #fff; }
+/* Emphasise the final (usually headline) figure */
+.results-panel .result-item.highlight .result-value,
+.results-panel .result-item.total .result-value,
+.results-panel .result-item.final .result-value { color: var(--brand-200); font-size: 1.35rem; }
+
+/* White sub-cards inside the dark panel go back to dark text */
+.results-panel .chart-container,
+.results-panel .breakdown-card,
+.results-panel .breakdown-table,
+.results-panel .year-table,
+.results-panel .info-box,
+.results-panel .tax-breakdown,
+.results-panel .goal-result,
+.results-panel table { color: var(--text); }
+.results-panel .chart-container .result-label,
+.results-panel .breakdown-card .result-label { color: var(--muted); }
+.results-panel .breakdown-card .result-value { color: var(--ink); }
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-top: 20px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.results-panel .chart-container { border-color: transparent; }
+
+/* Comparison panel (e.g. old vs new regime) */
+.comparison-panel {
+    margin-top: 20px;
+    padding: 20px 24px;
+    border-radius: var(--radius-lg);
+    background: var(--brand-50);
+    border: 1px solid var(--brand-100);
+    color: var(--brand-950);
+}
+.comparison-panel h3,
+.comparison-panel h4 { margin-top: 0; color: var(--brand-900); }
+.comparison-panel .result-item { border-bottom-color: var(--brand-100); }
+.comparison-panel .result-item span:last-child { font-weight: 700; color: var(--brand-900); }
+
+/* ---------- Supporting blocks ---------- */
+.breakdown-cards,
+.info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.breakdown-card,
+.info-card,
+.tax-breakdown,
+.bank-rates {
+    margin-top: 20px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--text);
+}
+.breakdown-cards > .breakdown-card,
+.info-cards > .info-card { margin-top: 0; }
+
+.breakdown-card h3,
+.breakdown-card h4,
+.info-card h3,
+.info-card h4,
+.tax-breakdown h3,
+.tax-breakdown h4,
+.bank-rates h3,
+.bank-rates h4 {
+    margin: 0 0 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 1rem;
+}
+.info-card ul { margin: 0; padding-left: 1.2em; }
+.info-card li { margin-bottom: 6px; }
+
+.breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--surface-3);
+    font-variant-numeric: tabular-nums;
+}
+.breakdown-item:last-child {
+    margin: 8px -12px 0;
+    padding: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--brand-50);
+    color: var(--brand-900);
+    font-weight: 700;
+}
+
+.info-box {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: var(--radius);
+    background: var(--brand-50);
+    border: 1px solid var(--brand-100);
+    color: var(--brand-950);
+    font-size: 0.925rem;
+}
+.info-box h3, .info-box h4 { margin-top: 0; color: var(--brand-900); }
+.info-box ul { margin: 8px 0 0; padding-left: 1.2em; }
+
+.rate-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--brand-50);
+    border: 1px solid var(--brand-100);
+    color: var(--brand-800);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* ---------- Tables ---------- */
+.year-table,
+.breakdown-table,
+.rates-table,
+.bank-table,
+.slab-table,
+.milestone-table,
+.trans-table,
+.margin-table {
+    width: 100%;
+    margin-top: 16px;
+    border-collapse: collapse;
+    background: var(--surface);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+.year-table th, .year-table td,
+.breakdown-table th, .breakdown-table td,
+.rates-table th, .rates-table td,
+.bank-table th, .bank-table td,
+.slab-table th, .slab-table td,
+.milestone-table th, .milestone-table td,
+.trans-table th, .trans-table td,
+.margin-table th, .margin-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+.year-table th,
+.breakdown-table th,
+.rates-table th,
+.bank-table th,
+.slab-table th,
+.milestone-table th,
+.trans-table th,
+.margin-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.year-table tbody tr:hover td,
+.rates-table tbody tr:hover td,
+.bank-table tbody tr:hover td { background: var(--surface-2); }
+
+.table-body,
+.rates-body,
+.table-wrapper {
+    max-height: 320px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 16px;
+}
+.table-body > table,
+.rates-body > table,
+.table-wrapper > table { margin-top: 0; }
+div.breakdown-table { overflow-x: auto; border-radius: var(--radius); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .calc-grid { grid-template-columns: 1fr; }
+    .results-section { position: static; }
+}
+
+@media (max-width: 560px) {
+    .calculator-container { padding: 20px 16px 16px; }
+    .inputs-section, .results-panel { padding: 20px; }
+    .calc-mode { grid-template-columns: 1fr 1fr; }
+    .chart-container { height: 240px; padding: 8px; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+    .calc-btn, .print-btn, .calc-mode { display: none !important; }
+    .calculator-container { padding: 0; }
+    .calc-grid { grid-template-columns: 1fr 1fr; }
+    .inputs-section, .results-panel { box-shadow: none; }
+    .results-panel { background: #fff; color: #000; border: 1px solid #ccc; }
+    .results-panel * { color: #000 !important; }
+    .results-section { position: static; }
+}

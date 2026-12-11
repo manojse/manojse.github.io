@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate trading margin requirements for equity, F&O, and commodity trading. Margin calculator with leverage and exposure limits.">
+    <title>Margin Calculator - Trading Margin & Leverage Calculator | Skrollmates</title>
+    <link rel="canonical" href="https://skrollmates.com/calculators/trading/margin-calculator.html">
+    <meta property="og:title" content="Margin Calculator - Trading Margin & Leverage Calculator">
+    <meta property="og:description" content="Calculate trading margin requirements and leverage for different market segments.">
+    <meta property="og:url" content="https://skrollmates.com/calculators/trading/margin-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="robots" content="index, follow">
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <link rel="stylesheet" href="/assets/css/calculator.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Margin Calculator",
+        "description": "Calculate trading margin requirements and leverage for stock trading",
+        "url": "https://skrollmates.com/calculators/trading/margin-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+    <style>
+        /* Page-specific styles (shared calculator styles live in /assets/css/calculator.css) */
+        .segment-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .segment-option {
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .segment-option.active {
+            background: #475569;
+            color: white;
+            border-color: #475569;
+        }
+
+        .segment-option:hover {
+            border-color: #475569;
+        }
+
+        .margin-breakdown {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .margin-breakdown h4 {
+            margin-top: 0;
+            color: #475569;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .breakdown-item.total {
+            background: #f0fdf4;
+            border-left-color: #16a34a;
+            font-weight: 600;
+        }
+
+        .leverage-info {
+            background: #fffbeb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #d97706;
+        }
+
+        .leverage-info h4 {
+            margin-top: 0;
+            color: #e65100;
+        }
+
+        .risk-warning {
+            background: #fef2f2;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #dc2626;
+        }
+
+        .risk-warning h4 {
+            margin-top: 0;
+            color: #c62828;
+        }
+
+        .margin-table {
+            width: 100%;
+            background: white;
+            border-radius: 8px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .margin-table h4 {
+            background: #475569;
+            color: white;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .exposure-display {
+            background: #f0fdfa;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-size: 14px;
+            color: #115e59;
+        }
+
+        @media (max-width: 768px) {
+            .segment-selector {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false" data-current="true">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html" aria-current="page">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main" class="calculator-container">
+        <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#trading">Trading</a></li><li aria-current="page">Margin Calculator</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Trading", "item": "https://skrollmates.com/calculators/#trading"}, {"@type": "ListItem", "position": 4, "name": "Margin Calculator", "item": "https://skrollmates.com/calculators/trading/margin-calculator.html"}]}</script>
+        <!-- breadcrumb:end -->
+        <h1>Margin Calculator</h1>
+        <p>Calculate trading margin requirements and leverage for equity, F&O, and commodity trading with exposure limits.</p>
+        
+        <div class="calc-grid">
+            <div class="inputs-section">
+                <div class="input-group">
+                    <label class="input-label">Trading Segment</label>
+                    <div class="segment-selector">
+                        <div class="segment-option active" onclick="setSegment('equity')">Equity</div>
+                        <div class="segment-option" onclick="setSegment('fno')">F&O</div>
+                        <div class="segment-option" onclick="setSegment('commodity')">Commodity</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="investmentAmount">Investment Amount (₹)</label>
+                    <input type="text" id="investmentAmount" class="input-field" value="1,00,000" placeholder="Enter amount">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="stockPrice">Stock/Contract Price (₹)</label>
+                    <input type="text" id="stockPrice" class="input-field" value="1,500" placeholder="Enter price">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="quantity">Quantity</label>
+                    <input type="number" id="quantity" class="input-field" value="100" min="1" step="1">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="marginPercentage">Margin Requirement (%)</label>
+                    <input type="number" id="marginPercentage" class="input-field" value="20" min="1" max="100" step="0.5">
+                    <div class="exposure-display" id="exposureDisplay">
+                        Leverage: 5x | Max Exposure: ₹5,00,000
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="brokerType">Broker Type</label>
+                    <select id="brokerType" class="select-field">
+                        <option value="discount">Discount Broker</option>
+                        <option value="full-service" selected>Full Service Broker</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="positionType">Position Type</label>
+                    <select id="positionType" class="select-field">
+                        <option value="delivery" selected>Delivery</option>
+                        <option value="intraday">Intraday</option>
+                        <option value="btst">BTST</option>
+                    </select>
+                </div>
+                
+                <button onclick="calculateMargin()" class="calc-btn">Calculate Margin</button>
+                <button onclick="printResults()" class="print-btn">Print Results</button>
+                
+                <div class="leverage-info">
+                    <h4>Leverage Information</h4>
+                    <p><strong>Equity Delivery:</strong> 1:1 (No leverage)</p>
+                    <p><strong>Equity Intraday:</strong> Up to 5x leverage</p>
+                    <p><strong>F&O Trading:</strong> Up to 10x leverage</p>
+                    <p><strong>Commodity:</strong> Up to 20x leverage</p>
+                </div>
+                
+                <div class="risk-warning">
+                    <h4>⚠️ Risk Warning</h4>
+                    <p>Leverage amplifies both profits and losses. Trade with caution and proper risk management.</p>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div class="results-panel">
+                    <h3 style="margin-top: 0; margin-bottom: 25px;">Margin Summary</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Investment Value:</span>
+                        <span class="result-value" id="totalValue">₹1,50,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Required Margin:</span>
+                        <span class="result-value" id="requiredMargin">₹30,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Available Leverage:</span>
+                        <span class="result-value" id="availableLeverage">5x</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Maximum Exposure:</span>
+                        <span class="result-value" id="maxExposure">₹5,00,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Brokerage (Est.):</span>
+                        <span class="result-value" id="brokerageAmount">₹150</span>
+                    </div>
+                    
+                    <div class="result-item" style="border-bottom: none;">
+                        <span class="result-label">Net Required Amount:</span>
+                        <span class="result-value" id="netRequired">₹30,150</span>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="marginChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="margin-breakdown">
+                    <h4>Margin Breakdown</h4>
+                    <div class="breakdown-item">
+                        <span>Initial Margin (SPAN):</span>
+                        <span id="spanMargin">₹25,000</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Exposure Margin:</span>
+                        <span id="exposureMargin">₹4,500</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Additional Charges:</span>
+                        <span id="additionalCharges">₹500</span>
+                    </div>
+                    <div class="breakdown-item total">
+                        <span>Total Margin Required:</span>
+                        <span id="totalMarginRequired">₹30,000</span>
+                    </div>
+                </div>
+                
+                <div class="margin-table">
+                    <h4>Typical Margin Requirements</h4>
+                    <div class="table-body">
+                        <table class="rates-table">
+                            <thead>
+                                <tr>
+                                    <th>Segment</th>
+                                    <th>Position</th>
+                                    <th>Margin</th>
+                                    <th>Leverage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr onclick="setMarginValues('equity', 'delivery', 100)">
+                                    <td>Equity</td>
+                                    <td>Delivery</td>
+                                    <td>100%</td>
+                                    <td>1x</td>
+                                </tr>
+                                <tr onclick="setMarginValues('equity', 'intraday', 20)">
+                                    <td>Equity</td>
+                                    <td>Intraday</td>
+                                    <td>20%</td>
+                                    <td>5x</td>
+                                </tr>
+                                <tr onclick="setMarginValues('equity', 'btst', 40)">
+                                    <td>Equity</td>
+                                    <td>BTST</td>
+                                    <td>40%</td>
+                                    <td>2.5x</td>
+                                </tr>
+                                <tr onclick="setMarginValues('fno', 'futures', 15)">
+                                    <td>F&O</td>
+                                    <td>Futures</td>
+                                    <td>15%</td>
+                                    <td>6.7x</td>
+                                </tr>
+                                <tr onclick="setMarginValues('fno', 'options', 100)">
+                                    <td>F&O</td>
+                                    <td>Options Buy</td>
+                                    <td>100%</td>
+                                    <td>1x</td>
+                                </tr>
+                                <tr onclick="setMarginValues('commodity', 'futures', 5)">
+                                    <td>Commodity</td>
+                                    <td>Futures</td>
+                                    <td>5%</td>
+                                    <td>20x</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let chartInstance = null;
+        let currentSegment = 'equity';
+        
+        // Indian rupee formatter
+        function formatIndianRupee(amount) {
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+        
+        // Format input fields with commas
+        function formatNumberInput(input) {
+            let value = input.value.replace(/[^\d]/g, '');
+            if (value) {
+                input.value = parseInt(value).toLocaleString('en-IN');
+            }
+        }
+        
+        // Parse Indian formatted number
+        function parseIndianNumber(str) {
+            return parseFloat(str.replace(/[₹,]/g, '')) || 0;
+        }
+        
+        function setSegment(segment) {
+            currentSegment = segment;
+            
+            // Update button states
+            document.querySelectorAll('.segment-option').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update default margin based on segment
+            const marginInput = document.getElementById('marginPercentage');
+            if (segment === 'equity') {
+                marginInput.value = 20;
+            } else if (segment === 'fno') {
+                marginInput.value = 15;
+            } else {
+                marginInput.value = 5;
+            }
+            
+            calculateMargin();
+        }
+        
+        function setMarginValues(segment, position, margin) {
+            document.getElementById('marginPercentage').value = margin;
+            calculateMargin();
+        }
+        
+        function calculateMargin() {
+            const investmentAmount = parseIndianNumber(document.getElementById('investmentAmount').value) || 100000;
+            const stockPrice = parseIndianNumber(document.getElementById('stockPrice').value) || 1500;
+            const quantity = parseInt(document.getElementById('quantity').value) || 100;
+            const marginPercentage = parseFloat(document.getElementById('marginPercentage').value) || 20;
+            const brokerType = document.getElementById('brokerType').value;
+            const positionType = document.getElementById('positionType').value;
+            
+            const totalValue = stockPrice * quantity;
+            const requiredMargin = totalValue * (marginPercentage / 100);
+            const leverage = 100 / marginPercentage;
+            const maxExposure = investmentAmount * leverage;
+            
+            // Calculate brokerage
+            let brokerageRate = 0.0025; // 0.25% for full service
+            if (brokerType === 'discount') {
+                brokerageRate = positionType === 'delivery' ? 0 : 0.0003; // Flat fee for discount brokers
+            }
+            
+            const brokerageAmount = totalValue * brokerageRate;
+            const netRequired = requiredMargin + brokerageAmount;
+            
+            // Margin breakdown
+            const spanMargin = requiredMargin * 0.8; // 80% SPAN margin
+            const exposureMargin = requiredMargin * 0.15; // 15% exposure margin
+            const additionalCharges = requiredMargin * 0.05; // 5% additional charges
+            
+            // Update display
+            document.getElementById('totalValue').textContent = formatIndianRupee(totalValue);
+            document.getElementById('requiredMargin').textContent = formatIndianRupee(requiredMargin);
+            document.getElementById('availableLeverage').textContent = leverage.toFixed(1) + 'x';
+            document.getElementById('maxExposure').textContent = formatIndianRupee(maxExposure);
+            document.getElementById('brokerageAmount').textContent = formatIndianRupee(brokerageAmount);
+            document.getElementById('netRequired').textContent = formatIndianRupee(netRequired);
+            
+            // Update breakdown
+            document.getElementById('spanMargin').textContent = formatIndianRupee(spanMargin);
+            document.getElementById('exposureMargin').textContent = formatIndianRupee(exposureMargin);
+            document.getElementById('additionalCharges').textContent = formatIndianRupee(additionalCharges);
+            document.getElementById('totalMarginRequired').textContent = formatIndianRupee(requiredMargin);
+            
+            // Update exposure display
+            document.getElementById('exposureDisplay').textContent = 
+                `Leverage: ${leverage.toFixed(1)}x | Max Exposure: ${formatIndianRupee(maxExposure)}`;
+            
+            // Update chart
+            updateChart(investmentAmount, requiredMargin, maxExposure - investmentAmount);
+        }
+        
+        function updateChart(investment, margin, leverageAmount) {
+            const ctx = document.getElementById('marginChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Your Investment', 'Required Margin', 'Additional Exposure'],
+                    datasets: [{
+                        data: [Math.round(investment), Math.round(margin), Math.round(leverageAmount)],
+                        backgroundColor: ['#475569', '#16a34a', '#d97706'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#0f172a',
+                                padding: 15,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    return `${label}: ${formatIndianRupee(value)}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function printResults() {
+            window.print();
+        }
+        
+        // Add event listeners for input formatting
+        document.addEventListener('DOMContentLoaded', function() {
+            // Format number inputs
+            ['investmentAmount', 'stockPrice'].forEach(id => {
+                const input = document.getElementById(id);
+                input.addEventListener('input', function() {
+                    formatNumberInput(this);
+                    calculateMargin();
+                });
+                input.addEventListener('blur', function() {
+                    formatNumberInput(this);
+                    calculateMargin();
+                });
+            });
+            
+            // Auto-calculate on other input changes
+            ['quantity', 'marginPercentage', 'brokerType', 'positionType'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateMargin);
+                document.getElementById(id).addEventListener('change', calculateMargin);
+            });
+            
+            calculateMargin();
+        });
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
