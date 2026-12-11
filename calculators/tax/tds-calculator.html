@@ -192,12 +192,13 @@
                     <select id="incomeType" class="select-field">
                         <option value="salary">Salary (Section 192)</option>
                         <option value="interest" selected>Interest on Securities (Section 193)</option>
-                        <option value="interest-others">Interest - Others (Section 194A)</option>
+                        <option value="interest-others">Interest - Others, non-bank (Section 194A)</option>
                         <option value="rent">Rent (Section 194I)</option>
                         <option value="professional">Professional/Technical Services (Section 194J)</option>
                         <option value="commission">Commission/Brokerage (Section 194H)</option>
                         <option value="contractor">Contractor (Section 194C)</option>
-                        <option value="fd">Fixed Deposit Interest (Section 194A)</option>
+                        <option value="fd">Bank / FD Interest (Section 194A)</option>
+                        <option value="fd-senior">Bank / FD Interest – Senior Citizen (Section 194A)</option>
                     </select>
                 </div>
                 
@@ -205,7 +206,7 @@
                     <label class="input-label" for="amount">Amount (₹)</label>
                     <input type="number" id="amount" class="input-field" value="100000" min="0" step="1000">
                     <div class="threshold-info" id="thresholdInfo">
-                        TDS applicable if amount > ₹40,000 per year
+                        TDS applicable if amount > ₹10,000 per year
                     </div>
                 </div>
                 
@@ -295,7 +296,7 @@
                     </div>
                     <div class="breakdown-item">
                         <span>Threshold Limit:</span>
-                        <span id="thresholdLimit">₹40,000</span>
+                        <span id="thresholdLimit">₹10,000</span>
                     </div>
                     <div class="breakdown-item">
                         <span>Standard Rate:</span>
@@ -328,52 +329,59 @@
                                     <td>Salary</td>
                                     <td>192</td>
                                     <td><span class="rate-badge">As per slab</span></td>
-                                    <td>₹2.5L</td>
+                                    <td>No tax up to ₹12.75L*</td>
                                 </tr>
                                 <tr onclick="setIncomeType('interest')">
                                     <td>Interest on Securities</td>
                                     <td>193</td>
                                     <td><span class="rate-badge">10%</span></td>
-                                    <td>₹40K</td>
+                                    <td>₹10K</td>
                                 </tr>
                                 <tr onclick="setIncomeType('interest-others')">
-                                    <td>Interest - Others</td>
+                                    <td>Interest - Others (non-bank)</td>
                                     <td>194A</td>
                                     <td><span class="rate-badge">10%</span></td>
-                                    <td>₹40K</td>
+                                    <td>₹10K</td>
                                 </tr>
                                 <tr onclick="setIncomeType('rent')">
-                                    <td>Rent</td>
+                                    <td>Rent (land/building)</td>
                                     <td>194I</td>
                                     <td><span class="rate-badge">10%</span></td>
-                                    <td>₹2.4L</td>
+                                    <td>₹50K/month</td>
                                 </tr>
                                 <tr onclick="setIncomeType('professional')">
                                     <td>Professional Services</td>
                                     <td>194J</td>
-                                    <td><span class="rate-badge">10%</span></td>
-                                    <td>₹30K</td>
+                                    <td><span class="rate-badge">10% (2% technical)</span></td>
+                                    <td>₹50K</td>
                                 </tr>
                                 <tr onclick="setIncomeType('commission')">
                                     <td>Commission</td>
                                     <td>194H</td>
-                                    <td><span class="rate-badge">5%</span></td>
-                                    <td>₹15K</td>
+                                    <td><span class="rate-badge">2%</span></td>
+                                    <td>₹20K</td>
                                 </tr>
                                 <tr onclick="setIncomeType('contractor')">
                                     <td>Contractor Payment</td>
                                     <td>194C</td>
-                                    <td><span class="rate-badge">1%/2%</span></td>
-                                    <td>₹30K</td>
+                                    <td><span class="rate-badge">1% / 2%</span></td>
+                                    <td>₹30K (₹1L/yr aggregate)</td>
                                 </tr>
                                 <tr onclick="setIncomeType('fd')">
-                                    <td>FD Interest</td>
+                                    <td>Bank / FD Interest</td>
                                     <td>194A</td>
                                     <td><span class="rate-badge">10%</span></td>
-                                    <td>₹40K</td>
+                                    <td>₹50K</td>
+                                </tr>
+                                <tr onclick="setIncomeType('fd-senior')">
+                                    <td>Bank / FD Interest (Senior)</td>
+                                    <td>194A</td>
+                                    <td><span class="rate-badge">10%</span></td>
+                                    <td>₹1L</td>
                                 </tr>
                             </tbody>
                         </table>
+                        <p style="font-size:.85rem;color:#64748b;margin-top:.75rem">Thresholds and rates as amended from 1 April 2025, carried into section 393 of the Income-tax Act, 2025 for Tax Year 2026-27. *Salary TDS is estimated under the new regime with the ₹75,000 standard deduction. Without a PAN, TDS is the higher of 20% or twice the normal rate.</p>
                     </div>
                 </div>
             </div>
@@ -454,18 +462,21 @@
     <!-- site-footer:end -->
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/assets/js/india-tax.js"></script>
     <script>
         let chartInstance = null;
         
+        // Thresholds and rates as amended by the Finance Act 2025 (from 1 April 2025)
         const tdsRates = {
-            'salary': { rate: 0, threshold: 250000, section: '192', name: 'Salary' },
-            'interest': { rate: 10, threshold: 40000, section: '193', name: 'Interest on Securities' },
-            'interest-others': { rate: 10, threshold: 40000, section: '194A', name: 'Interest - Others' },
-            'rent': { rate: 10, threshold: 240000, section: '194I', name: 'Rent' },
-            'professional': { rate: 10, threshold: 30000, section: '194J', name: 'Professional/Technical Services' },
-            'commission': { rate: 5, threshold: 15000, section: '194H', name: 'Commission/Brokerage' },
+            'salary': { rate: 0, threshold: 0, section: '192', name: 'Salary' },
+            'interest': { rate: 10, threshold: 10000, section: '193', name: 'Interest on Securities' },
+            'interest-others': { rate: 10, threshold: 10000, section: '194A', name: 'Interest - Others (non-bank)' },
+            'rent': { rate: 10, threshold: 600000, section: '194I', name: 'Rent (₹50,000/month)' },
+            'professional': { rate: 10, threshold: 50000, section: '194J', name: 'Professional/Technical Services' },
+            'commission': { rate: 2, threshold: 20000, section: '194H', name: 'Commission/Brokerage' },
             'contractor': { rate: 1, threshold: 30000, section: '194C', name: 'Contractor Payment' },
-            'fd': { rate: 10, threshold: 40000, section: '194A', name: 'Fixed Deposit Interest' }
+            'fd': { rate: 10, threshold: 50000, section: '194A', name: 'Bank / FD Interest' },
+            'fd-senior': { rate: 10, threshold: 100000, section: '194A', name: 'Bank / FD Interest (Senior Citizen)' }
         };
         
         function calculateTDS() {
@@ -480,38 +491,44 @@
             let tdsRate = rateInfo.rate;
             let threshold = rateInfo.threshold;
             
-            // Adjust rates based on payee type and conditions
-            if (incomeType === 'contractor' && payeeType === 'company') {
-                tdsRate = 2; // 2% for companies
+            // Contractor: 1% for individuals/HUF, 2% for everyone else
+            if (incomeType === 'contractor' && payeeType !== 'individual') {
+                tdsRate = 2;
             }
             
-            // Higher rate if PAN not available (20% or existing rate + 20%, whichever is higher)
-            if (panStatus === 'not-available') {
-                tdsRate = Math.max(20, tdsRate + 20);
+            // Salary: TDS spreads the year's estimated tax (new regime, ₹75,000 standard deduction)
+            if (incomeType === 'salary') {
+                const tax = IndiaTax.computeTax(Math.max(0, amount - IndiaTax.standardDeduction('new')), 'new', 30).total;
+                tdsRate = amount > 0 ? tax / amount * 100 : 0;
             }
             
-            // Apply certificate rate if available
+            // No PAN (section 206AA): higher of 20% or twice the normal rate
+            if (panStatus === 'not-available' && incomeType !== 'salary') {
+                tdsRate = Math.max(20, tdsRate * 2);
+            }
+            
+            // Lower-deduction certificate overrides the rate
             if (hasLowerTDS) {
                 tdsRate = certificateRate;
             }
             
-            // Check if TDS is applicable
-            const isTDSApplicable = amount >= threshold;
+            // TDS applies once the amount exceeds the threshold
+            const isTDSApplicable = incomeType === 'salary' ? tdsRate > 0 : amount > threshold;
             const tdsAmount = isTDSApplicable ? (amount * tdsRate / 100) : 0;
             const netAmount = amount - tdsAmount;
             
             // Update display
             document.getElementById('grossAmount').textContent = '₹' + amount.toLocaleString('en-IN');
-            document.getElementById('tdsRate').textContent = tdsRate.toFixed(1) + '%';
+            document.getElementById('tdsRate').textContent = tdsRate.toFixed(incomeType === 'salary' ? 2 : 1) + '%';
             document.getElementById('tdsAmount').textContent = '₹' + Math.round(tdsAmount).toLocaleString('en-IN');
             document.getElementById('netAmount').textContent = '₹' + Math.round(netAmount).toLocaleString('en-IN');
             document.getElementById('tdsApplicable').textContent = isTDSApplicable ? 'Yes' : 'No';
             
             // Update breakdown
             document.getElementById('incomeTypeDisplay').textContent = rateInfo.name;
-            document.getElementById('thresholdLimit').textContent = '₹' + threshold.toLocaleString('en-IN');
-            document.getElementById('standardRate').textContent = rateInfo.rate.toFixed(1) + '%';
-            document.getElementById('appliedRate').textContent = tdsRate.toFixed(1) + '%';
+            document.getElementById('thresholdLimit').textContent = incomeType === 'salary' ? 'As per slab' : '₹' + threshold.toLocaleString('en-IN');
+            document.getElementById('standardRate').textContent = incomeType === 'salary' ? 'As per slab' : (incomeType === 'contractor' && payeeType !== 'individual' ? '2.0%' : rateInfo.rate.toFixed(1) + '%');
+            document.getElementById('appliedRate').textContent = tdsRate.toFixed(incomeType === 'salary' ? 2 : 1) + '%';
             document.getElementById('netPayable').textContent = '₹' + Math.round(netAmount).toLocaleString('en-IN');
             
             // Update threshold info
@@ -526,7 +543,7 @@
             const rateInfo = tdsRates[incomeType];
             
             if (incomeType === 'salary') {
-                thresholdInfo.textContent = 'TDS as per income tax slabs';
+                thresholdInfo.textContent = 'Salary TDS follows your income tax slabs (estimated here under the new regime)';
             } else {
                 thresholdInfo.textContent = `TDS applicable if amount > ₹${threshold.toLocaleString('en-IN')} per year`;
             }

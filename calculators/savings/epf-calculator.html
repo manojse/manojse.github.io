@@ -196,7 +196,7 @@
                 <div class="input-group">
                     <label class="input-label" for="epfRate">EPF Interest Rate (%)</label>
                     <input type="number" id="epfRate" class="input-field" value="8.25" min="8" max="12" step="0.25">
-                    <small style="color: #64748b;">Current rate: 8.25% (FY 2024-25)</small>
+                    <small style="color: #64748b;">Current rate: 8.25% (FY 2025-26)</small>
                 </div>
                 
                 <div class="input-group">
@@ -222,8 +222,8 @@
                         <h4>Contribution Split</h4>
                         <ul>
                             <li>Employee: 12% of basic salary</li>
-                            <li>Employer EPF: 3.67% of basic salary</li>
-                            <li>Employer EPS: 8.33% of basic salary</li>
+                            <li>Employer EPF: 12% of basic minus the EPS share</li>
+                            <li>Employer EPS: 8.33% of basic, on wages up to ₹15,000 (max ₹1,250/month)</li>
                             <li>Admin charges: 0.5% + 0.01%</li>
                         </ul>
                     </div>
@@ -277,11 +277,11 @@
                             <span id="currentEmployeeEPF">₹72,000</span>
                         </div>
                         <div class="breakdown-item">
-                            <span>Employer EPF (3.67%):</span>
+                            <span>Employer EPF (12% − EPS):</span>
                             <span id="currentEmployerEPF">₹22,020</span>
                         </div>
                         <div class="breakdown-item">
-                            <span>Employer EPS (8.33%):</span>
+                            <span>Employer EPS (8.33%, capped):</span>
                             <span id="currentEPS">₹49,980</span>
                         </div>
                         <div class="breakdown-item">
@@ -297,7 +297,7 @@
                             <span id="taxDeduction">₹72,000</span>
                         </div>
                         <div class="breakdown-item">
-                            <span>Tax Saved (30% slab):</span>
+                            <span>Tax Saved (30% slab + cess, old regime):</span>
                             <span id="taxSaved">₹21,600</span>
                         </div>
                         <div class="breakdown-item">
@@ -392,53 +392,58 @@
         let chartInstance = null;
         
         function calculateEPF() {
-            const currentAge = parseInt(document.getElementById('currentAge').value) || 25;
-            const retirementAge = parseInt(document.getElementById('retirementAge').value) || 60;
-            const basicSalary = parseFloat(document.getElementById('basicSalary').value) || 50000;
-            const salaryGrowth = parseFloat(document.getElementById('salaryGrowth').value) || 8;
-            const epfRate = parseFloat(document.getElementById('epfRate').value) || 8.25;
-            const existingBalance = parseFloat(document.getElementById('existingBalance').value) || 0;
+            const num = (id, d) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
+            const currentAge = Math.round(num('currentAge', 25));
+            const retirementAge = Math.round(num('retirementAge', 60));
+            const basicSalary = Math.max(0, num('basicSalary', 50000));
+            const salaryGrowth = num('salaryGrowth', 8);
+            const epfRate = num('epfRate', 8.25);
+            const existingBalance = Math.max(0, num('existingBalance', 0));
             
-            const servicePeriod = retirementAge - currentAge;
+            const EPS_WAGE_CEILING = 15000;           // EPS is computed on basic up to ₹15,000/month
+            const epsFor = basic => Math.min(basic, EPS_WAGE_CEILING) * 0.0833;
+            
+            const servicePeriod = Math.max(0, retirementAge - currentAge);
             let currentBasic = basicSalary;
             let totalEmployeeContribution = 0;
             let totalEmployerContribution = 0;
             let epfBalance = existingBalance;
+            const monthlyRate = epfRate / 100 / 12;
+            const lastBasics = [];
             
-            // Calculate year-wise contributions and growth
+            // EPFO computes interest monthly on the running balance and credits it at the end of each year
             for (let year = 1; year <= servicePeriod; year++) {
-                // Employee contribution: 12% of basic salary
-                const employeeEPF = currentBasic * 12 * 0.12;
-                
-                // Employer contribution: 3.67% to EPF (rest 8.33% goes to EPS)
-                const employerEPF = currentBasic * 12 * 0.0367;
-                
-                totalEmployeeContribution += employeeEPF;
-                totalEmployerContribution += employerEPF;
-                
-                // Add contributions to balance
-                epfBalance += employeeEPF + employerEPF;
-                
-                // Add interest
-                epfBalance += epfBalance * (epfRate / 100);
-                
-                // Increase salary for next year
+                const employeeEPF = currentBasic * 0.12;                    // per month
+                const employerEPF = currentBasic * 0.12 - epsFor(currentBasic);
+                let yearInterest = 0;
+                for (let m = 1; m <= 12; m++) {
+                    epfBalance += employeeEPF + employerEPF;
+                    totalEmployeeContribution += employeeEPF;
+                    totalEmployerContribution += employerEPF;
+                    yearInterest += epfBalance * monthlyRate;
+                    lastBasics.push(currentBasic);
+                }
+                epfBalance += yearInterest;
                 currentBasic += currentBasic * (salaryGrowth / 100);
             }
             
             const interestEarned = epfBalance - totalEmployeeContribution - totalEmployerContribution - existingBalance;
             
-            // Calculate pension (simplified calculation)
-            const averageSalary = basicSalary * Math.pow(1 + salaryGrowth/100, servicePeriod/2);
-            const pensionableService = Math.min(servicePeriod, 35);
-            const monthlyPension = (averageSalary * pensionableService) / 70;
+            // EPS pension = pensionable salary × pensionable service / 70
+            // Pensionable salary: average basic of the last 60 months, capped at ₹15,000.
+            // Needs 10+ years of service; 20+ years adds a 2-year bonus.
+            const last60 = lastBasics.slice(-60);
+            const pensionableSalary = last60.length ? Math.min(EPS_WAGE_CEILING, last60.reduce((a, b) => a + b, 0) / last60.length) : 0;
+            const pensionableService = servicePeriod + (servicePeriod >= 20 ? 2 : 0);
+            const monthlyPension = servicePeriod >= 10 ? Math.max(1000, pensionableSalary * pensionableService / 70) : 0;
             
             // Current year calculations
             const currentEmployeeEPF = basicSalary * 12 * 0.12;
-            const currentEmployerEPF = basicSalary * 12 * 0.0367;
-            const currentEPS = basicSalary * 12 * 0.0833;
-            const taxDeduction = currentEmployeeEPF;
-            const taxSaved = taxDeduction * 0.3;
+            const currentEPS = epsFor(basicSalary) * 12;
+            const currentEmployerEPF = basicSalary * 12 * 0.12 - currentEPS;
+            // Employee EPF counts towards the ₹1,50,000 Section 80C limit (old regime only)
+            const taxDeduction = Math.min(currentEmployeeEPF, 150000);
+            const taxSaved = taxDeduction * 0.3 * 1.04;
             const effectiveInvestment = currentEmployeeEPF - taxSaved;
             
             // Update display
@@ -469,8 +474,8 @@
         
         function updateSalaryBreakdown(basicSalary) {
             const employeeEPF = basicSalary * 0.12;
-            const employerEPF = basicSalary * 0.0367;
-            const eps = basicSalary * 0.0833;
+            const eps = Math.min(basicSalary, 15000) * 0.0833;
+            const employerEPF = basicSalary * 0.12 - eps;
             
             document.getElementById('salaryBreakdown').textContent = 
                 `Employee EPF: ₹${Math.round(employeeEPF).toLocaleString('en-IN')} | Employer EPF: ₹${Math.round(employerEPF).toLocaleString('en-IN')} | EPS: ₹${Math.round(eps).toLocaleString('en-IN')}`;

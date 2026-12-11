@@ -362,8 +362,8 @@ document.addEventListener('DOMContentLoaded', function() {
 		else N = parseInt(tenureInput.value);
 		const disbursalDate = new Date(document.getElementById('disbursalDate').value);
 		const emiDate = new Date(document.getElementById('emiDate').value);
-		if (P > 0 && R > 0 && N > 0) {
-			const emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+		if (P > 0 && R >= 0 && N > 0) {
+			const emi = R === 0 ? P / N : (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
 			let schedule = [];
 			let totalInterest = 0;
 			if (preEmiOnly) {

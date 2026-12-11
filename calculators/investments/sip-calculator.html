@@ -337,9 +337,10 @@
         
         function calculateSIP() {
             const monthlyAmount = parseIndianNumber(document.getElementById('monthlyAmount').value) || 5000;
-            const annualReturn = parseFloat(document.getElementById('annualReturn').value) || 12;
-            const tenure = parseFloat(document.getElementById('tenure').value) || 10;
-            const stepUpPercent = parseFloat(document.getElementById('stepUpPercent').value) || 0;
+            const num = (id, d) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
+            const annualReturn = num('annualReturn', 12);
+            const tenure = Math.max(1, Math.round(num('tenure', 10)));
+            const stepUpPercent = Math.max(0, num('stepUpPercent', 0));
             
             const monthlyReturn = annualReturn / 12 / 100;
             const totalMonths = tenure * 12;
@@ -348,54 +349,19 @@
             let totalInvestment = 0;
             const yearlyData = [];
             
-            if (stepUpPercent === 0) {
-                // Regular SIP calculation
-                if (monthlyReturn === 0) {
-                    maturityAmount = monthlyAmount * totalMonths;
-                } else {
-                    maturityAmount = monthlyAmount * (((Math.pow(1 + monthlyReturn, totalMonths) - 1) / monthlyReturn) * (1 + monthlyReturn));
+            // Month-by-month: each instalment is invested at the start of the month and grows for that month.
+            // Step-up raises the instalment once a year.
+            let currentAmount = monthlyAmount;
+            let balance = 0;
+            for (let year = 1; year <= tenure; year++) {
+                for (let month = 1; month <= 12; month++) {
+                    balance = (balance + currentAmount) * (1 + monthlyReturn);
+                    totalInvestment += currentAmount;
                 }
-                totalInvestment = monthlyAmount * totalMonths;
-                
-                // Generate yearly data for chart
-                for (let year = 1; year <= tenure; year++) {
-                    const months = year * 12;
-                    const yearlyMaturity = monthlyAmount * (((Math.pow(1 + monthlyReturn, months) - 1) / monthlyReturn) * (1 + monthlyReturn));
-                    const yearlyInvestment = monthlyAmount * months;
-                    
-                    yearlyData.push({
-                        year: year,
-                        investment: yearlyInvestment,
-                        maturity: yearlyMaturity
-                    });
-                }
-            } else {
-                // Step-up SIP calculation
-                let currentAmount = monthlyAmount;
-                let runningTotal = 0;
-                
-                for (let year = 1; year <= tenure; year++) {
-                    for (let month = 1; month <= 12; month++) {
-                        const monthsRemaining = totalMonths - ((year - 1) * 12 + month - 1);
-                        const futureValue = currentAmount * Math.pow(1 + monthlyReturn, monthsRemaining - 1);
-                        runningTotal += futureValue;
-                        totalInvestment += currentAmount;
-                    }
-                    
-                    yearlyData.push({
-                        year: year,
-                        investment: totalInvestment,
-                        maturity: runningTotal
-                    });
-                    
-                    // Increase amount for next year
-                    if (year < tenure) {
-                        currentAmount = currentAmount * (1 + stepUpPercent / 100);
-                    }
-                }
-                
-                maturityAmount = runningTotal;
+                yearlyData.push({ year: year, investment: totalInvestment, maturity: balance });
+                currentAmount = currentAmount * (1 + stepUpPercent / 100);
             }
+            maturityAmount = balance;
             
             const totalReturns = maturityAmount - totalInvestment;
             const returnMultiple = maturityAmount / totalInvestment;
@@ -509,10 +475,13 @@
         
         // Format input fields with commas
         function formatNumberInput(input) {
-            let value = input.value.replace(/[^\d]/g, '');
-            if (value) {
-                input.value = parseInt(value).toLocaleString('en-IN');
-            }
+            // Keep digits and one decimal point; group the whole-number part the Indian way
+            const cleaned = input.value.replace(/[^\d.]/g, '');
+            if (!cleaned) return;
+            const [whole, ...rest] = cleaned.split('.');
+            const decimals = rest.join('').slice(0, 2);
+            const grouped = whole ? parseInt(whole, 10).toLocaleString('en-IN') : '0';
+            input.value = cleaned.indexOf('.') !== -1 ? grouped + '.' + decimals : grouped;
         }
         
         // Parse Indian formatted number

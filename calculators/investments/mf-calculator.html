@@ -328,17 +328,17 @@
                     </div>
                     
                     <div class="result-item">
-                        <span class="result-label">Gross Returns:</span>
+                        <span class="result-label">Returns before Costs:</span>
                         <span class="result-value" id="grossReturns">₹8,97,456</span>
                     </div>
                     
                     <div class="result-item">
-                        <span class="result-label">Expense Charges:</span>
+                        <span class="result-label">Cost of Expense Ratio:</span>
                         <span class="result-value" id="expenseCharges">₹47,832</span>
                     </div>
                     
                     <div class="result-item">
-                        <span class="result-label">Exit Load (if applicable):</span>
+                        <span class="result-label">Exit Load (units held &lt; 1 year):</span>
                         <span class="result-value" id="exitLoadAmount">₹20,975</span>
                     </div>
                     
@@ -348,7 +348,7 @@
                     </div>
                     
                     <div class="result-item" style="border-bottom: none;">
-                        <span class="result-label">Effective Return Rate:</span>
+                        <span class="result-label">Effective Return (XIRR):</span>
                         <span class="result-value" id="effectiveReturn">10.8%</span>
                     </div>
                     
@@ -466,8 +466,9 @@
             currentMode = mode;
             
             // Update button states
-            document.querySelectorAll('.mode-button').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            document.querySelectorAll('.mode-button').forEach(btn => {
+                btn.classList.toggle('active', (btn.getAttribute('onclick') || '').indexOf("'" + mode + "'") !== -1);
+            });
             
             // Show/hide input groups
             const sipGroup = document.getElementById('sipGroup');
@@ -501,102 +502,67 @@
         }
         
         function calculateMF() {
-            const sipAmount = parseFloat(document.getElementById('sipAmount').value) || 0;
-            const lumpsumAmount = parseFloat(document.getElementById('lumpsumAmount').value) || 0;
-            const investmentPeriod = parseInt(document.getElementById('investmentPeriod').value) || 10;
-            const expectedReturn = parseFloat(document.getElementById('expectedReturn').value) || 12;
-            const expenseRatio = parseFloat(document.getElementById('expenseRatio').value) || 1.5;
-            const exitLoad = parseFloat(document.getElementById('exitLoad').value) || 1;
+            const num = (id, d) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
+            const useSip = currentMode === 'sip' || currentMode === 'combination';
+            const useLump = currentMode === 'lumpsum' || currentMode === 'combination';
+            const sipAmount = useSip ? Math.max(0, num('sipAmount', 0)) : 0;
+            const lumpsumAmount = useLump ? Math.max(0, num('lumpsumAmount', 0)) : 0;
+            const investmentPeriod = Math.max(1, Math.round(num('investmentPeriod', 10)));
+            const expectedReturn = num('expectedReturn', 12);
+            const expenseRatio = Math.max(0, num('expenseRatio', 0));
+            const exitLoad = Math.max(0, num('exitLoad', 0));
             
-            // Adjust return for expense ratio
-            const netReturn = expectedReturn - expenseRatio;
-            const monthlyReturn = netReturn / 100 / 12;
+            // The expense ratio is charged daily out of NAV, so the fund grows at (return − expense ratio)
+            const grossRate = expectedReturn / 100;
+            const netRate = (expectedReturn - expenseRatio) / 100;
             
-            let totalInvestment = 0;
-            let maturityValue = 0;
-            let yearBreakdown = [];
+            // SIP value after m monthly instalments (paid at the start of each month)
+            const sipValue = (annualRate, months) => {
+                const r = annualRate / 12;
+                return r === 0 ? sipAmount * months : sipAmount * ((Math.pow(1 + r, months) - 1) / r) * (1 + r);
+            };
+            const lumpValue = (annualRate, years) => lumpsumAmount * Math.pow(1 + annualRate, years);
+            const valueAt = (annualRate, years) => sipValue(annualRate, years * 12) + lumpValue(annualRate, years);
             
-            // Calculate based on mode
-            if (currentMode === 'sip' || currentMode === 'combination') {
-                totalInvestment += sipAmount * 12 * investmentPeriod;
-                
-                // SIP calculation using compound interest formula
-                const sipMaturity = sipAmount * (((Math.pow(1 + monthlyReturn, investmentPeriod * 12) - 1) / monthlyReturn) * (1 + monthlyReturn));
-                maturityValue += sipMaturity;
-            }
+            const months = investmentPeriod * 12;
+            const totalInvestment = sipAmount * months + lumpsumAmount;
+            const grossMaturity = valueAt(grossRate, investmentPeriod);
+            const netMaturity = valueAt(netRate, investmentPeriod);
+            const expenseCharges = grossMaturity - netMaturity;
             
-            if (currentMode === 'lumpsum' || currentMode === 'combination') {
-                totalInvestment += lumpsumAmount;
-                
-                // Lump sum calculation
-                const lumpsumMaturity = lumpsumAmount * Math.pow(1 + netReturn/100, investmentPeriod);
-                maturityValue += lumpsumMaturity;
-            }
+            // Exit load only hits units held for less than a year: the last 12 SIP instalments
+            const exitLoadAmount = sipValue(netRate, Math.min(12, months)) * (exitLoad / 100);
+            const netMaturityValue = netMaturity - exitLoadAmount;
+            const grossReturns = grossMaturity - totalInvestment;
             
-            // Calculate year-wise breakdown
-            let currentValue = 0;
-            let cumulativeInvestment = 0;
+            // Effective annual return (XIRR) on the actual cash flows
+            const flows = [];
+            if (lumpsumAmount > 0) flows.push({ t: 0, v: -lumpsumAmount });
+            for (let m = 0; m < months && sipAmount > 0; m++) flows.push({ t: m / 12, v: -sipAmount });
+            flows.push({ t: investmentPeriod, v: netMaturityValue });
+            const npv = x => flows.reduce((sum, f) => sum + f.v / Math.pow(1 + x, f.t), 0);
+            let lo = -0.99, hi = 1;
+            for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (npv(mid) > 0) lo = mid; else hi = mid; }
+            const effectiveReturn = totalInvestment > 0 ? ((lo + hi) / 2) * 100 : 0;
             
+            const yearBreakdown = [];
             for (let year = 1; year <= investmentPeriod; year++) {
-                let yearlyInvestment = 0;
-                
-                if (currentMode === 'sip' || currentMode === 'combination') {
-                    yearlyInvestment += sipAmount * 12;
-                }
-                
-                if ((currentMode === 'lumpsum' || currentMode === 'combination') && year === 1) {
-                    yearlyInvestment += lumpsumAmount;
-                }
-                
-                cumulativeInvestment += yearlyInvestment;
-                
-                // Calculate returns
-                if (currentMode === 'sip' || currentMode === 'combination') {
-                    // For SIP, calculate progressive value
-                    const sipValue = sipAmount * (((Math.pow(1 + monthlyReturn, year * 12) - 1) / monthlyReturn) * (1 + monthlyReturn));
-                    currentValue = sipValue;
-                    
-                    if ((currentMode === 'combination') && year === 1) {
-                        currentValue += lumpsumAmount;
-                    } else if (currentMode === 'combination' && year > 1) {
-                        currentValue += lumpsumAmount * Math.pow(1 + netReturn/100, year);
-                    }
-                } else {
-                    // For lump sum
-                    currentValue = lumpsumAmount * Math.pow(1 + netReturn/100, year);
-                }
-                
-                const yearlyReturns = currentValue - cumulativeInvestment;
-                
-                yearBreakdown.push({
-                    year: year,
-                    investment: yearlyInvestment,
-                    cumulativeInvestment: cumulativeInvestment,
-                    returns: yearlyReturns,
-                    value: currentValue
-                });
+                const yearlyInvestment = sipAmount * 12 + (year === 1 ? lumpsumAmount : 0);
+                const cumulativeInvestment = sipAmount * 12 * year + lumpsumAmount;
+                const value = valueAt(netRate, year);
+                yearBreakdown.push({ year, investment: yearlyInvestment, cumulativeInvestment, returns: value - cumulativeInvestment, value });
             }
-            
-            const grossReturns = maturityValue - totalInvestment;
-            const expenseCharges = maturityValue * (expenseRatio / 100) * investmentPeriod;
-            const exitLoadAmount = maturityValue * (exitLoad / 100);
-            const netMaturityValue = maturityValue - expenseCharges;
-            
-            // Calculate effective return
-            const effectiveReturn = currentMode === 'sip' ? 
-                (Math.pow(netMaturityValue / totalInvestment, 1/investmentPeriod) - 1) * 100 :
-                (Math.pow(netMaturityValue / totalInvestment, 1/investmentPeriod) - 1) * 100;
             
             // Update display
-            document.getElementById('totalInvestment').textContent = '₹' + totalInvestment.toLocaleString('en-IN');
+            document.getElementById('totalInvestment').textContent = '₹' + Math.round(totalInvestment).toLocaleString('en-IN');
             document.getElementById('grossReturns').textContent = '₹' + Math.round(grossReturns).toLocaleString('en-IN');
             document.getElementById('expenseCharges').textContent = '₹' + Math.round(expenseCharges).toLocaleString('en-IN');
             document.getElementById('exitLoadAmount').textContent = '₹' + Math.round(exitLoadAmount).toLocaleString('en-IN');
             document.getElementById('maturityValue').textContent = '₹' + Math.round(netMaturityValue).toLocaleString('en-IN');
-            document.getElementById('effectiveReturn').textContent = effectiveReturn.toFixed(1) + '%';
+            document.getElementById('effectiveReturn').textContent = effectiveReturn.toFixed(2) + '%';
             
             // Update chart and breakdown
-            updateChart(totalInvestment, grossReturns, expenseCharges);
+            updateChart(totalInvestment, grossReturns, expenseCharges + exitLoadAmount);
             updateBreakdown(yearBreakdown);
         }
         
@@ -610,9 +576,9 @@
             chartInstance = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
-                    labels: ['Total Investment', 'Net Returns', 'Expense Charges'],
+                    labels: ['Total Investment', 'Net Returns', 'Expenses & Exit Load'],
                     datasets: [{
-                        data: [investment, Math.round(returns - expenses), Math.round(expenses)],
+                        data: [Math.round(investment), Math.max(0, Math.round(returns - expenses)), Math.round(expenses)],
                         backgroundColor: ['#ea580c', '#16a34a', '#dc2626'],
                         borderWidth: 2,
                         borderColor: '#fff'

@@ -215,7 +215,7 @@
                         <option value="9">9 Years</option>
                         <option value="10">10 Years</option>
                     </select>
-                    <div class="age-display" id="ageDisplay">Account will mature when child turns 21 years</div>
+                    <div class="age-display" id="ageDisplay">Account matures 21 years after it is opened</div>
                 </div>
                 
                 <div class="input-group">
@@ -226,14 +226,14 @@
                 
                 <div class="input-group">
                     <label class="input-label" for="interestRate">Interest Rate (% p.a.)</label>
-                    <input type="number" id="interestRate" class="input-field" value="8.0" min="7" max="10" step="0.1" readonly>
-                    <small style="color: #64748b;">Current government rate: 8.0% (updated quarterly)</small>
+                    <input type="number" id="interestRate" class="input-field" value="8.2" min="5" max="10" step="0.1">
+                    <small style="color: #64748b;">Government rate for Oct–Dec 2026: 8.2% (reviewed every quarter)</small>
                 </div>
                 
                 <div class="input-group">
                     <label class="input-label" for="investmentPeriod">Investment Period</label>
                     <select id="investmentPeriod" class="select-field">
-                        <option value="15" selected>15 Years (Till 18th birthday)</option>
+                        <option value="15" selected>15 Years (full deposit period)</option>
                         <option value="14">14 Years</option>
                         <option value="13">13 Years</option>
                         <option value="12">12 Years</option>
@@ -261,7 +261,7 @@
                         <ul>
                             <li>Account opens for girl child ≤10 years</li>
                             <li>Investment for 15 years minimum</li>
-                            <li>Account matures at 21 years</li>
+                            <li>Account matures 21 years after opening</li>
                             <li>50% withdrawal allowed after 18</li>
                         </ul>
                     </div>
@@ -299,7 +299,7 @@
                     
                     <div class="result-item" style="border-bottom: none;">
                         <span class="result-label">Effective Returns:</span>
-                        <span class="result-value" id="effectiveReturns">8.0%</span>
+                        <span class="result-value" id="effectiveReturns">8.2%</span>
                     </div>
                     
                     <div class="chart-container">
@@ -407,13 +407,15 @@
         let chartInstance = null;
         
         function calculateSSY() {
-            const childAge = parseInt(document.getElementById('childAge').value) || 5;
-            const annualInvestment = parseFloat(document.getElementById('annualInvestment').value) || 150000;
-            const interestRate = parseFloat(document.getElementById('interestRate').value) || 8.0;
-            const investmentPeriod = parseInt(document.getElementById('investmentPeriod').value) || 15;
+            const num = (id, d) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
+            const childAge = Math.round(num('childAge', 5));
+            const annualInvestment = Math.min(150000, Math.max(0, num('annualInvestment', 150000)));
+            const interestRate = num('interestRate', 8.2);
+            const investmentPeriod = Math.round(num('investmentPeriod', 15));
             
-            const maturityAge = 21;
-            const totalPeriod = maturityAge - childAge;
+            // Deposits run for 15 years; the account matures 21 years from opening
+            const totalPeriod = 21;
+            const maturityAge = childAge + totalPeriod;
             
             let totalInvestment = annualInvestment * investmentPeriod;
             let currentBalance = 0;
@@ -445,7 +447,7 @@
             
             const maturityAmount = currentBalance;
             const interestEarned = maturityAmount - totalInvestment;
-            const taxSaved = totalInvestment * 0.3; // 30% tax slab assumption
+            const taxSaved = totalInvestment * 0.3 * 1.04; // 80C deduction at the 30% slab + cess (old regime)
             const effectiveReturns = interestRate; // SSY returns are tax-free
             
             // Update display
@@ -458,7 +460,7 @@
             
             // Update age display
             document.getElementById('ageDisplay').textContent = 
-                `Account will mature when child turns ${maturityAge} years (${totalPeriod} years from now)`;
+                `Account matures in ${totalPeriod} years, when your daughter is ${maturityAge}`;
             
             // Update chart and breakdown
             updateChart(totalInvestment, interestEarned, taxSaved);
@@ -533,26 +535,8 @@
             window.print();
         }
         
-        // Update investment period options based on child age
-        function updateInvestmentPeriod() {
-            const childAge = parseInt(document.getElementById('childAge').value);
-            const maxPeriod = 18 - childAge;
-            const investmentPeriodSelect = document.getElementById('investmentPeriod');
-            
-            // Clear existing options
-            investmentPeriodSelect.innerHTML = '';
-            
-            // Add new options
-            for (let i = Math.min(15, maxPeriod); i >= 10; i--) {
-                const option = document.createElement('option');
-                option.value = i;
-                option.textContent = i === 15 ? `${i} Years (Till 18th birthday)` : `${i} Years`;
-                if (i === 15 || (i === maxPeriod && maxPeriod < 15)) {
-                    option.selected = true;
-                }
-                investmentPeriodSelect.appendChild(option);
-            }
-        }
+        // Deposits are due for 15 years from opening, whatever the girl's age
+        function updateInvestmentPeriod() {}
         
         // Calculate on page load
         document.addEventListener('DOMContentLoaded', function() {

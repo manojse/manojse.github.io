@@ -294,10 +294,11 @@
         let yearlyData = [];
         
         function calculateStepUpSIP() {
-            const initialSIP = parseFloat(document.getElementById('initialSIP').value) || 5000;
-            const stepUpPercent = parseFloat(document.getElementById('stepUpPercent').value) || 10;
-            const annualReturn = parseFloat(document.getElementById('annualReturn').value) || 12;
-            const tenure = parseFloat(document.getElementById('tenure').value) || 15;
+            const num = (id, d) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
+            const initialSIP = Math.max(0, num('initialSIP', 5000));
+            const stepUpPercent = Math.max(0, num('stepUpPercent', 10));
+            const annualReturn = num('annualReturn', 12);
+            const tenure = Math.max(1, Math.round(num('tenure', 15)));
             
             const monthlyReturn = annualReturn / 12 / 100;
             let totalInvestment = 0;
@@ -307,17 +308,11 @@
             
             for (let year = 1; year <= tenure; year++) {
                 let yearlyInvestment = currentSIP * 12;
-                let yearlyMaturity = 0;
-                
-                // Calculate monthly contributions for this year
+                // Each instalment is invested at the start of the month and grows for that month
                 for (let month = 1; month <= 12; month++) {
-                    const monthsRemaining = (tenure - year) * 12 + (12 - month) + 1;
-                    const futureValue = currentSIP * Math.pow(1 + monthlyReturn, monthsRemaining - 1);
-                    yearlyMaturity += futureValue;
+                    maturityValue = (maturityValue + currentSIP) * (1 + monthlyReturn);
                     totalInvestment += currentSIP;
                 }
-                
-                maturityValue += yearlyMaturity;
                 
                 yearlyData.push({
                     year: year,
@@ -482,9 +477,10 @@
         }
         
         function showComparison() {
-            const initialSIP = parseFloat(document.getElementById('initialSIP').value) || 5000;
-            const annualReturn = parseFloat(document.getElementById('annualReturn').value) || 12;
-            const tenure = parseFloat(document.getElementById('tenure').value) || 15;
+            const num = (id, d) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
+            const initialSIP = Math.max(0, num('initialSIP', 5000));
+            const annualReturn = num('annualReturn', 12);
+            const tenure = Math.max(1, Math.round(num('tenure', 15)));
             
             // Calculate regular SIP
             const monthlyReturn = annualReturn / 12 / 100;

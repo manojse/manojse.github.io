@@ -198,7 +198,7 @@
                 <div class="broker-selector">
                     <label class="input-label" for="brokerType">Broker Type</label>
                     <select id="brokerType" class="select-field">
-                        <option value="discount">Discount Broker (₹20/order)</option>
+                        <option value="discount">Discount Broker (₹20 or 0.03%/order)</option>
                         <option value="full_service">Full Service (0.5%)</option>
                         <option value="custom">Custom Rate</option>
                     </select>
@@ -348,35 +348,43 @@
         let chartInstance = null;
         let currentTradeType = 'buy';
         
-        // Trading charges structure
+        // Statutory charges (NSE/MCX), all in % of turnover (options: % of premium).
+        // STT on futures and options as raised from 1 April 2026; exchange charges as revised from 1 October 2024.
         const charges = {
             equity: {
-                stt: { buy: 0.1, sell: 0.1 }, // % of turnover
-                exchangeCharges: 0.00345, // % of turnover
-                gst: 18, // % on (brokerage + exchange charges)
-                sebiCharges: 0.0001, // % of turnover
-                stampDuty: 0.015 // % of turnover (buy only)
+                stt: { buy: 0.1, sell: 0.1 },
+                exchangeCharges: 0.00297,
+                gst: 18,
+                sebiCharges: 0.0001,
+                stampDuty: 0.015
             },
             equity_intraday: {
-                stt: { buy: 0.025, sell: 0.025 },
-                exchangeCharges: 0.00345,
+                stt: { buy: 0, sell: 0.025 },
+                exchangeCharges: 0.00297,
                 gst: 18,
                 sebiCharges: 0.0001,
                 stampDuty: 0.003
             },
             futures: {
-                stt: { buy: 0, sell: 0.0125 },
-                exchangeCharges: 0.0019,
+                stt: { buy: 0, sell: 0.05 },
+                exchangeCharges: 0.00173,
                 gst: 18,
                 sebiCharges: 0.0001,
                 stampDuty: 0.002
             },
             options: {
-                stt: { buy: 0, sell: 0.0625 },
-                exchangeCharges: 0.035, // % of premium
+                stt: { buy: 0, sell: 0.15 },
+                exchangeCharges: 0.03503,
                 gst: 18,
                 sebiCharges: 0.0001,
                 stampDuty: 0.003
+            },
+            commodity: {
+                stt: { buy: 0, sell: 0.01 },   // CTT on non-agri commodity futures
+                exchangeCharges: 0.0021,
+                gst: 18,
+                sebiCharges: 0.0001,
+                stampDuty: 0.002
             }
         };
         
@@ -405,7 +413,8 @@
             // Brokerage calculation
             let brokerage = 0;
             if (brokerType === 'discount') {
-                brokerage = Math.min(20, tradeValue * 0.01); // ₹20 or 0.01% whichever is lower
+                // Typical discount broker: flat ₹20 per executed order for options, otherwise ₹20 or 0.03% (lower)
+                brokerage = segment === 'options' ? (tradeValue > 0 ? 20 : 0) : Math.min(20, tradeValue * 0.0003);
             } else if (brokerType === 'full_service') {
                 brokerage = tradeValue * 0.005; // 0.5%
             } else {
@@ -414,7 +423,7 @@
             
             breakdown.push({
                 type: 'Brokerage',
-                rate: brokerType === 'discount' ? '₹20 or 0.01%' : (brokerType === 'full_service' ? '0.5%' : customBrokerage + '%'),
+                rate: brokerType === 'discount' ? (segment === 'options' ? '₹20 flat' : '₹20 or 0.03%') : (brokerType === 'full_service' ? '0.5%' : customBrokerage + '%'),
                 amount: brokerage
             });
             totalCharges += brokerage;
@@ -440,16 +449,6 @@
             });
             totalCharges += exchangeCharges;
             
-            // GST
-            const gstBase = brokerage + exchangeCharges;
-            const gst = gstBase * (segmentCharges.gst / 100);
-            breakdown.push({
-                type: 'GST',
-                rate: segmentCharges.gst + '%',
-                amount: gst
-            });
-            totalCharges += gst;
-            
             // SEBI charges
             const sebiCharges = tradeValue * (segmentCharges.sebiCharges / 100);
             breakdown.push({
@@ -458,6 +457,16 @@
                 amount: sebiCharges
             });
             totalCharges += sebiCharges;
+            
+            // GST
+            const gstBase = brokerage + exchangeCharges + sebiCharges;
+            const gst = gstBase * (segmentCharges.gst / 100);
+            breakdown.push({
+                type: 'GST',
+                rate: segmentCharges.gst + '%',
+                amount: gst
+            });
+            totalCharges += gst;
             
             // Stamp duty (buy only)
             if (currentTradeType === 'buy') {
@@ -474,12 +483,12 @@
                 tradeValue + totalCharges : 
                 tradeValue - totalCharges;
             
-            const effectiveRate = (totalCharges / tradeValue) * 100;
+            const effectiveRate = tradeValue > 0 ? (totalCharges / tradeValue) * 100 : 0;
             
             // Update display
             document.getElementById('tradeValue').textContent = '₹' + tradeValue.toLocaleString('en-IN');
-            document.getElementById('totalCharges').textContent = '₹' + totalCharges.toFixed(2);
-            document.getElementById('netAmount').textContent = '₹' + netAmount.toFixed(2);
+            document.getElementById('totalCharges').textContent = '₹' + totalCharges.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('netAmount').textContent = '₹' + netAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             document.getElementById('effectiveRate').textContent = effectiveRate.toFixed(3) + '%';
             
             // Update breakdown table

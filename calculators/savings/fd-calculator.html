@@ -193,9 +193,12 @@
                 <div class="input-group">
                     <label class="input-label" for="taxSlab">Tax Slab (%)</label>
                     <select id="taxSlab" class="select-field">
-                        <option value="0">No Tax (Senior Citizen <₹50k)</option>
+                        <option value="0">0% (income below taxable limit)</option>
                         <option value="5">5%</option>
+                        <option value="10">10%</option>
+                        <option value="15">15%</option>
                         <option value="20">20%</option>
+                        <option value="25">25%</option>
                         <option value="30" selected>30%</option>
                     </select>
                 </div>
@@ -205,8 +208,9 @@
                 
                 <div class="tax-calculator">
                     <h4>FD Tax Information</h4>
-                    <p><strong>TDS:</strong> 10% if interest > ₹40,000 (₹50,000 for senior citizens)</p>
-                    <p><strong>Tax Exemption:</strong> Up to ₹40,000 under Section 80TTB for senior citizens</p>
+                    <p><strong>Tax:</strong> FD interest is added to your income and taxed at your slab rate plus 4% cess.</p>
+                    <p><strong>TDS:</strong> 10% if a bank's interest to you exceeds ₹50,000 a year (₹1,00,000 for senior citizens). TDS is adjusted against your final tax.</p>
+                    <p><strong>Senior citizens:</strong> under the old regime, up to ₹50,000 of interest is deductible (Section 80TTB).</p>
                 </div>
             </div>
             
@@ -372,29 +376,21 @@
         let chartInstance = null;
         
         function calculateFD() {
-            const principal = parseFloat(document.getElementById('principal').value) || 100000;
-            const rate = parseFloat(document.getElementById('interestRate').value) || 6.5;
-            const tenure = parseFloat(document.getElementById('tenure').value) || 1;
-            const compounding = parseFloat(document.getElementById('compounding').value) || 4;
-            const taxSlab = parseFloat(document.getElementById('taxSlab').value) || 30;
+            const num = (id, d) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
+            const principal = Math.max(0, num('principal', 100000));
+            const rate = num('interestRate', 6.5);
+            const tenure = Math.max(0, num('tenure', 1));
+            const compounding = num('compounding', 4) || 4;
+            const taxSlab = Math.max(0, num('taxSlab', 30));
             
             // Compound interest formula: A = P(1 + r/n)^(nt)
             const r = rate / 100;
             const maturityAmount = principal * Math.pow(1 + (r / compounding), compounding * tenure);
             const interestEarned = maturityAmount - principal;
             
-            // Tax calculation
-            let taxableInterest = interestEarned;
-            
-            // Senior citizen exemption under 80TTB
-            if (taxSlab === 0) {
-                taxableInterest = Math.max(0, interestEarned - 50000);
-            } else {
-                // Standard exemption limit
-                taxableInterest = Math.max(0, interestEarned - 40000);
-            }
-            
-            const taxAmount = taxableInterest * (taxSlab / 100);
+            // FD interest is fully taxable at your slab rate, plus 4% cess.
+            // (The ₹50,000/₹1,00,000 limits are only TDS thresholds, not exemptions.)
+            const taxAmount = interestEarned * (taxSlab / 100) * 1.04;
             const postTaxReturns = principal + interestEarned - taxAmount;
             
             // Update display

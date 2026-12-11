@@ -406,6 +406,7 @@
     <!-- site-footer:end -->
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/assets/js/india-tax.js"></script>
     <script>
         let chartInstance = null;
         let currentMode = 'ctc';
@@ -414,8 +415,9 @@
             currentMode = mode;
             
             // Update button states
-            document.querySelectorAll('.mode-button').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            document.querySelectorAll('.mode-button').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('onclick').indexOf("'" + mode + "'") !== -1);
+            });
             
             // Update label
             const label = document.getElementById('salaryLabel');
@@ -428,135 +430,90 @@
             calculateSalary();
         }
         
-        function calculateSalary() {
-            const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 1200000;
-            const age = parseInt(document.getElementById('age').value) || 30;
-            const taxRegime = document.getElementById('taxRegime').value;
-            const basicPercent = parseFloat(document.getElementById('basicPercent').value) || 40;
-            const hraPercent = parseFloat(document.getElementById('hraPercent').value) || 20;
-            const otherAllowances = parseFloat(document.getElementById('otherAllowances').value) || 100000;
-            
-            const includeEPF = document.getElementById('includeEPF').checked;
-            const includeESI = document.getElementById('includeESI').checked;
-            const includePT = document.getElementById('includePT').checked;
-            
-            let annualCTC, basicSalary, hra, grossSalary;
-            
-            if (currentMode === 'ctc') {
-                annualCTC = salaryAmount;
-                // Calculate components from CTC
-                const remainingAfterAllowances = annualCTC - otherAllowances;
-                basicSalary = (remainingAfterAllowances * basicPercent) / (basicPercent + hraPercent);
-                hra = (remainingAfterAllowances * hraPercent) / (basicPercent + hraPercent);
-                grossSalary = basicSalary + hra + otherAllowances;
-            } else {
-                // Reverse calculation from desired take home
-                // This is an iterative approximation
-                annualCTC = salaryAmount * 1.4; // Initial estimate
-                basicSalary = (annualCTC - otherAllowances) * (basicPercent / (basicPercent + hraPercent));
-                hra = (annualCTC - otherAllowances) * (hraPercent / (basicPercent + hraPercent));
-                grossSalary = basicSalary + hra + otherAllowances;
-            }
-            
-            // Calculate deductions
-            let epfDeduction = 0;
-            let esiDeduction = 0;
-            let ptDeduction = 0;
-            
-            if (includeEPF && basicSalary/12 <= 15000) {
-                epfDeduction = Math.min(basicSalary * 0.12, 21600); // Cap at ₹21,600
-            }
-            
-            if (includeESI && grossSalary/12 <= 21000) {
-                esiDeduction = grossSalary * 0.0075;
-            }
-            
-            if (includePT) {
-                ptDeduction = 2400; // Standard PT in most states
-            }
-            
-            // Calculate taxable income
-            let taxableIncome = grossSalary;
-            
-            // Standard deductions and exemptions
-            let standardDeduction = 50000;
-            let hraExemption = 0;
-            
-            if (taxRegime === 'old') {
-                // HRA exemption calculation (simplified)
-                hraExemption = Math.min(hra, basicSalary * 0.5, hra - (basicSalary * 0.1));
-                hraExemption = Math.max(0, hraExemption);
-                
-                // 80C deduction (EPF + other investments)
-                let section80C = epfDeduction + 100000; // Assuming ₹1L other investments
-                section80C = Math.min(section80C, 150000);
-                
-                taxableIncome = grossSalary - standardDeduction - hraExemption - section80C;
-            } else {
-                // New regime - no major deductions except standard
-                taxableIncome = grossSalary - standardDeduction;
-            }
-            
-            taxableIncome = Math.max(0, taxableIncome);
-            
-            // Calculate income tax
-            let incomeTax = calculateIncomeTax(taxableIncome, taxRegime, age);
-            
-            // Calculate total deductions and take home
-            const totalDeductions = incomeTax + epfDeduction + esiDeduction + ptDeduction;
-            const annualTakeHome = grossSalary - totalDeductions;
-            const monthlyTakeHome = annualTakeHome / 12;
-            
-            // Update display
-            document.getElementById('annualCTC').textContent = '₹' + annualCTC.toLocaleString('en-IN');
-            document.getElementById('grossSalary').textContent = '₹' + Math.round(grossSalary).toLocaleString('en-IN');
-            document.getElementById('totalDeductions').textContent = '₹' + Math.round(totalDeductions).toLocaleString('en-IN');
-            document.getElementById('annualTakeHome').textContent = '₹' + Math.round(annualTakeHome).toLocaleString('en-IN');
-            document.getElementById('monthlyTakeHome').textContent = '₹' + Math.round(monthlyTakeHome).toLocaleString('en-IN');
-            
-            // Update earnings breakdown
-            document.getElementById('basicAmount').textContent = '₹' + Math.round(basicSalary).toLocaleString('en-IN');
-            document.getElementById('hraAmount').textContent = '₹' + Math.round(hra).toLocaleString('en-IN');
-            document.getElementById('allowancesAmount').textContent = '₹' + otherAllowances.toLocaleString('en-IN');
-            document.getElementById('grossAmount').textContent = '₹' + Math.round(grossSalary).toLocaleString('en-IN');
-            
-            // Update deductions breakdown
-            document.getElementById('incomeTax').textContent = '₹' + Math.round(incomeTax).toLocaleString('en-IN');
-            document.getElementById('epfAmount').textContent = '₹' + Math.round(epfDeduction).toLocaleString('en-IN');
-            document.getElementById('esiAmount').textContent = '₹' + Math.round(esiDeduction).toLocaleString('en-IN');
-            document.getElementById('ptAmount').textContent = '₹' + Math.round(ptDeduction).toLocaleString('en-IN');
-            document.getElementById('totalDeductionsAmount').textContent = '₹' + Math.round(totalDeductions).toLocaleString('en-IN');
-            
-            // Update chart
-            updateChart(annualTakeHome, incomeTax, epfDeduction, esiDeduction, ptDeduction);
+        function num(id, fallback) {
+            const v = parseFloat(document.getElementById(id).value);
+            return isNaN(v) ? fallback : v;
         }
         
-        function calculateIncomeTax(taxableIncome, regime, age) {
-            let tax = 0;
+        function breakdownFromCTC(annualCTC, o) {
+            // CTC split: other allowances are fixed; the rest is shared by Basic and HRA in the given ratio
+            const remaining = Math.max(0, annualCTC - o.otherAllowances);
+            const ratioTotal = (o.basicPercent + o.hraPercent) || 1;
+            const basicSalary = remaining * o.basicPercent / ratioTotal;
+            const hra = remaining * o.hraPercent / ratioTotal;
+            const grossSalary = basicSalary + hra + o.otherAllowances;
             
-            if (regime === 'new') {
-                // New tax regime rates
-                if (taxableIncome > 300000) tax += Math.min(taxableIncome - 300000, 300000) * 0.05;
-                if (taxableIncome > 600000) tax += Math.min(taxableIncome - 600000, 300000) * 0.10;
-                if (taxableIncome > 900000) tax += Math.min(taxableIncome - 900000, 300000) * 0.15;
-                if (taxableIncome > 1200000) tax += Math.min(taxableIncome - 1200000, 300000) * 0.20;
-                if (taxableIncome > 1500000) tax += (taxableIncome - 1500000) * 0.30;
+            // Employee EPF: 12% of basic on the statutory wage ceiling of ₹15,000/month (₹1,800/month)
+            const epfDeduction = o.includeEPF ? Math.min(basicSalary, 15000 * 12) * 0.12 : 0;
+            // ESI: 0.75% employee share, only when gross pay is ₹21,000/month or less
+            const esiDeduction = (o.includeESI && grossSalary / 12 <= 21000) ? grossSalary * 0.0075 : 0;
+            const ptDeduction = o.includePT ? 2400 : 0;
+            
+            let taxableIncome;
+            if (o.taxRegime === 'old') {
+                // HRA exemption assumes rent paid equals HRA, in a metro (50% of basic)
+                const hraExemption = Math.max(0, Math.min(hra, basicSalary * 0.5, hra - basicSalary * 0.1));
+                // 80C: employee EPF plus an assumed ₹1,00,000 of other investments, capped at ₹1,50,000
+                const section80C = Math.min(epfDeduction + 100000, 150000);
+                taxableIncome = grossSalary - IndiaTax.standardDeduction('old') - hraExemption - section80C - ptDeduction;
             } else {
-                // Old tax regime rates
-                const exemptionLimit = age >= 60 ? (age >= 80 ? 500000 : 300000) : 250000;
-                
-                if (taxableIncome > exemptionLimit) {
-                    const taxableAfterExemption = taxableIncome - exemptionLimit;
-                    if (taxableAfterExemption > 0) tax += Math.min(taxableAfterExemption, 250000) * 0.05;
-                    if (taxableAfterExemption > 250000) tax += Math.min(taxableAfterExemption - 250000, 500000) * 0.20;
-                    if (taxableAfterExemption > 750000) tax += (taxableAfterExemption - 750000) * 0.30;
+                taxableIncome = grossSalary - IndiaTax.standardDeduction('new');
+            }
+            taxableIncome = Math.max(0, taxableIncome);
+            
+            const incomeTax = IndiaTax.computeTax(taxableIncome, o.taxRegime, o.age).total;
+            const totalDeductions = incomeTax + epfDeduction + esiDeduction + ptDeduction;
+            const annualTakeHome = grossSalary - totalDeductions;
+            return { annualCTC, basicSalary, hra, grossSalary, epfDeduction, esiDeduction, ptDeduction, taxableIncome, incomeTax, totalDeductions, annualTakeHome };
+        }
+        
+        function calculateSalary() {
+            const salaryAmount = Math.max(0, num('salaryAmount', 0));
+            const o = {
+                age: num('age', 30),
+                taxRegime: document.getElementById('taxRegime').value,
+                basicPercent: Math.max(0, num('basicPercent', 40)),
+                hraPercent: Math.max(0, num('hraPercent', 20)),
+                otherAllowances: Math.max(0, num('otherAllowances', 0)),
+                includeEPF: document.getElementById('includeEPF').checked,
+                includeESI: document.getElementById('includeESI').checked,
+                includePT: document.getElementById('includePT').checked
+            };
+            
+            let r;
+            if (currentMode === 'ctc') {
+                r = breakdownFromCTC(salaryAmount, o);
+            } else {
+                // Take-home → CTC: find the CTC whose take-home matches the target (bisection)
+                let lo = 0, hi = Math.max(salaryAmount * 3, o.otherAllowances + 100000);
+                for (let i = 0; i < 100; i++) {
+                    const mid = (lo + hi) / 2;
+                    if (breakdownFromCTC(mid, o).annualTakeHome < salaryAmount) lo = mid; else hi = mid;
                 }
+                r = breakdownFromCTC(hi, o);
             }
             
-            // Add health and education cess
-            tax = tax * 1.04;
+            const inr = v => '₹' + Math.round(v).toLocaleString('en-IN');
+            const monthlyTakeHome = r.annualTakeHome / 12;
             
-            return tax;
+            document.getElementById('annualCTC').textContent = inr(r.annualCTC);
+            document.getElementById('grossSalary').textContent = inr(r.grossSalary);
+            document.getElementById('totalDeductions').textContent = inr(r.totalDeductions);
+            document.getElementById('annualTakeHome').textContent = inr(r.annualTakeHome);
+            document.getElementById('monthlyTakeHome').textContent = inr(monthlyTakeHome);
+            
+            document.getElementById('basicAmount').textContent = inr(r.basicSalary);
+            document.getElementById('hraAmount').textContent = inr(r.hra);
+            document.getElementById('allowancesAmount').textContent = inr(o.otherAllowances);
+            document.getElementById('grossAmount').textContent = inr(r.grossSalary);
+            
+            document.getElementById('incomeTax').textContent = inr(r.incomeTax);
+            document.getElementById('epfAmount').textContent = inr(r.epfDeduction);
+            document.getElementById('esiAmount').textContent = inr(r.esiDeduction);
+            document.getElementById('ptAmount').textContent = inr(r.ptDeduction);
+            document.getElementById('totalDeductionsAmount').textContent = inr(r.totalDeductions);
+            
+            updateChart(r.annualTakeHome, r.incomeTax, r.epfDeduction, r.esiDeduction, r.ptDeduction);
         }
         
         function updateChart(takeHome, incomeTax, epf, esi, pt) {

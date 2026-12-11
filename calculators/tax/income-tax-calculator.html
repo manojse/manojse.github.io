@@ -12,11 +12,11 @@
         gtag('config', 'G-K7KZY0CS6R');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Calculate income tax for FY 2024-25 with new vs old tax regime comparison. Free income tax calculator with deductions and tax planning.">
-    <title>Income Tax Calculator FY 2024-25 - New vs Old Regime | Skrollmates</title>
+    <meta name="description" content="Calculate income tax for FY 2026-27 with new vs old tax regime comparison. Free income tax calculator with deductions and tax planning.">
+    <title>Income Tax Calculator FY 2026-27 - New vs Old Regime | Skrollmates</title>
     <link rel="canonical" href="https://skrollmates.com/calculators/tax/income-tax-calculator.html">
-    <meta property="og:title" content="Income Tax Calculator FY 2024-25 - New vs Old Regime">
-    <meta property="og:description" content="Calculate income tax with new vs old regime comparison for FY 2024-25">
+    <meta property="og:title" content="Income Tax Calculator FY 2026-27 - New vs Old Regime">
+    <meta property="og:description" content="Calculate income tax with new vs old regime comparison for FY 2026-27">
     <meta property="og:url" content="https://skrollmates.com/calculators/tax/income-tax-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
@@ -47,7 +47,7 @@
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "Income Tax Calculator",
-        "description": "Calculate income tax for FY 2024-25 with new vs old regime comparison",
+        "description": "Calculate income tax for FY 2026-27 with new vs old regime comparison",
         "url": "https://skrollmates.com/calculators/tax/income-tax-calculator.html",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "Any",
@@ -195,8 +195,8 @@
         <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#tax">Tax &amp; Salary</a></li><li aria-current="page">Income Tax Calculator</li></ol></nav>
         <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Tax & Salary", "item": "https://skrollmates.com/calculators/#tax"}, {"@type": "ListItem", "position": 4, "name": "Income Tax Calculator", "item": "https://skrollmates.com/calculators/tax/income-tax-calculator.html"}]}</script>
         <!-- breadcrumb:end -->
-        <h1>Income Tax Calculator FY 2024-25</h1>
-        <p>Calculate your income tax with new vs old regime comparison for Assessment Year 2025-26.</p>
+        <h1>Income Tax Calculator FY 2026-27</h1>
+        <p>Calculate your income tax with new vs old regime comparison using the latest slabs for FY 2025-26 and Tax Year 2026-27 (unchanged in Budget 2026), including the Section 87A rebate.</p>
         
         <div class="calc-grid">
             <div class="inputs-section">
@@ -261,18 +261,28 @@
                     </div>
                     
                     <div class="result-item">
-                        <span class="result-label">Tax Amount:</span>
-                        <span class="result-value" id="taxAmount">₹1,17,000</span>
+                        <span class="result-label">Tax on Slabs:</span>
+                        <span class="result-value" id="taxAmount">₹60,000</span>
                     </div>
                     
                     <div class="result-item">
-                        <span class="result-label">Health & Education Cess:</span>
-                        <span class="result-value" id="cess">₹4,680</span>
+                        <span class="result-label">Rebate u/s 87A:</span>
+                        <span class="result-value" id="rebate">− ₹60,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Surcharge:</span>
+                        <span class="result-value" id="surcharge">₹0</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Health & Education Cess (4%):</span>
+                        <span class="result-value" id="cess">₹0</span>
                     </div>
                     
                     <div class="result-item" style="border-bottom: none;">
                         <span class="result-label">Total Tax:</span>
-                        <span class="result-value" id="totalTax">₹1,21,680</span>
+                        <span class="result-value" id="totalTax">₹0</span>
                     </div>
                 </div>
                 
@@ -368,25 +378,24 @@
         </div>
     </footer>
     <!-- site-footer:end -->
+    <script src="/assets/js/india-tax.js"></script>
     <script>
         let currentRegime = 'new';
         
-        // Tax slabs for FY 2024-25
-        const newRegimeSlabs = [
-            { min: 0, max: 300000, rate: 0 },
-            { min: 300000, max: 700000, rate: 5 },
-            { min: 700000, max: 1000000, rate: 10 },
-            { min: 1000000, max: 1200000, rate: 15 },
-            { min: 1200000, max: 1500000, rate: 20 },
-            { min: 1500000, max: Infinity, rate: 30 }
-        ];
-        
-        const oldRegimeSlabs = [
-            { min: 0, max: 250000, rate: 0 },
-            { min: 250000, max: 500000, rate: 5 },
-            { min: 500000, max: 1000000, rate: 20 },
-            { min: 1000000, max: Infinity, rate: 30 }
-        ];
+        function getInputs(regime) {
+            const num = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? 0 : v; };
+            const annualIncome = Math.max(0, num('annualIncome'));
+            const age = document.getElementById('age').value;
+            let deductions = IndiaTax.standardDeduction(regime);
+            if (regime === 'old') {
+                deductions += Math.min(Math.max(0, num('section80c')), 150000)
+                    + Math.max(0, num('section80d'))
+                    + Math.max(0, num('hra'))
+                    + Math.max(0, num('otherDeductions'));
+            }
+            const taxableIncome = Math.max(0, annualIncome - deductions);
+            return { annualIncome, age, deductions, taxableIncome, result: IndiaTax.computeTax(taxableIncome, regime, age) };
+        }
         
         function selectRegime(regime) {
             currentRegime = regime;
@@ -400,75 +409,21 @@
             calculateTax();
         }
         
-        function calculateTax() {
-            const annualIncome = parseFloat(document.getElementById('annualIncome').value) || 0;
-            const age = document.getElementById('age').value;
-            
-            let taxableIncome = annualIncome;
-            let deductions = 0;
-            
-            // Apply standard deduction for new regime
-            if (currentRegime === 'new') {
-                deductions = 75000; // Standard deduction in new regime
-            } else {
-                // Calculate deductions for old regime
-                const section80c = Math.min(parseFloat(document.getElementById('section80c').value) || 0, 150000);
-                const section80d = parseFloat(document.getElementById('section80d').value) || 0;
-                const hra = parseFloat(document.getElementById('hra').value) || 0;
-                const otherDeductions = parseFloat(document.getElementById('otherDeductions').value) || 0;
-                
-                deductions = section80c + section80d + hra + otherDeductions + 50000; // Standard deduction
-            }
-            
-            taxableIncome = Math.max(0, annualIncome - deductions);
-            
-            // Apply age-based exemptions
-            let exemptionLimit = 0;
-            if (currentRegime === 'old') {
-                if (age === 'below60') exemptionLimit = 250000;
-                else if (age === '60to80') exemptionLimit = 300000;
-                else if (age === 'above80') exemptionLimit = 500000;
-            } else {
-                exemptionLimit = 300000; // New regime exemption
-            }
-            
-            const slabs = currentRegime === 'new' ? newRegimeSlabs : oldRegimeSlabs;
-            const { tax, breakdown } = calculateTaxFromSlabs(taxableIncome, slabs);
-            
-            const cess = tax * 0.04; // 4% Health and Education Cess
-            const totalTax = tax + cess;
-            
-            // Update display
-            document.getElementById('grossIncome').textContent = '₹' + annualIncome.toLocaleString('en-IN');
-            document.getElementById('taxableIncome').textContent = '₹' + taxableIncome.toLocaleString('en-IN');
-            document.getElementById('taxAmount').textContent = '₹' + Math.round(tax).toLocaleString('en-IN');
-            document.getElementById('cess').textContent = '₹' + Math.round(cess).toLocaleString('en-IN');
-            document.getElementById('totalTax').textContent = '₹' + Math.round(totalTax).toLocaleString('en-IN');
-            
-            updateTaxSlabTable(breakdown);
-        }
+        function inr(v) { return '₹' + Math.round(v).toLocaleString('en-IN'); }
         
-        function calculateTaxFromSlabs(income, slabs) {
-            let tax = 0;
-            const breakdown = [];
+        function calculateTax() {
+            const { annualIncome, taxableIncome, result } = getInputs(currentRegime);
             
-            for (const slab of slabs) {
-                if (income > slab.min) {
-                    const taxableInSlab = Math.min(income, slab.max) - slab.min;
-                    const taxInSlab = taxableInSlab * (slab.rate / 100);
-                    tax += taxInSlab;
-                    
-                    if (taxableInSlab > 0) {
-                        breakdown.push({
-                            range: `₹${slab.min.toLocaleString('en-IN')} - ${slab.max === Infinity ? 'Above' : '₹' + slab.max.toLocaleString('en-IN')}`,
-                            rate: slab.rate + '%',
-                            tax: taxInSlab
-                        });
-                    }
-                }
-            }
+            document.getElementById('grossIncome').textContent = inr(annualIncome);
+            document.getElementById('taxableIncome').textContent = inr(taxableIncome);
+            document.getElementById('taxAmount').textContent = inr(result.slabTax);
+            document.getElementById('rebate').textContent = (result.rebate > 0 ? '− ' : '') + inr(result.rebate);
+            document.getElementById('surcharge').textContent = inr(result.surcharge);
+            document.getElementById('cess').textContent = inr(result.cess);
+            document.getElementById('totalTax').textContent = inr(result.total);
             
-            return { tax, breakdown };
+            updateTaxSlabTable(result.breakdown);
+            if (document.getElementById('comparisonResults').style.display === 'block') showComparison();
         }
         
         function updateTaxSlabTable(breakdown) {
@@ -477,28 +432,18 @@
             
             breakdown.forEach(slab => {
                 const row = tbody.insertRow();
-                row.insertCell(0).textContent = slab.range;
-                row.insertCell(1).textContent = slab.rate;
-                row.insertCell(2).textContent = '₹' + Math.round(slab.tax).toLocaleString('en-IN');
+                row.insertCell(0).textContent = inr(slab.min) + ' – ' + (slab.max === Infinity ? 'above' : inr(slab.max));
+                row.insertCell(1).textContent = slab.rate + '%';
+                row.insertCell(2).textContent = inr(slab.tax);
             });
         }
         
         function showComparison() {
-            const annualIncome = parseFloat(document.getElementById('annualIncome').value) || 0;
-            
-            // Calculate for both regimes
-            const oldRegime = currentRegime;
-            
-            selectRegime('new');
-            const newTax = parseFloat(document.getElementById('totalTax').textContent.replace(/[₹,]/g, ''));
-            
-            selectRegime('old');
-            const oldTax = parseFloat(document.getElementById('totalTax').textContent.replace(/[₹,]/g, ''));
-            
-            selectRegime(oldRegime); // Restore original selection
+            const newTax = getInputs('new').result.total;
+            const oldTax = getInputs('old').result.total;
             
             const savings = oldTax - newTax;
-            const betterRegime = newTax < oldTax ? 'New Regime' : 'Old Regime';
+            const betterRegime = newTax <= oldTax ? 'New Regime' : 'Old Regime';
             
             const comparisonHTML = `
                 <div class="comparison-panel">

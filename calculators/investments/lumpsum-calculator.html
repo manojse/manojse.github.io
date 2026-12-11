@@ -271,7 +271,7 @@
         
         function calculateLumpsum() {
             const investment = parseIndianNumber(document.getElementById('investment').value) || 100000;
-            const annualReturn = parseFloat(document.getElementById('annualReturn').value) || 12;
+            const annualReturn = (v => isNaN(v) ? 12 : v)(parseFloat(document.getElementById('annualReturn').value));
             const tenure = parseFloat(document.getElementById('tenure').value) || 10;
             
             // Compound interest formula: A = P(1 + r)^t
@@ -360,10 +360,13 @@
         
         // Format input fields with commas
         function formatNumberInput(input) {
-            let value = input.value.replace(/[^\d]/g, '');
-            if (value) {
-                input.value = parseInt(value).toLocaleString('en-IN');
-            }
+            // Keep digits and one decimal point; group the whole-number part the Indian way
+            const cleaned = input.value.replace(/[^\d.]/g, '');
+            if (!cleaned) return;
+            const [whole, ...rest] = cleaned.split('.');
+            const decimals = rest.join('').slice(0, 2);
+            const grouped = whole ? parseInt(whole, 10).toLocaleString('en-IN') : '0';
+            input.value = cleaned.indexOf('.') !== -1 ? grouped + '.' + decimals : grouped;
         }
         
         // Parse Indian formatted number

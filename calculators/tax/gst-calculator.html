@@ -168,10 +168,11 @@
                         <option value="0">0% (Exempt)</option>
                         <option value="0.25">0.25% (Rough Diamonds)</option>
                         <option value="3">3% (Gold, Silver)</option>
-                        <option value="5">5% (Essential Items)</option>
-                        <option value="12">12% (Processed Food)</option>
-                        <option value="18" selected>18% (Most Services)</option>
-                        <option value="28">28% (Luxury Items)</option>
+                        <option value="5">5% (Essentials, Packaged Food)</option>
+                        <option value="18" selected>18% (Standard Rate)</option>
+                        <option value="40">40% (Luxury &amp; Sin Goods)</option>
+                        <option value="12">12% (old rate, before 22 Sep 2025)</option>
+                        <option value="28">28% (old rate, before 22 Sep 2025)</option>
                     </select>
                 </div>
                 
@@ -216,27 +217,23 @@
                                     <td>Gold, Silver Jewellery</td>
                                 </tr>
                                 <tr onclick="setGSTRate(5)">
-                                    <td>Essential Items</td>
+                                    <td>Merit Rate</td>
                                     <td><span class="rate-badge">5%</span></td>
-                                    <td>Milk, Sugar, Tea</td>
-                                </tr>
-                                <tr onclick="setGSTRate(12)">
-                                    <td>Processed Food</td>
-                                    <td><span class="rate-badge">12%</span></td>
-                                    <td>Processed Food, Computers</td>
+                                    <td>Packaged food, soaps, toothpaste, medicines</td>
                                 </tr>
                                 <tr onclick="setGSTRate(18)">
                                     <td>Standard Rate</td>
                                     <td><span class="rate-badge">18%</span></td>
-                                    <td>Most Services, Electronics</td>
+                                    <td>Most services, electronics, small cars, ACs</td>
                                 </tr>
-                                <tr onclick="setGSTRate(28)">
-                                    <td>Luxury Items</td>
-                                    <td><span class="rate-badge">28%</span></td>
-                                    <td>Cars, AC, Cigarettes</td>
+                                <tr onclick="setGSTRate(40)">
+                                    <td>Luxury &amp; Sin Goods</td>
+                                    <td><span class="rate-badge">40%</span></td>
+                                    <td>Large cars, aerated drinks, pan masala</td>
                                 </tr>
                             </tbody>
                         </table>
+                        <p style="font-size:.85rem;color:#64748b;margin-top:.75rem">Rates under the GST rate rationalisation effective 22 September 2025, which replaced the 12% and 28% slabs. Check the rate for your exact HSN/SAC code.</p>
                     </div>
                 </div>
             </div>
@@ -261,12 +258,12 @@
                     </div>
                     
                     <div class="result-item">
-                        <span class="result-label">CGST (9%):</span>
+                        <span class="result-label" id="cgstLabel">CGST (9%):</span>
                         <span class="result-value" id="cgstAmount">₹900.00</span>
                     </div>
                     
                     <div class="result-item">
-                        <span class="result-label">SGST (9%):</span>
+                        <span class="result-label" id="sgstLabel">SGST (9%):</span>
                         <span class="result-value" id="sgstAmount">₹900.00</span>
                     </div>
                     
@@ -394,8 +391,9 @@
             currentMode = mode;
             
             // Update button states
-            document.querySelectorAll('.mode-button').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            document.querySelectorAll('.mode-button').forEach(btn => {
+                btn.classList.toggle('active', (btn.getAttribute('onclick') || '').indexOf("'" + mode + "'") !== -1);
+            });
             
             // Update label
             const label = document.getElementById('amountLabel');
@@ -409,10 +407,11 @@
         }
         
         function calculateGST() {
-            const amount = parseFloat(document.getElementById('amount').value) || 0;
-            const gstRate = parseFloat(document.getElementById('gstRate').value) || 18;
-            const quantity = parseInt(document.getElementById('quantity').value) || 1;
-            const discount = parseFloat(document.getElementById('discount').value) || 0;
+            const num = (id, d) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
+            const amount = Math.max(0, num('amount', 0));
+            const gstRate = Math.max(0, num('gstRate', 18));
+            const quantity = Math.max(1, Math.floor(num('quantity', 1)));
+            const discount = Math.min(Math.max(0, num('discount', 0)), 99.99);
             
             let baseAmount, taxableAmount, totalGST, finalAmount;
             
@@ -448,25 +447,25 @@
             const grandTotal = finalAmount * quantity;
             
             // Update display
-            document.getElementById('baseAmount').textContent = '₹' + totalBaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-            document.getElementById('discountAmount').textContent = '₹' + totalDiscountAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-            document.getElementById('taxableAmount').textContent = '₹' + totalTaxableAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-            document.getElementById('cgstAmount').textContent = '₹' + totalCGST.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-            document.getElementById('sgstAmount').textContent = '₹' + totalSGST.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-            document.getElementById('totalGST').textContent = '₹' + totalGSTAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-            document.getElementById('finalAmount').textContent = '₹' + grandTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('baseAmount').textContent = '₹' + totalBaseAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('discountAmount').textContent = '₹' + totalDiscountAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('taxableAmount').textContent = '₹' + totalTaxableAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('cgstAmount').textContent = '₹' + totalCGST.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('sgstAmount').textContent = '₹' + totalSGST.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('totalGST').textContent = '₹' + totalGSTAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('finalAmount').textContent = '₹' + grandTotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             
             // Update CGST/SGST labels
-            const halfRate = (gstRate / 2).toFixed(2);
-            document.querySelector('.result-item:nth-child(4) .result-label').textContent = `CGST (${halfRate}%):`;
-            document.querySelector('.result-item:nth-child(5) .result-label').textContent = `SGST (${halfRate}%):`;
+            const halfRate = +(gstRate / 2).toFixed(3);
+            document.getElementById('cgstLabel').textContent = `CGST (${halfRate}%):`;
+            document.getElementById('sgstLabel').textContent = `SGST (${halfRate}%):`;
             
             // Update breakdown
-            document.getElementById('unitPrice').textContent = '₹' + baseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-            document.getElementById('gstPerUnit').textContent = '₹' + totalGST.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-            document.getElementById('unitPriceAfterGST').textContent = '₹' + finalAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('unitPrice').textContent = '₹' + baseAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('gstPerUnit').textContent = '₹' + totalGST.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('unitPriceAfterGST').textContent = '₹' + finalAmount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             document.getElementById('totalQuantity').textContent = quantity;
-            document.getElementById('grandTotal').textContent = '₹' + grandTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('grandTotal').textContent = '₹' + grandTotal.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             
             // Update chart
             updateChart(totalTaxableAmount, totalCGST, totalSGST);
@@ -507,7 +506,7 @@
                                 label: function(context) {
                                     const label = context.label || '';
                                     const value = context.parsed || 0;
-                                    return `${label}: ₹${value.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+                                    return `${label}: ₹${value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
                                 }
                             }
                         }

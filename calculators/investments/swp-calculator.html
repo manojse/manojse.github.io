@@ -338,11 +338,12 @@
         let chartInstance = null;
         
         function calculateSWP() {
-            const initialInvestment = parseFloat(document.getElementById('initialInvestment').value) || 2000000;
-            const monthlyWithdrawal = parseFloat(document.getElementById('monthlyWithdrawal').value) || 15000;
-            const annualReturn = parseFloat(document.getElementById('annualReturn').value) || 10;
-            const inflationRate = parseFloat(document.getElementById('inflationRate').value) || 6;
-            const withdrawalPeriod = parseFloat(document.getElementById('withdrawalPeriod').value) || 20;
+            const num = (id, d) => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? d : v; };
+            const initialInvestment = Math.max(0, num('initialInvestment', 2000000));
+            const monthlyWithdrawal = Math.max(0, num('monthlyWithdrawal', 15000));
+            const annualReturn = num('annualReturn', 10);
+            const inflationRate = num('inflationRate', 6);
+            const withdrawalPeriod = Math.max(1, Math.round(num('withdrawalPeriod', 20)));
             
             const monthlyReturn = annualReturn / 12 / 100;
             const monthlyInflation = inflationRate / 12 / 100;
@@ -431,7 +432,7 @@
                 fill.style.background = 'linear-gradient(90deg, #ea580c 0%, #d97706 100%)';
                 text.textContent = 'Moderate - Consider reducing withdrawal amount';
             } else {
-                fill.style.background = 'linear-gradient(90deg, #dc2626 0%, #0f766e 100%)';
+                fill.style.background = 'linear-gradient(90deg, #b91c1c 0%, #dc2626 100%)';
                 text.textContent = 'Poor - Significant adjustments needed';
             }
         }
