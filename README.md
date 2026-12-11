@@ -11,13 +11,15 @@ The site is static HTML hosted on GitHub Pages at https://skrollmates.com.
 ├── 404.html                    Not-found page
 ├── calculators/
 │   ├── index.html              All calculators hub
-│   ├── loans/                  EMI, home, personal, car, two-wheeler, LAP
-│   ├── investments/            SIP, lumpsum, step-up SIP, SWP, mutual fund
-│   ├── savings/                FD, RD, PPF, EPF, SSY
-│   ├── tax/                    Income tax, salary, HRA, TDS, GST
-│   └── trading/                Brokerage, margin, stock average
+│   ├── loans/                  EMI, home, personal, car, two-wheeler, LAP, repo rate impact,
+│   │                           home loan eligibility, loan prepayment
+│   ├── investments/            SIP, lumpsum, step-up SIP, SWP, mutual fund, fund returns (live NAV), CAGR
+│   ├── savings/                FD, RD, PPF, EPF, SSY, NPS, Post Office schemes
+│   ├── tax/                    Income tax, salary, HRA, TDS, GST, gratuity
+│   ├── trading/                Brokerage, margin, stock average
+│   └── tools/                  IFSC code finder, currency converter (live data)
 ├── extensions/                 ChatShield extension page
-├── guides/                     Repo rate guide
+├── guides/                     Repo rate guide, latest interest rates
 ├── legal/                      Privacy policy
 ├── assets/
 │   ├── css/
@@ -65,7 +67,39 @@ python3 tools/sitegen.py --check  # exit 1 if anything is out of date
    description and canonical URL.
 2. Add one line for it to `CATEGORIES` in `tools/sitegen.py`.
 3. Run `python3 tools/sitegen.py`. The menu, footer, home page, hub page,
-   breadcrumb and sitemap all pick it up.
+   breadcrumb, sitemap and "Related calculators" block all pick it up, and the
+   "N free calculators" count on the home page is updated.
+4. Optional: add extra search words for it to `SEARCH_KEYWORDS`, and pick its
+   related pages in `RELATED` (otherwise pages from the same category are used).
+
+### Share links
+
+`assets/js/main.js` adds "Share on WhatsApp" and "Copy link" buttons to every
+calculator. The link carries only the inputs the visitor changed, as query
+parameters named after the input `id`s (for example
+`sip-calculator.html?monthlyAmount=10000&tenure=15`). On load, the page fills
+those inputs and presses the page's `.calc-btn`. Mark an input with
+`data-no-share` to leave it out.
+
+## Live data
+
+These pages fetch data in the browser from free public APIs that need no key.
+Never add an API key to this public repository.
+
+| Page | Source |
+| --- | --- |
+| Fund returns (live NAV) | api.mfapi.in (AMFI NAV history) |
+| IFSC code finder | ifsc.razorpay.com |
+| Currency converter | open.er-api.com (its attribution link must stay on the page) |
+
+## Rates to update by hand
+
+- **Every quarter** (the government announces small savings rates near the end of
+  each quarter): `guides/interest-rates.html`, the `SCHEMES` table in
+  `calculators/savings/post-office-schemes.html`, and the PPF/SSY default rates.
+- **After each RBI policy meeting:** the repo rate in `guides/interest-rates.html`,
+  `guides/repo-rates.html` and `calculators/loans/repo-rate-impact.html`.
+- **Each year:** EPF interest rate, and tax slabs after the Budget.
 
 ## Old URLs
 

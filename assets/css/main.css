@@ -247,9 +247,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
     top: calc(100% + 10px);
     left: -12px;
     display: grid;
-    grid-template-columns: repeat(5, minmax(170px, 1fr));
-    gap: 8px 24px;
-    width: min(1040px, calc(100vw - 40px));
+    grid-template-columns: repeat(6, minmax(150px, 1fr));
+    gap: 8px 20px;
+    width: min(1160px, calc(100vw - 40px));
     padding: 24px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -261,6 +261,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
     transition: opacity .15s ease, transform .15s ease, visibility .15s;
 }
 .has-mega.open .mega { opacity: 1; visibility: visible; transform: none; }
+/* Desktop: span the header's width so all columns fit on screen */
+@media (min-width: 961px) {
+    .header-inner { position: relative; }
+    .nav-item.has-mega { position: static; }
+    .mega { left: 20px; right: 20px; width: auto; top: calc(100% - 2px); }
+}
+@media (min-width: 961px) and (max-width: 1180px) {
+    .mega { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; }
+}
 
 .mega-title {
     display: flex;
@@ -377,6 +386,43 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 520px) {
     .mega { grid-template-columns: 1fr; }
 }
+
+/* ---------- Share bar (added by main.js on calculator pages) ---------- */
+.share-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+}
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.share-btn:hover { background: var(--surface-3); }
+.share-whatsapp { color: #128c4b; border-color: #a7e3c1; background: #f0fbf4; }
+.share-whatsapp:hover { background: #dcf5e6; }
+@media print { .share-bar { display: none; } }
+
+/* ---------- Related calculators ---------- */
+.related {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+}
+.related h2 { margin: 0 0 16px; font-size: 1.25rem; }
+.related .tool-grid { margin-top: 0; }
 
 /* ---------- Breadcrumb ---------- */
 .breadcrumb { margin-bottom: 16px; font-size: 0.875rem; }

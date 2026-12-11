@@ -37,6 +37,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://skrollmates.com/guides/interest-rates.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://skrollmates.com/legal/privacy-policy.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
@@ -91,6 +97,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://skrollmates.com/calculators/loans/home-loan-eligibility.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://skrollmates.com/calculators/loans/loan-prepayment.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://skrollmates.com/calculators/investments/sip-calculator.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -116,6 +134,18 @@
   </url>
   <url>
     <loc>https://skrollmates.com/calculators/investments/mf-calculator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://skrollmates.com/calculators/investments/fund-returns.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://skrollmates.com/calculators/investments/cagr-calculator.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -151,6 +181,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://skrollmates.com/calculators/savings/nps-calculator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://skrollmates.com/calculators/savings/post-office-schemes.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://skrollmates.com/calculators/tax/income-tax-calculator.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -181,6 +223,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://skrollmates.com/calculators/tax/gratuity-calculator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://skrollmates.com/calculators/trading/brokerage-calculator.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -194,6 +242,18 @@
   </url>
   <url>
     <loc>https://skrollmates.com/calculators/trading/stock-average-calculator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://skrollmates.com/calculators/tools/ifsc-code-finder.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://skrollmates.com/calculators/tools/currency-converter.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

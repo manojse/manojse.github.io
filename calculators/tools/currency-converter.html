@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7KZY0CS6R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-K7KZY0CS6R');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert US dollars, euros, pounds, dirhams and 160+ currencies to Indian rupees with today's exchange rates. Free currency converter, updated daily.">
+    <title>Currency Converter - USD to INR & 160+ Currencies Today | Skrollmates</title>
+    <link rel="canonical" href="https://skrollmates.com/calculators/tools/currency-converter.html">
+    <meta property="og:title" content="Currency Converter - USD to INR and 160+ Currencies">
+    <meta property="og:description" content="Today's exchange rates for the rupee against the dollar, euro, pound, dirham and more.">
+    <meta property="og:url" content="https://skrollmates.com/calculators/tools/currency-converter.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="robots" content="index, follow">
+    <link rel="preconnect" href="https://open.er-api.com" crossorigin>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3029851571351657"
+        crossorigin="anonymous"></script>
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <link rel="stylesheet" href="/assets/css/calculator.css">
+    <style>
+        .fx-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; }
+        .swap-btn {
+            width: 44px;
+            height: 48px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .swap-btn:hover { border-color: var(--brand); color: var(--brand-800); }
+        .status { margin-top: 14px; padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; }
+        .status.loading { background: var(--surface-3); color: var(--muted); }
+        .status.error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+        .status[hidden] { display: none; }
+        .fx-big { margin: 0; font-size: clamp(1.6rem, 4vw, 2.25rem); font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+        .fx-from { margin: 0 0 6px; color: rgba(236, 253, 245, 0.78); }
+        .fx-rate { margin: 14px 0 0; color: rgba(236, 253, 245, 0.85); font-variant-numeric: tabular-nums; }
+        .fx-updated { margin: 6px 0 0; font-size: 0.8rem; color: rgba(236, 253, 245, 0.6); }
+        .rate-section { margin-top: 32px; }
+        .rate-table td.num, .rate-table th.num { text-align: right; }
+        .rate-table tbody tr { cursor: pointer; }
+        @media (max-width: 480px) {
+            .fx-row { grid-template-columns: 1fr; }
+            .swap-btn { width: 100%; height: 40px; margin: 0 0 12px; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Currency Converter",
+        "description": "Convert between the Indian rupee and 160+ currencies at today's exchange rates",
+        "url": "https://skrollmates.com/calculators/tools/currency-converter.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false" data-current="true">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                                <li><a href="/calculators/loans/repo-rate-impact.html">Repo Rate Impact</a></li>
+                                <li><a href="/calculators/loans/home-loan-eligibility.html">Home Loan Eligibility</a></li>
+                                <li><a href="/calculators/loans/loan-prepayment.html">Loan Prepayment</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                                <li><a href="/calculators/investments/fund-returns.html">Fund Returns (Live NAV)</a></li>
+                                <li><a href="/calculators/investments/cagr-calculator.html">CAGR Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                                <li><a href="/calculators/savings/nps-calculator.html">NPS Calculator</a></li>
+                                <li><a href="/calculators/savings/post-office-schemes.html">Post Office Schemes</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                                <li><a href="/calculators/tax/gratuity-calculator.html">Gratuity Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9a2.6 2.6 0 0 0-2.3-1.2h-1a2.2 2.2 0 0 0 0 4.4h1a2.2 2.2 0 0 1 0 4.4h-1A2.6 2.6 0 0 1 9.2 15"/><path d="M12 6.5v1.3M12 16.6v1.4"/></svg>Money Tools</p>
+                            <ul>
+                                <li><a href="/calculators/tools/ifsc-code-finder.html">IFSC Code Finder</a></li>
+                                <li><a href="/calculators/tools/currency-converter.html" aria-current="page">Currency Converter</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/interest-rates.html">Latest Rates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main" class="calculator-container">
+        <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#tools">Money Tools</a></li><li aria-current="page">Currency Converter</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Money Tools", "item": "https://skrollmates.com/calculators/#tools"}, {"@type": "ListItem", "position": 4, "name": "Currency Converter", "item": "https://skrollmates.com/calculators/tools/currency-converter.html"}]}</script>
+        <!-- breadcrumb:end -->
+        <h1>Currency Converter</h1>
+        <p>Convert between the Indian rupee and 160+ currencies at today's mid-market exchange rate.</p>
+
+        <div class="calc-grid">
+            <div class="inputs-section">
+                <div class="input-group">
+                    <label class="input-label" for="amount">Amount</label>
+                    <input type="text" inputmode="decimal" id="amount" class="input-field" value="1,000">
+                </div>
+                <div class="fx-row">
+                    <div class="input-group">
+                        <label class="input-label" for="from">From</label>
+                        <select id="from" class="select-field"></select>
+                    </div>
+                    <button type="button" class="swap-btn" id="swapBtn" aria-label="Swap currencies" title="Swap">⇄</button>
+                    <div class="input-group">
+                        <label class="input-label" for="to">To</label>
+                        <select id="to" class="select-field"></select>
+                    </div>
+                </div>
+                <button type="button" class="calc-btn" id="convertBtn">Convert</button>
+                <button type="button" class="print-btn" onclick="window.print()">Print</button>
+                <div class="status" id="status" hidden></div>
+            </div>
+
+            <div class="results-section">
+                <div class="results-panel" aria-live="polite">
+                    <h3 style="margin-top: 0; margin-bottom: 25px;">Converted Amount</h3>
+                    <p class="fx-from" id="fxFrom">—</p>
+                    <p class="fx-big" id="fxResult">—</p>
+                    <p class="fx-rate" id="fxRate"></p>
+                    <p class="fx-updated" id="fxUpdated"></p>
+                    <div class="info-box" style="margin-top: 20px;">
+                        Banks, cards and money transfer services add a margin to this rate, typically 1–4%, plus any fees. Compare the final amount you receive, not just the rate.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="rate-section" aria-labelledby="rates-title">
+            <h2 id="rates-title">Rupee against major currencies today</h2>
+            <p>Tap a row to load it into the converter.</p>
+            <div class="table-wrapper" style="max-height: none;">
+                <table class="year-table rate-table">
+                    <thead>
+                        <tr><th>Currency</th><th class="num">1 unit in ₹</th><th class="num">₹1,000 buys</th></tr>
+                    </thead>
+                    <tbody id="rateBody"></tbody>
+                </table>
+            </div>
+            <p class="note" style="margin-top: 12px; color: var(--muted); font-size: 0.85rem;"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>. Mid-market rates updated once a day, for information only; not the RBI reference rate or a bank's buying or selling rate.</p>
+        </section>
+
+        <section class="faq faq-list" style="margin-top: 32px;" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Why is the rate my bank gives me different?</button>
+                <div class="faq-answer" hidden>This page shows the mid-market rate, halfway between the buying and selling prices on the currency market. Banks and exchange counters sell foreign currency above this rate and buy it below, and that spread is part of their earnings.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Is tax collected when I send money abroad?</button>
+                <div class="faq-answer" hidden>Under the Liberalised Remittance Scheme, Tax Collected at Source (TCS) applies to many overseas remittances above ₹10 lakh in a financial year, at rates that depend on the purpose. Education loans and some medical remittances have lower or nil rates. TCS can be claimed back when you file your income tax return.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">How often are the rates updated?</button>
+                <div class="faq-answer" hidden>Once a day. The time of the last update is shown under the converted amount.</div>
+            </div>
+        </section>
+        <!-- related:start -->
+        <section class="related" aria-labelledby="related-title">
+            <h2 id="related-title">Related calculators</h2>
+            <div class="tool-grid">
+                <a class="tool-card" href="/calculators/tools/ifsc-code-finder.html">
+                    <span class="tool-card-title">IFSC Code Finder</span>
+                    <span class="tool-card-desc">Bank, branch, address and MICR for any IFSC code.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/investments/fund-returns.html">
+                    <span class="tool-card-title">Fund Returns (Live NAV)</span>
+                    <span class="tool-card-desc">Real SIP and lumpsum returns of any mutual fund from its actual NAV history.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/tax/gst-calculator.html">
+                    <span class="tool-card-title">GST Calculator</span>
+                    <span class="tool-card-desc">Add or remove GST with CGST/SGST split.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/tax/income-tax-calculator.html">
+                    <span class="tool-card-title">Income Tax Calculator</span>
+                    <span class="tool-card-desc">Compare old vs new regime tax liability.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+            </div>
+        </section>
+        <!-- related:end -->
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/interest-rates.html">Latest Interest Rates</a></li>
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                        <li><a href="/calculators/loans/repo-rate-impact.html">Repo Rate Impact</a></li>
+                        <li><a href="/calculators/loans/home-loan-eligibility.html">Home Loan Eligibility</a></li>
+                        <li><a href="/calculators/loans/loan-prepayment.html">Loan Prepayment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                        <li><a href="/calculators/investments/fund-returns.html">Fund Returns (Live NAV)</a></li>
+                        <li><a href="/calculators/investments/cagr-calculator.html">CAGR Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                        <li><a href="/calculators/savings/nps-calculator.html">NPS Calculator</a></li>
+                        <li><a href="/calculators/savings/post-office-schemes.html">Post Office Schemes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                        <li><a href="/calculators/tax/gratuity-calculator.html">Gratuity Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Money Tools</p>
+                    <ul>
+                        <li><a href="/calculators/tools/ifsc-code-finder.html">IFSC Code Finder</a></li>
+                        <li><a href="/calculators/tools/currency-converter.html">Currency Converter</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+
+    <script>
+        (function () {
+            'use strict';
+            const $ = id => document.getElementById(id);
+            const COMMON = ['INR', 'USD', 'EUR', 'GBP', 'AED', 'SAR', 'QAR', 'KWD', 'OMR', 'BHD', 'SGD', 'AUD', 'CAD', 'NZD',
+                'JPY', 'CHF', 'CNY', 'HKD', 'MYR', 'THB', 'IDR', 'LKR', 'NPR', 'BDT', 'ZAR', 'SEK', 'NOK', 'DKK', 'KRW', 'RUB'];
+            const TABLE = ['USD', 'EUR', 'GBP', 'AED', 'SAR', 'SGD', 'AUD', 'CAD', 'JPY', 'CHF', 'CNY', 'QAR', 'KWD', 'NZD', 'MYR', 'THB'];
+            let names;
+            try { names = new Intl.DisplayNames(['en'], { type: 'currency' }); } catch (e) { names = null; }
+            const nameOf = c => (names && names.of(c)) || c;
+            let rates = null;   // units of each currency per 1 INR
+            let updated = null;
+
+            function fillSelect(sel, codes, chosen) {
+                const keep = sel.value || chosen;
+                sel.innerHTML = '';
+                codes.forEach(c => {
+                    const o = document.createElement('option');
+                    o.value = c;
+                    o.textContent = c + ' — ' + nameOf(c);
+                    if (c === chosen) o.defaultSelected = true;
+                    sel.appendChild(o);
+                });
+                if (codes.includes(keep)) sel.value = keep;
+            }
+
+            function parseAmount(s) { const v = parseFloat(String(s).replace(/[^\d.]/g, '')); return isNaN(v) ? 0 : v; }
+
+            function fmt(v, code) {
+                const digits = v !== 0 && Math.abs(v) < 1 ? 4 : 2;
+                try {
+                    return new Intl.NumberFormat(code === 'INR' ? 'en-IN' : 'en', { style: 'currency', currency: code, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
+                } catch (e) {
+                    return v.toLocaleString('en-IN', { maximumFractionDigits: digits }) + ' ' + code;
+                }
+            }
+
+            function setStatus(kind, text) {
+                const el = $('status');
+                el.className = 'status ' + kind;
+                el.textContent = text || '';
+                el.hidden = !text;
+            }
+
+            function convert() {
+                if (!rates) return;
+                const from = $('from').value, to = $('to').value;
+                const amt = parseAmount($('amount').value);
+                if (!rates[from] || !rates[to]) return;
+                const rate = rates[to] / rates[from];
+                $('fxFrom').textContent = fmt(amt, from) + ' =';
+                $('fxResult').textContent = fmt(amt * rate, to);
+                $('fxRate').textContent = '1 ' + from + ' = ' + fmt(rate, to).replace(/^-/, '') + '  ·  1 ' + to + ' = ' + fmt(1 / rate, from);
+                $('fxUpdated').textContent = updated ? 'Rates updated ' + updated.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+            }
+
+            function drawTable() {
+                const body = $('rateBody');
+                body.innerHTML = '';
+                TABLE.filter(c => rates[c]).forEach(c => {
+                    const tr = body.insertRow();
+                    const perUnit = 1 / rates[c];
+                    [c + ' — ' + nameOf(c), fmt(perUnit, 'INR'), fmt(1000 * rates[c], c)].forEach((t, i) => {
+                        const td = tr.insertCell();
+                        td.textContent = t;
+                        if (i) td.className = 'num';
+                    });
+                    tr.addEventListener('click', () => {
+                        $('from').value = c; $('to').value = 'INR';
+                        convert();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                });
+            }
+
+            async function load() {
+                setStatus('loading', 'Loading today\'s rates…');
+                try {
+                    const res = await fetch('https://open.er-api.com/v6/latest/INR');
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const d = await res.json();
+                    if (d.result !== 'success' || !d.rates) throw new Error('bad data');
+                    rates = d.rates;
+                    updated = d.time_last_update_unix ? new Date(d.time_last_update_unix * 1000) : null;
+                    const all = Object.keys(rates).sort();
+                    const ordered = COMMON.filter(c => rates[c]).concat(all.filter(c => !COMMON.includes(c)));
+                    fillSelect($('from'), ordered, 'USD');
+                    fillSelect($('to'), ordered, 'INR');
+                    setStatus('', '');
+                    drawTable();
+                    convert();
+                } catch (e) {
+                    setStatus('error', 'Could not load exchange rates right now. Check your connection and try again.');
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                // Common currencies are available immediately (also lets shared links restore their choice)
+                fillSelect($('from'), COMMON, 'USD');
+                fillSelect($('to'), COMMON, 'INR');
+                $('amount').addEventListener('input', () => {
+                    const raw = $('amount').value.replace(/[^\d.]/g, '');
+                    const [w, ...rest] = raw.split('.');
+                    if (raw) $('amount').value = (w ? parseInt(w, 10).toLocaleString('en-IN') : '0') + (raw.includes('.') ? '.' + rest.join('').slice(0, 4) : '');
+                    convert();
+                });
+                ['from', 'to'].forEach(id => $(id).addEventListener('change', convert));
+                $('swapBtn').addEventListener('click', () => {
+                    const f = $('from').value;
+                    $('from').value = $('to').value;
+                    $('to').value = f;
+                    convert();
+                });
+                $('convertBtn').addEventListener('click', convert);
+                load();
+            });
+        })();
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -50,6 +50,8 @@ CATEGORIES = [
             ("two-wheeler-loan.html", "Two-Wheeler Loan EMI", "EMI and interest for bike and scooter loans.", False),
             ("lap-loan.html", "Loan Against Property", "EMI and repayment schedule for LAP loans.", False),
             ("repo-rate-impact.html", "Repo Rate Impact", "How a repo rate change moves your home loan EMI or tenure.", True),
+            ("home-loan-eligibility.html", "Home Loan Eligibility", "How much home loan you can get on your salary.", True),
+            ("loan-prepayment.html", "Loan Prepayment", "Interest saved by a part payment: cut EMI or tenure.", False),
         ],
     },
     {
@@ -62,6 +64,8 @@ CATEGORIES = [
             ("step-up-sip-calculator.html", "Step-Up SIP", "SIP returns when you raise the amount every year.", False),
             ("swp-calculator.html", "SWP Calculator", "How long a corpus lasts with monthly withdrawals.", False),
             ("mf-calculator.html", "Mutual Fund Returns", "SIP vs lumpsum returns after expense ratio.", False),
+            ("fund-returns.html", "Fund Returns (Live NAV)", "Real SIP and lumpsum returns of any mutual fund from its actual NAV history.", True),
+            ("cagr-calculator.html", "CAGR Calculator", "Annual growth rate of any investment, with real return.", False),
         ],
     },
     {
@@ -74,6 +78,8 @@ CATEGORIES = [
             ("ppf-calculator.html", "PPF Calculator", "15-year PPF maturity and yearly balance.", True),
             ("epf-calculator.html", "EPF Calculator", "Retirement corpus from employee + employer EPF.", False),
             ("ssy-calculator.html", "Sukanya Samriddhi", "SSY maturity and milestones for your daughter.", False),
+            ("nps-calculator.html", "NPS Calculator", "NPS corpus, lump sum and monthly pension at retirement.", False),
+            ("post-office-schemes.html", "Post Office Schemes", "SCSS, NSC, KVP, MIS, Time Deposit and RD returns.", False),
         ],
     },
     {
@@ -86,6 +92,7 @@ CATEGORIES = [
             ("hra-calculator.html", "HRA Calculator", "HRA exemption and tax saved on rent.", False),
             ("tds-calculator.html", "TDS Calculator", "TDS on salary, interest, rent and more.", False),
             ("gst-calculator.html", "GST Calculator", "Add or remove GST with CGST/SGST split.", False),
+            ("gratuity-calculator.html", "Gratuity Calculator", "Gratuity amount and tax under the new labour codes.", False),
         ],
     },
     {
@@ -98,12 +105,80 @@ CATEGORIES = [
             ("stock-average-calculator.html", "Stock Average", "Average buy price across multiple purchases.", False),
         ],
     },
+    {
+        "id": "tools",
+        "name": "Money Tools",
+        "blurb": "Live lookups for everyday banking and money tasks.",
+        "pages": [
+            ("ifsc-code-finder.html", "IFSC Code Finder", "Bank, branch, address and MICR for any IFSC code.", False),
+            ("currency-converter.html", "Currency Converter", "Today's rates for the rupee against 160+ currencies.", False),
+        ],
+    },
 ]
 
 # Extra search words for a calculator card (matched by the search box, not shown)
 SEARCH_KEYWORDS = {
+    "home-loan-eligibility.html": "how much loan can i get salary foir income eligible amount housing loan ltv down payment",
+    "loan-prepayment.html": "part payment prepay foreclosure reduce emi reduce tenure interest saved home loan close early",
+    "cagr-calculator.html": "compound annual growth rate return percentage stock investment growth rule of 72 doubling",
+    "nps-calculator.html": "national pension system pension retirement annuity tier 1 80ccd lump sum withdrawal",
+    "post-office-schemes.html": "scss senior citizen nsc kvp kisan vikas patra mis monthly income time deposit td rd small savings",
+    "gratuity-calculator.html": "gratuity formula 15/26 labour code payment of gratuity act retirement resignation basic da",
+    "ifsc-code-finder.html": "ifsc micr bank branch code address neft rtgs imps swift lookup search",
+    "currency-converter.html": "usd inr dollar rupee euro pound dirham aed exchange rate forex convert",
+    "fund-returns.html": "live nav today mutual fund performance historical actual xirr cagr trailing returns "
+                         "index fund nifty flexi cap small cap direct plan scheme",
     "repo-rate-impact.html": "rbi mpc policy rate hike cut increase decrease interest rate change "
                              "floating rate ebr eblr mclr home loan tenure extension",
+}
+
+# Hand-picked "Related calculators" for each page (file names; pages not in
+# the catalog yet are skipped, and same-category pages fill any gaps).
+RELATED = {
+    "emi-calculator.html": ["home-loan.html", "loan-prepayment.html", "home-loan-eligibility.html", "repo-rate-impact.html"],
+    "home-loan.html": ["home-loan-eligibility.html", "loan-prepayment.html", "repo-rate-impact.html", "hra-calculator.html"],
+    "personal-loan.html": ["emi-calculator.html", "loan-prepayment.html", "car-loan.html", "two-wheeler-loan.html"],
+    "car-loan.html": ["two-wheeler-loan.html", "personal-loan.html", "emi-calculator.html", "loan-prepayment.html"],
+    "two-wheeler-loan.html": ["car-loan.html", "personal-loan.html", "emi-calculator.html", "loan-prepayment.html"],
+    "lap-loan.html": ["home-loan.html", "emi-calculator.html", "loan-prepayment.html", "repo-rate-impact.html"],
+    "repo-rate-impact.html": ["home-loan.html", "loan-prepayment.html", "emi-calculator.html", "fd-calculator.html"],
+    "home-loan-eligibility.html": ["home-loan.html", "emi-calculator.html", "salary-calculator.html", "repo-rate-impact.html"],
+    "loan-prepayment.html": ["home-loan.html", "repo-rate-impact.html", "emi-calculator.html", "sip-calculator.html"],
+    "sip-calculator.html": ["step-up-sip-calculator.html", "fund-returns.html", "lumpsum-calculator.html", "mf-calculator.html"],
+    "lumpsum-calculator.html": ["sip-calculator.html", "cagr-calculator.html", "fund-returns.html", "fd-calculator.html"],
+    "step-up-sip-calculator.html": ["sip-calculator.html", "fund-returns.html", "nps-calculator.html", "swp-calculator.html"],
+    "swp-calculator.html": ["sip-calculator.html", "lumpsum-calculator.html", "nps-calculator.html", "fd-calculator.html"],
+    "mf-calculator.html": ["fund-returns.html", "sip-calculator.html", "cagr-calculator.html", "step-up-sip-calculator.html"],
+    "fund-returns.html": ["sip-calculator.html", "mf-calculator.html", "cagr-calculator.html", "step-up-sip-calculator.html"],
+    "cagr-calculator.html": ["fund-returns.html", "lumpsum-calculator.html", "stock-average-calculator.html", "mf-calculator.html"],
+    "fd-calculator.html": ["rd-calculator.html", "post-office-schemes.html", "ppf-calculator.html", "tds-calculator.html"],
+    "rd-calculator.html": ["fd-calculator.html", "post-office-schemes.html", "ppf-calculator.html", "sip-calculator.html"],
+    "ppf-calculator.html": ["ssy-calculator.html", "epf-calculator.html", "nps-calculator.html", "post-office-schemes.html"],
+    "epf-calculator.html": ["ppf-calculator.html", "nps-calculator.html", "gratuity-calculator.html", "salary-calculator.html"],
+    "ssy-calculator.html": ["ppf-calculator.html", "post-office-schemes.html", "sip-calculator.html", "fd-calculator.html"],
+    "nps-calculator.html": ["epf-calculator.html", "ppf-calculator.html", "swp-calculator.html", "income-tax-calculator.html"],
+    "post-office-schemes.html": ["fd-calculator.html", "ppf-calculator.html", "ssy-calculator.html", "rd-calculator.html"],
+    "income-tax-calculator.html": ["salary-calculator.html", "hra-calculator.html", "tds-calculator.html", "nps-calculator.html"],
+    "salary-calculator.html": ["income-tax-calculator.html", "hra-calculator.html", "epf-calculator.html", "gratuity-calculator.html"],
+    "hra-calculator.html": ["income-tax-calculator.html", "salary-calculator.html", "home-loan.html", "tds-calculator.html"],
+    "tds-calculator.html": ["income-tax-calculator.html", "fd-calculator.html", "salary-calculator.html", "gst-calculator.html"],
+    "gst-calculator.html": ["income-tax-calculator.html", "tds-calculator.html", "brokerage-calculator.html"],
+    "gratuity-calculator.html": ["epf-calculator.html", "salary-calculator.html", "income-tax-calculator.html", "nps-calculator.html"],
+    "brokerage-calculator.html": ["margin-calculator.html", "stock-average-calculator.html", "cagr-calculator.html"],
+    "margin-calculator.html": ["brokerage-calculator.html", "stock-average-calculator.html", "cagr-calculator.html"],
+    "stock-average-calculator.html": ["brokerage-calculator.html", "margin-calculator.html", "cagr-calculator.html"],
+    "ifsc-code-finder.html": ["currency-converter.html", "fd-calculator.html", "emi-calculator.html", "tds-calculator.html"],
+    "currency-converter.html": ["ifsc-code-finder.html", "fund-returns.html", "gst-calculator.html", "income-tax-calculator.html"],
+}
+
+# Calculators that used to live at the site root; only these get /old-name.html redirects.
+LEGACY_CALCULATORS = {
+    "emi-calculator.html", "home-loan.html", "personal-loan.html", "car-loan.html", "two-wheeler-loan.html",
+    "lap-loan.html", "sip-calculator.html", "lumpsum-calculator.html", "step-up-sip-calculator.html",
+    "swp-calculator.html", "mf-calculator.html", "fd-calculator.html", "rd-calculator.html", "ppf-calculator.html",
+    "epf-calculator.html", "ssy-calculator.html", "income-tax-calculator.html", "salary-calculator.html",
+    "hra-calculator.html", "tds-calculator.html", "gst-calculator.html", "brokerage-calculator.html",
+    "margin-calculator.html", "stock-average-calculator.html",
 }
 
 # Non-calculator pages: path -> (title, breadcrumb parent title or None)
@@ -114,6 +189,7 @@ OTHER_PAGES = {
     "extensions/whatsapp-extension.html": "ChatShield",
     "extensions/aws-credential-bridge.html": "AWS Credential Bridge",
     "guides/repo-rates.html": "RBI Repo Rate",
+    "guides/interest-rates.html": "Latest Interest Rates",
     "legal/privacy-policy.html": "Privacy Policy",
     "legal/aws-credential-bridge-privacy-policy.html": "AWS Credential Bridge Privacy Policy",
     "404.html": "Page not found",
@@ -135,6 +211,7 @@ ICONS = {
     "savings": '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/>',
     "tax": '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
     "trading": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    "tools": '<circle cx="12" cy="12" r="9"/><path d="M14.8 9a2.6 2.6 0 0 0-2.3-1.2h-1a2.2 2.2 0 0 0 0 4.4h1a2.2 2.2 0 0 1 0 4.4h-1A2.6 2.6 0 0 1 9.2 15"/><path d="M12 6.5v1.3M12 16.6v1.4"/>',
     "chevron": '<path d="m6 9 6 6 6-6"/>',
     "arrow": '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
 }
@@ -158,7 +235,7 @@ def all_calculators():
 
 def legacy_redirects():
     """Old root URL -> new URL."""
-    out = {f: calc_url(cat["id"], f) for cat, f, *_ in all_calculators()}
+    out = {f: calc_url(cat["id"], f) for cat, f, *_ in all_calculators() if f in LEGACY_CALCULATORS}
     out.update(LEGACY_ROOT_PAGES)
     return out
 
@@ -240,7 +317,7 @@ def render_header(current_url):
 {cols_html}
                         </div>
                     </li>
-                    <li class="nav-item">{nav_link('/guides/repo-rates.html', 'Repo Rate')}</li>
+                    <li class="nav-item">{nav_link('/guides/interest-rates.html', 'Latest Rates')}</li>
                     <li class="nav-item">{nav_link('/extensions/', 'Extensions')}</li>
                 </ul>
                 <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
@@ -274,6 +351,7 @@ def render_footer():
                 </a>
                 <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
                 <ul class="footer-links">
+                    <li><a href="/guides/interest-rates.html">Latest Interest Rates</a></li>
                     <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
                     <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
                     <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
@@ -354,6 +432,42 @@ def render_catalog():
         <!-- catalog:end -->"""
 
 
+def render_related(path):
+    if not path.startswith("calculators/") or path == "calculators/index.html":
+        return None
+    filename = path.split("/")[-1]
+    by_file = {f: (cat, name, desc) for cat, f, name, desc, _p in all_calculators()}
+    if filename not in by_file:
+        return None
+    own_cat = by_file[filename][0]
+    picks = [f for f in RELATED.get(filename, []) if f in by_file and f != filename]
+    for f, *_ in own_cat["pages"]:
+        if len(picks) >= 4:
+            break
+        if f != filename and f not in picks:
+            picks.append(f)
+    cards = "\n".join(
+        f"""                <a class="tool-card" href="{calc_url(by_file[f][0]['id'], f)}">
+                    <span class="tool-card-title">{html.escape(by_file[f][1])}</span>
+                    <span class="tool-card-desc">{html.escape(by_file[f][2])}</span>
+                    {icon('arrow', 'icon icon-sm tool-card-arrow')}
+                </a>"""
+        for f in picks[:4]
+    )
+    return f"""<!-- related:start -->
+        <section class="related" aria-labelledby="related-title">
+            <h2 id="related-title">Related calculators</h2>
+            <div class="tool-grid">
+{cards}
+            </div>
+        </section>
+        <!-- related:end -->"""
+
+
+def calculator_count():
+    return sum(1 for cat, *_ in all_calculators() if cat["id"] != "tools")
+
+
 def render_popular():
     chips = "\n".join(
         f'                <a class="chip" href="{calc_url(cat["id"], f)}">{html.escape(name)}</a>'
@@ -386,6 +500,14 @@ def sync_page(path):
         new = replace_block(new, "breadcrumb", render_breadcrumb(path))
     new = replace_block(new, "catalog", render_catalog())
     new = replace_block(new, "popular", render_popular())
+    related = render_related(path)
+    if related:
+        if "<!-- related:start -->" not in new:
+            new = new.replace("\n    </main>", "\n        <!-- related:start --><!-- related:end -->\n    </main>", 1)
+        new = replace_block(new, "related", related)
+    if path == "index.html":
+        n = calculator_count()
+        new = re.sub(r"\b\d+ free (financial )?calculators", lambda m: f"{n} free {m.group(1) or ''}calculators", new)
     return full, text, new
 
 

@@ -92,6 +92,8 @@
                                 <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
                                 <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
                                 <li><a href="/calculators/loans/repo-rate-impact.html">Repo Rate Impact</a></li>
+                                <li><a href="/calculators/loans/home-loan-eligibility.html">Home Loan Eligibility</a></li>
+                                <li><a href="/calculators/loans/loan-prepayment.html">Loan Prepayment</a></li>
                             </ul>
                         </div>
                         <div class="mega-col">
@@ -102,6 +104,8 @@
                                 <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
                                 <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
                                 <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                                <li><a href="/calculators/investments/fund-returns.html">Fund Returns (Live NAV)</a></li>
+                                <li><a href="/calculators/investments/cagr-calculator.html">CAGR Calculator</a></li>
                             </ul>
                         </div>
                         <div class="mega-col">
@@ -112,6 +116,8 @@
                                 <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
                                 <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
                                 <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                                <li><a href="/calculators/savings/nps-calculator.html">NPS Calculator</a></li>
+                                <li><a href="/calculators/savings/post-office-schemes.html">Post Office Schemes</a></li>
                             </ul>
                         </div>
                         <div class="mega-col">
@@ -122,6 +128,7 @@
                                 <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
                                 <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
                                 <li><a href="/calculators/tax/gst-calculator.html" aria-current="page">GST Calculator</a></li>
+                                <li><a href="/calculators/tax/gratuity-calculator.html">Gratuity Calculator</a></li>
                             </ul>
                         </div>
                         <div class="mega-col">
@@ -132,9 +139,16 @@
                                 <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
                             </ul>
                         </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9a2.6 2.6 0 0 0-2.3-1.2h-1a2.2 2.2 0 0 0 0 4.4h1a2.2 2.2 0 0 1 0 4.4h-1A2.6 2.6 0 0 1 9.2 15"/><path d="M12 6.5v1.3M12 16.6v1.4"/></svg>Money Tools</p>
+                            <ul>
+                                <li><a href="/calculators/tools/ifsc-code-finder.html">IFSC Code Finder</a></li>
+                                <li><a href="/calculators/tools/currency-converter.html">Currency Converter</a></li>
+                            </ul>
+                        </div>
                         </div>
                     </li>
-                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/interest-rates.html">Latest Rates</a></li>
                     <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
                 </ul>
                 <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
@@ -308,6 +322,61 @@
                 </div>
             </div>
         </div>
+        <section class="calc-content" aria-label="How this calculator works">
+            <h2>How to calculate GST</h2>
+            <p><strong>Adding GST</strong> to a price before tax:</p>
+            <div class="formula">GST = Amount × Rate ÷ 100 &nbsp;&nbsp; Final price = Amount + GST</div>
+            <p><strong>Removing GST</strong> from a price that includes tax:</p>
+            <div class="formula">GST = Price × Rate ÷ (100 + Rate) &nbsp;&nbsp; Base amount = Price − GST</div>
+            <h3>Worked example</h3>
+            <p>₹10,000 plus 18% GST: GST is ₹1,800 and the final price is <strong>₹11,800</strong>. For a sale within a state, this is split as ₹900 CGST and ₹900 SGST. For a sale to another state, the full ₹1,800 is IGST. Going the other way, a GST-inclusive price of ₹11,800 contains ₹11,800 × 18 ÷ 118 = ₹1,800 of GST.</p>
+            <h3>GST rates from 22 September 2025</h3>
+            <p>GST rates were simplified into two main slabs, <strong>5%</strong> and <strong>18%</strong>, plus a <strong>40%</strong> rate for luxury and sin goods. Most items earlier at 12% moved to 5%, and most at 28% moved to 18%. Gold and silver stay at 3%. Many everyday items, including some foods, medicines and individual health and life insurance, became exempt. Always check the rate for your exact HSN or SAC code.</p>
+            <h3>Who must register for GST?</h3>
+            <p>Businesses supplying goods with turnover above ₹40 lakh a year (₹20 lakh in some states), or services above ₹20 lakh (₹10 lakh in special-category states). Some businesses, such as e-commerce sellers and inter-state suppliers, must register regardless of turnover.</p>
+        </section>
+        <section class="faq faq-list calc-section" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">How do I remove 18% GST from a price?</button>
+                <div class="faq-answer" hidden>Multiply the price by 18/118 to get the GST, then subtract it. For ₹1,180 the GST is ₹180 and the base price is ₹1,000.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">What is the difference between CGST, SGST and IGST?</button>
+                <div class="faq-answer" hidden>Within a state, GST is split equally into Central GST and State GST. Between states, the whole amount is Integrated GST, collected by the centre and shared with the destination state.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Is the 12% GST slab still in use?</button>
+                <div class="faq-answer" hidden>For most goods and services, no. From 22 September 2025, most items at 12% moved to 5% and most at 28% moved to 18%. A few items still have special rates.</div>
+            </div>
+        </section>
+        <!-- related:start -->
+        <section class="related" aria-labelledby="related-title">
+            <h2 id="related-title">Related calculators</h2>
+            <div class="tool-grid">
+                <a class="tool-card" href="/calculators/tax/income-tax-calculator.html">
+                    <span class="tool-card-title">Income Tax Calculator</span>
+                    <span class="tool-card-desc">Compare old vs new regime tax liability.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/tax/tds-calculator.html">
+                    <span class="tool-card-title">TDS Calculator</span>
+                    <span class="tool-card-desc">TDS on salary, interest, rent and more.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/trading/brokerage-calculator.html">
+                    <span class="tool-card-title">Brokerage Calculator</span>
+                    <span class="tool-card-desc">Brokerage, STT, GST and net P&amp;L per trade.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/tax/salary-calculator.html">
+                    <span class="tool-card-title">Salary Calculator</span>
+                    <span class="tool-card-desc">CTC to in-hand salary with deductions.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+            </div>
+        </section>
+        <!-- related:end -->
     </main>
 
     <!-- site-footer:start -->
@@ -320,6 +389,7 @@
                 </a>
                 <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
                 <ul class="footer-links">
+                    <li><a href="/guides/interest-rates.html">Latest Interest Rates</a></li>
                     <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
                     <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
                     <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
@@ -336,6 +406,8 @@
                         <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
                         <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
                         <li><a href="/calculators/loans/repo-rate-impact.html">Repo Rate Impact</a></li>
+                        <li><a href="/calculators/loans/home-loan-eligibility.html">Home Loan Eligibility</a></li>
+                        <li><a href="/calculators/loans/loan-prepayment.html">Loan Prepayment</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -346,6 +418,8 @@
                         <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
                         <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
                         <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                        <li><a href="/calculators/investments/fund-returns.html">Fund Returns (Live NAV)</a></li>
+                        <li><a href="/calculators/investments/cagr-calculator.html">CAGR Calculator</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -356,6 +430,8 @@
                         <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
                         <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
                         <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                        <li><a href="/calculators/savings/nps-calculator.html">NPS Calculator</a></li>
+                        <li><a href="/calculators/savings/post-office-schemes.html">Post Office Schemes</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -366,6 +442,7 @@
                         <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
                         <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
                         <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                        <li><a href="/calculators/tax/gratuity-calculator.html">Gratuity Calculator</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -374,6 +451,13 @@
                         <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
                         <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
                         <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Money Tools</p>
+                    <ul>
+                        <li><a href="/calculators/tools/ifsc-code-finder.html">IFSC Code Finder</a></li>
+                        <li><a href="/calculators/tools/currency-converter.html">Currency Converter</a></li>
                     </ul>
                 </div>
         </div>
