@@ -48,6 +48,7 @@ CATEGORIES = [
             ("car-loan.html", "Car Loan EMI", "Work out the EMI and interest on a new or used car loan.", False),
             ("two-wheeler-loan.html", "Two-Wheeler Loan EMI", "EMI and interest for bike and scooter loans.", False),
             ("lap-loan.html", "Loan Against Property", "EMI and repayment schedule for LAP loans.", False),
+            ("repo-rate-impact.html", "Repo Rate Impact", "How a repo rate change moves your home loan EMI or tenure.", False),
         ],
     },
     {

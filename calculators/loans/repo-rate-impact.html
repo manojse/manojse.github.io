@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7KZY0CS6R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-K7KZY0CS6R');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="See how an RBI repo rate hike or cut changes your home loan. Compare a higher or lower EMI against a longer or shorter tenure, with the total interest difference.">
+    <title>Repo Rate Impact Calculator - Home Loan EMI vs Tenure | Skrollmates</title>
+    <link rel="canonical" href="https://skrollmates.com/calculators/loans/repo-rate-impact.html">
+    <meta property="og:title" content="Repo Rate Impact Calculator - Home Loan EMI vs Tenure">
+    <meta property="og:description" content="How much will the latest repo rate change cost or save you? Compare EMI change vs tenure change on your home loan.">
+    <meta property="og:url" content="https://skrollmates.com/calculators/loans/repo-rate-impact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="robots" content="index, follow">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3029851571351657"
+        crossorigin="anonymous"></script>
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <link rel="stylesheet" href="/assets/css/calculator.css">
+    <style>
+        .repo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .repo-chip {
+            min-height: 36px;
+            padding: 6px 12px;
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--ink);
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+        .repo-chip:hover { border-color: var(--brand); color: var(--brand-800); }
+        .repo-chip.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+        .repo-note {
+            margin-top: 20px;
+            padding: 14px 16px;
+            border-radius: var(--radius);
+            background: var(--brand-50);
+            border: 1px solid var(--brand-100);
+            color: var(--brand-950);
+            font-size: 0.9rem;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .option-card {
+            padding: 16px;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .option-card h4 {
+            margin: 0 0 4px;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+        .option-card .option-sub { margin: 0 0 12px; font-size: 0.8rem; color: rgba(236, 253, 245, 0.7); }
+        .option-card .result-item { padding: 8px 0; }
+        .option-card .result-value { font-size: 1rem; white-space: nowrap; }
+        .option-card .result-label { font-size: 0.875rem; }
+        .delta-up { color: #fca5a5 !important; }
+        .delta-down { color: #86efac !important; }
+        .scenario-section { margin-top: 32px; }
+        .scenario-table td.num, .scenario-table th.num { text-align: right; }
+        .scenario-table tr.current td { background: var(--brand-50); font-weight: 700; }
+        .scenario-table .up { color: #b91c1c; }
+        .scenario-table .down { color: #15803d; }
+        .warn {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(248, 113, 113, 0.15);
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            color: #fee2e2;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 640px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Repo Rate Impact Calculator",
+        "description": "See how a repo rate change affects your home loan EMI, tenure and total interest",
+        "url": "https://skrollmates.com/calculators/loans/repo-rate-impact.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false" data-current="true">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                                <li><a href="/calculators/loans/repo-rate-impact.html" aria-current="page">Repo Rate Impact</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main" class="calculator-container">
+        <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#loans">Loans &amp; EMI</a></li><li aria-current="page">Repo Rate Impact</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Loans & EMI", "item": "https://skrollmates.com/calculators/#loans"}, {"@type": "ListItem", "position": 4, "name": "Repo Rate Impact", "item": "https://skrollmates.com/calculators/loans/repo-rate-impact.html"}]}</script>
+        <!-- breadcrumb:end -->
+        <h1>Repo Rate Impact Calculator</h1>
+        <p>See what an RBI repo rate change does to your home loan. Compare a new EMI with a new tenure, and the total interest you would pay either way.</p>
+
+        <div class="calc-grid">
+            <div class="inputs-section">
+                <div class="input-group">
+                    <label class="input-label" for="outstanding">Outstanding Loan Amount (₹)</label>
+                    <input type="text" inputmode="numeric" id="outstanding" class="input-field" value="50,00,000">
+                    <small>The principal you still owe today, as shown in your loan statement.</small>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="currentRate">Current Interest Rate (% per year)</label>
+                    <input type="number" id="currentRate" class="input-field" value="8.5" min="1" max="20" step="0.05">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="remainingYears">Remaining Tenure (years)</label>
+                    <input type="number" id="remainingYears" class="input-field" value="20" min="1" max="30" step="0.5">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="repoChange">Repo Rate Change (basis points)</label>
+                    <input type="number" id="repoChange" class="input-field" value="50" min="-300" max="300" step="5">
+                    <div class="repo-chips" role="group" aria-label="Quick repo rate changes">
+                        <button type="button" class="repo-chip" data-bps="-50">−50</button>
+                        <button type="button" class="repo-chip" data-bps="-25">−25</button>
+                        <button type="button" class="repo-chip" data-bps="25">+25</button>
+                        <button type="button" class="repo-chip active" data-bps="50">+50</button>
+                        <button type="button" class="repo-chip" data-bps="75">+75</button>
+                        <button type="button" class="repo-chip" data-bps="100">+100</button>
+                    </div>
+                    <small>100 basis points = 1%. Positive for a hike, negative for a cut. The RBI raised the repo rate by 50 bps to 6.00% on 4 December 2026.</small>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="passThrough">Loan Benchmark</label>
+                    <select id="passThrough" class="select-field">
+                        <option value="100" selected>Repo-linked (EBLR): full change passed on</option>
+                        <option value="75">MCLR: about 75% passed on</option>
+                        <option value="50">MCLR / base rate: about 50% passed on</option>
+                        <option value="custom">Custom pass-through</option>
+                    </select>
+                    <small>Repo-linked loans reset by the full change, usually within 3 months. MCLR loans move more slowly and often by less.</small>
+                </div>
+
+                <div class="input-group" id="customPassGroup" hidden>
+                    <label class="input-label" for="customPass">Pass-through (%)</label>
+                    <input type="number" id="customPass" class="input-field" value="100" min="0" max="150" step="5">
+                </div>
+
+                <button type="button" class="calc-btn" id="calcBtn">Compare Impact</button>
+                <button type="button" class="print-btn" onclick="window.print()">Print Results</button>
+
+                <div class="repo-note">
+                    <strong>Your options when rates change:</strong> RBI rules require lenders to let you choose between a higher EMI, a longer tenure or a mix of both, and to offer a switch to a fixed rate. Banks usually extend the tenure by default, so ask if you prefer to keep it.
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="results-panel">
+                    <h3 style="margin-top: 0; margin-bottom: 25px;">Impact on Your Loan</h3>
+
+                    <div class="result-item">
+                        <span class="result-label">Interest Rate:</span>
+                        <span class="result-value" id="rateChange">8.50% → 9.00%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Current EMI:</span>
+                        <span class="result-value" id="currentEmi">₹43,391</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Interest Still to Pay (today):</span>
+                        <span class="result-value" id="currentInterest">₹54,13,879</span>
+                    </div>
+
+                    <div class="options-grid">
+                        <div class="option-card">
+                            <h4>Option A: Change EMI</h4>
+                            <p class="option-sub">Tenure stays at <span id="tenureKeep">20 years</span></p>
+                            <div class="result-item">
+                                <span class="result-label">New EMI:</span>
+                                <span class="result-value" id="newEmi">₹44,986</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">EMI change:</span>
+                                <span class="result-value" id="emiDelta">+₹1,595/mo</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Total interest change:</span>
+                                <span class="result-value" id="interestDeltaA">+₹3,82,823</span>
+                            </div>
+                        </div>
+                        <div class="option-card">
+                            <h4>Option B: Change Tenure</h4>
+                            <p class="option-sub">EMI stays at <span id="emiKeep">₹43,391</span></p>
+                            <div class="result-item">
+                                <span class="result-label">New tenure:</span>
+                                <span class="result-value" id="newTenure">22y 8m</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Tenure change:</span>
+                                <span class="result-value" id="tenureDelta">+32 months</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Total interest change:</span>
+                                <span class="result-value" id="interestDeltaB">+₹13,51,170</span>
+                            </div>
+                            <div class="warn" id="tenureWarn" hidden></div>
+                        </div>
+                    </div>
+
+                    <div class="result-item highlight" style="margin-top: 12px; border-bottom: none;">
+                        <span class="result-label" id="verdictLabel">Option A saves you:</span>
+                        <span class="result-value" id="verdict">₹9,68,347</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="balanceChart" aria-label="Outstanding balance over time"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="scenario-section">
+            <h2>Compare repo rate scenarios</h2>
+            <p>The same loan under different repo rate moves, using your benchmark's pass-through. EMI and interest figures assume you keep the tenure (Option A); the last column shows the tenure if you keep the EMI instead (Option B).</p>
+            <div class="table-wrapper" style="max-height: none;">
+                <table class="year-table scenario-table">
+                    <thead>
+                        <tr>
+                            <th>Repo change</th>
+                            <th class="num">New rate</th>
+                            <th class="num">New EMI</th>
+                            <th class="num">EMI change</th>
+                            <th class="num">Total interest change</th>
+                            <th class="num">Tenure if EMI kept</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scenarioBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="faq faq-list" style="margin-top: 40px;" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">How does the repo rate affect my home loan?</button>
+                <div class="faq-answer" hidden>Most floating-rate home loans taken since October 2019 are linked to an external benchmark, usually the RBI repo rate. Your rate is the repo rate plus a fixed spread, so when the repo rate moves, your loan rate moves by the same amount at the next reset, typically within three months. Older loans on MCLR or base rate also follow, but more slowly and often by less.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Is it better to increase the EMI or the tenure?</button>
+                <div class="faq-answer" hidden>If you can afford it, raising the EMI almost always costs far less in total interest, because a longer tenure means paying interest for more years. Extending the tenure keeps your monthly budget the same but can add lakhs to the total cost. When rates fall, keeping the EMI and letting the tenure shrink saves the most.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Why does the calculator say my EMI no longer covers the interest?</button>
+                <div class="faq-answer" hidden>If the rate rises enough, your existing EMI can fall below the monthly interest, so the loan would never be repaid by extending the tenure alone (negative amortisation). In that case lenders have to raise the EMI, or you can prepay part of the principal.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Is there a limit on how far the tenure can be extended?</button>
+                <div class="faq-answer" hidden>Yes. Banks cap the tenure so the loan ends before a maximum age, often 70 or 75, and the total tenure usually cannot exceed 30 years. If the extension would cross that limit, the bank will raise your EMI instead.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Does a prepayment help when rates go up?</button>
+                <div class="faq-answer" hidden>Yes. Prepaying reduces the principal that the higher rate applies to, which can offset the increase. Lenders cannot charge prepayment penalties on floating-rate home loans taken by individuals.</div>
+            </div>
+        </section>
+
+        <p style="margin-top: 24px; color: var(--muted); font-size: 0.9rem;">Results are estimates based on standard EMI maths and assume the full new rate applies from your next EMI. See the <a href="/guides/repo-rates.html">repo rate guide</a> for the latest RBI decisions, or the <a href="/calculators/loans/home-loan.html">home loan EMI calculator</a> for a full schedule.</p>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                        <li><a href="/calculators/loans/repo-rate-impact.html">Repo Rate Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        (function () {
+            'use strict';
+            let chart = null;
+            const $ = id => document.getElementById(id);
+            const inr = v => '₹' + Math.round(v).toLocaleString('en-IN');
+            const signedInr = v => (v > 0.5 ? '+' : v < -0.5 ? '−' : '') + inr(Math.abs(v));
+
+            function parseAmount(str) {
+                const v = parseFloat(String(str).replace(/[^\d.]/g, ''));
+                return isNaN(v) ? 0 : v;
+            }
+
+            function emiFor(P, annualRate, n) {
+                const r = annualRate / 12 / 100;
+                if (n <= 0) return 0;
+                if (r === 0) return P / n;
+                const f = Math.pow(1 + r, n);
+                return P * r * f / (f - 1);
+            }
+
+            // Repay P at annualRate with a fixed EMI; returns months taken, total interest and the yearly balance path.
+            function amortise(P, annualRate, emi, maxMonths) {
+                const r = annualRate / 12 / 100;
+                let bal = P, interest = 0, months = 0;
+                const path = [P];
+                if (emi <= bal * r + 1e-9) return { months: Infinity, interest: Infinity, path };
+                while (bal > 0.005 && months < maxMonths) {
+                    const i = bal * r;
+                    const pay = Math.min(emi, bal + i);
+                    interest += i;
+                    bal = bal + i - pay;
+                    months++;
+                    if (months % 12 === 0) path.push(Math.max(0, bal));
+                }
+                if (months % 12 !== 0) path.push(Math.max(0, bal));
+                return { months, interest, path };
+            }
+
+            function fmtTenure(m) {
+                if (!isFinite(m)) return 'Never repaid';
+                const y = Math.floor(m / 12), mo = m % 12;
+                return (y ? y + 'y ' : '') + mo + 'm';
+            }
+
+            function passThroughPct() {
+                const sel = $('passThrough').value;
+                if (sel === 'custom') {
+                    const v = parseFloat($('customPass').value);
+                    return isNaN(v) ? 100 : Math.max(0, v);
+                }
+                return parseFloat(sel);
+            }
+
+            function scenario(P, rate, months, bps, pass) {
+                const newRate = Math.max(0, rate + (bps / 100) * (pass / 100));
+                const curEmi = emiFor(P, rate, months);
+                const base = amortise(P, rate, curEmi, months + 1);
+                const newEmi = emiFor(P, newRate, months);
+                const a = amortise(P, newRate, newEmi, months + 1);
+                const b = amortise(P, newRate, curEmi, 1200);
+                return { newRate, curEmi, base, newEmi, a, b };
+            }
+
+            function setDelta(el, value, text) {
+                el.textContent = text;
+                el.classList.toggle('delta-up', value > 0.5);
+                el.classList.toggle('delta-down', value < -0.5);
+            }
+
+            function calculate() {
+                const P = parseAmount($('outstanding').value);
+                const rate = Math.max(0, parseFloat($('currentRate').value) || 0);
+                const years = Math.max(0, parseFloat($('remainingYears').value) || 0);
+                const bpsRaw = parseFloat($('repoChange').value);
+                const bps = isNaN(bpsRaw) ? 0 : bpsRaw;
+                const pass = passThroughPct();
+                const months = Math.round(years * 12);
+
+                document.querySelectorAll('.repo-chip').forEach(c => c.classList.toggle('active', parseFloat(c.dataset.bps) === bps));
+                if (P <= 0 || months <= 0) return;
+
+                const s = scenario(P, rate, months, bps, pass);
+
+                $('rateChange').textContent = rate.toFixed(2) + '% → ' + s.newRate.toFixed(2) + '%';
+                $('currentEmi').textContent = inr(s.curEmi);
+                $('currentInterest').textContent = inr(s.base.interest);
+                $('tenureKeep').textContent = fmtTenure(months).replace(/ 0m$/, '');
+                $('emiKeep').textContent = inr(s.curEmi);
+
+                const emiDiff = s.newEmi - s.curEmi;
+                const intA = s.a.interest - s.base.interest;
+                $('newEmi').textContent = inr(s.newEmi);
+                setDelta($('emiDelta'), emiDiff, signedInr(emiDiff) + '/mo');
+                setDelta($('interestDeltaA'), intA, signedInr(intA));
+
+                const warn = $('tenureWarn');
+                if (!isFinite(s.b.months)) {
+                    $('newTenure').textContent = 'Not possible';
+                    setDelta($('tenureDelta'), 1, '—');
+                    setDelta($('interestDeltaB'), 1, '—');
+                    warn.hidden = false;
+                    warn.textContent = 'Your current EMI would not even cover the monthly interest at ' + s.newRate.toFixed(2) + '%. The bank would have to raise your EMI.';
+                    $('verdictLabel').textContent = 'Recommended:';
+                    $('verdict').textContent = 'Option A';
+                } else {
+                    warn.hidden = true;
+                    const tDiff = s.b.months - months;
+                    const intB = s.b.interest - s.base.interest;
+                    $('newTenure').textContent = fmtTenure(s.b.months);
+                    setDelta($('tenureDelta'), tDiff, (tDiff > 0 ? '+' : tDiff < 0 ? '−' : '') + Math.abs(tDiff) + ' months');
+                    setDelta($('interestDeltaB'), intB, signedInr(intB));
+                    if (s.b.months > 360) {
+                        warn.hidden = false;
+                        warn.textContent = 'This would push the total tenure past 30 years, which most banks do not allow. Expect an EMI increase instead.';
+                    }
+                    const gap = Math.abs(s.a.interest - s.b.interest);
+                    if (gap < 1) {
+                        $('verdictLabel').textContent = 'Difference between options:';
+                        $('verdict').textContent = '₹0';
+                    } else if (s.a.interest < s.b.interest) {
+                        $('verdictLabel').textContent = 'Option A (change EMI) saves:';
+                        $('verdict').textContent = inr(gap);
+                    } else {
+                        $('verdictLabel').textContent = 'Option B (change tenure) saves:';
+                        $('verdict').textContent = inr(gap);
+                    }
+                }
+
+                drawChart(s, months);
+                drawScenarios(P, rate, months, pass, bps);
+            }
+
+            function drawChart(s, months) {
+                if (typeof Chart === 'undefined') return;
+                const len = Math.max(s.base.path.length, s.a.path.length, isFinite(s.b.months) ? s.b.path.length : 0);
+                const labels = Array.from({ length: len }, (_, i) => i === 0 ? 'Now' : 'Yr ' + i);
+                const pad = arr => arr.concat(Array(Math.max(0, len - arr.length)).fill(null));
+                const datasets = [
+                    { label: 'Current rate', data: pad(s.base.path), borderColor: '#94a3b8', borderDash: [6, 4], pointRadius: 0, borderWidth: 2, tension: 0.2 },
+                    { label: 'Option A: change EMI', data: pad(s.a.path), borderColor: '#0f766e', pointRadius: 0, borderWidth: 2.5, tension: 0.2 }
+                ];
+                if (isFinite(s.b.months)) {
+                    datasets.push({ label: 'Option B: change tenure', data: pad(s.b.path), borderColor: '#f59e0b', pointRadius: 0, borderWidth: 2.5, tension: 0.2 });
+                }
+                if (chart) chart.destroy();
+                chart = new Chart($('balanceChart').getContext('2d'), {
+                    type: 'line',
+                    data: { labels, datasets },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: {
+                            title: { display: true, text: 'Outstanding balance', color: '#0f172a' },
+                            legend: { position: 'bottom', labels: { color: '#0f172a', usePointStyle: true, padding: 12 } },
+                            tooltip: { callbacks: { label: c => c.parsed.y == null ? null : c.dataset.label + ': ' + inr(c.parsed.y) } }
+                        },
+                        scales: {
+                            y: { ticks: { color: '#475569', callback: v => v >= 1e7 ? '₹' + (v / 1e7).toFixed(1) + 'Cr' : '₹' + Math.round(v / 1e5) + 'L' } },
+                            x: { ticks: { color: '#475569', maxTicksLimit: 8 } }
+                        }
+                    }
+                });
+            }
+
+            function drawScenarios(P, rate, months, pass, selected) {
+                const steps = [-100, -50, -25, 0, 25, 50, 75, 100];
+                if (steps.indexOf(selected) === -1) { steps.push(selected); steps.sort((a, b) => a - b); }
+                const body = $('scenarioBody');
+                body.innerHTML = '';
+                steps.forEach(bps => {
+                    const s = scenario(P, rate, months, bps, pass);
+                    const emiDiff = s.newEmi - s.curEmi;
+                    const intDiff = s.a.interest - s.base.interest;
+                    const cls = v => v > 0.5 ? 'up' : v < -0.5 ? 'down' : '';
+                    const tr = body.insertRow();
+                    if (bps === selected) tr.className = 'current';
+                    const cells = [
+                        (bps > 0 ? '+' : bps < 0 ? '−' : '') + Math.abs(bps) + ' bps' + (bps === 0 ? ' (no change)' : ''),
+                        s.newRate.toFixed(2) + '%',
+                        inr(s.newEmi),
+                        signedInr(emiDiff),
+                        signedInr(intDiff),
+                        isFinite(s.b.months) ? fmtTenure(s.b.months) : 'EMI too low'
+                    ];
+                    cells.forEach((text, i) => {
+                        const td = tr.insertCell();
+                        td.textContent = text;
+                        if (i > 0) td.className = 'num';
+                        if (i === 3 && cls(emiDiff)) td.classList.add(cls(emiDiff));
+                        if (i === 4 && cls(intDiff)) td.classList.add(cls(intDiff));
+                    });
+                });
+            }
+
+            function formatAmountInput(input) {
+                const v = parseAmount(input.value);
+                if (input.value.trim() !== '') input.value = Math.round(v).toLocaleString('en-IN');
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const amount = $('outstanding');
+                amount.addEventListener('input', () => { formatAmountInput(amount); calculate(); });
+                ['currentRate', 'remainingYears', 'repoChange', 'customPass'].forEach(id => {
+                    $(id).addEventListener('input', calculate);
+                });
+                $('passThrough').addEventListener('change', () => {
+                    $('customPassGroup').hidden = $('passThrough').value !== 'custom';
+                    calculate();
+                });
+                document.querySelectorAll('.repo-chip').forEach(chip => {
+                    chip.addEventListener('click', () => { $('repoChange').value = chip.dataset.bps; calculate(); });
+                });
+                $('calcBtn').addEventListener('click', calculate);
+                calculate();
+            });
+        })();
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
