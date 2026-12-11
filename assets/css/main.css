@@ -315,6 +315,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 @media (max-width: 960px) {
+    /* backdrop-filter would make the header the containing block for the
+       fixed-position menu panel, collapsing it to the header's height */
+    .site-header {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--surface);
+    }
+
     .nav-toggle { display: inline-flex; }
 
     .site-nav {
