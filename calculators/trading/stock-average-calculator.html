@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate stock average price for multiple purchases. Stock averaging calculator with breakeven analysis and profit/loss projections.">
+    <title>Stock Average Calculator - Stock Averaging Down Calculator | Skrollmates</title>
+    <link rel="canonical" href="https://skrollmates.com/calculators/trading/stock-average-calculator.html">
+    <meta property="og:title" content="Stock Average Calculator - Stock Averaging Down Calculator">
+    <meta property="og:description" content="Calculate average stock price and analyze averaging down strategies with profit/loss projections.">
+    <meta property="og:url" content="https://skrollmates.com/calculators/trading/stock-average-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="robots" content="index, follow">
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <link rel="stylesheet" href="/assets/css/calculator.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Stock Average Calculator",
+        "description": "Calculate average stock price and breakeven analysis for multiple stock purchases",
+        "url": "https://skrollmates.com/calculators/trading/stock-average-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+    <style>
+        /* Page-specific styles (shared calculator styles live in /assets/css/calculator.css) */
+        .transaction-entry {
+            border: 2px solid #f0fdf4;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f8fffe;
+            position: relative;
+        }
+
+        .transaction-entry.negative {
+            border-color: #ffcdd2;
+            background: #fdf2f2;
+        }
+
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .transaction-number {
+            font-weight: 600;
+            color: #15803d;
+            font-size: 18px;
+        }
+
+        .remove-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .transaction-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .result-item.highlight {
+            background: rgba(255,255,255,0.1);
+            margin: 10px -15px;
+            padding: 15px;
+            border-radius: 6px;
+            border-bottom: none;
+        }
+
+        .transactions-table {
+            background: white;
+            border-radius: 8px;
+            margin-top: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .transactions-table h4 {
+            background: #15803d;
+            color: white;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .trans-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .trans-table th, .trans-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .trans-table th {
+            background: #f1f5f9;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .trans-table .amount {
+            text-align: right;
+        }
+
+        .analysis-panel {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .analysis-panel h4 {
+            margin-top: 0;
+            color: #15803d;
+            border-bottom: 2px solid #f0fdf4;
+            padding-bottom: 10px;
+        }
+
+        .breakeven-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .breakeven-item {
+            background: #f0fdf4;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border-left: 4px solid #16a34a;
+        }
+
+        .breakeven-item.negative {
+            background: #fef2f2;
+            border-left-color: #dc2626;
+        }
+
+        .breakeven-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #15803d;
+            margin-bottom: 5px;
+        }
+
+        .breakeven-value.negative {
+            color: #b91c1c;
+        }
+
+        .breakeven-label {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .scenario-analysis {
+            margin-top: 20px;
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .scenario-item {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .scenario-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+
+        .scenario-pl {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .scenario-pl.profit {
+            color: #16a34a;
+        }
+
+        .scenario-pl.loss {
+            color: #dc2626;
+        }
+
+        .add-btn {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .add-btn {
+            background: #115e59;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #115e59;
+        }
+
+        .strategy-tips {
+            background: #fffbeb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #d97706;
+        }
+
+        .strategy-tips h4 {
+            margin-top: 0;
+            color: #e65100;
+        }
+
+        .strategy-tips ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .strategy-tips li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .transaction-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .breakeven-info {
+                grid-template-columns: 1fr;
+            }
+
+            .scenario-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false" data-current="true">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html" aria-current="page">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main" class="calculator-container">
+        <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#trading">Trading</a></li><li aria-current="page">Stock Average</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Trading", "item": "https://skrollmates.com/calculators/#trading"}, {"@type": "ListItem", "position": 4, "name": "Stock Average", "item": "https://skrollmates.com/calculators/trading/stock-average-calculator.html"}]}</script>
+        <!-- breadcrumb:end -->
+        <h1>Stock Average Calculator</h1>
+        <p>Calculate average stock price for multiple purchases and analyze your averaging down strategy with breakeven projections.</p>
+        
+        <div class="calc-grid">
+            <div class="inputs-section">
+                <div class="input-group">
+                    <label class="input-label" for="currentPrice">Current Market Price (₹)</label>
+                    <input type="text" id="currentPrice" class="input-field" value="1,200" placeholder="Enter current price">
+                </div>
+                
+                <div id="transactionsContainer">
+                    <div class="transaction-entry" data-transaction="1">
+                        <div class="transaction-header">
+                            <span class="transaction-number">Purchase 1</span>
+                        </div>
+                        <div class="transaction-grid">
+                            <div class="input-group">
+                                <label class="input-label">Quantity</label>
+                                <input type="number" class="quantity-input input-field" value="100" min="1" step="1">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Price (₹)</label>
+                                <input type="text" class="price-input input-field" value="1,500" placeholder="Purchase price">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="addTransaction()" class="add-btn">Add Another Purchase</button>
+                <button onclick="calculateAverage()" class="calc-btn">Calculate Average</button>
+                <button onclick="printResults()" class="print-btn">Print Results</button>
+                
+                <div class="strategy-tips">
+                    <h4>💡 Averaging Down Tips</h4>
+                    <ul>
+                        <li>Only average down on fundamentally strong stocks</li>
+                        <li>Set a maximum limit on total investment</li>
+                        <li>Avoid averaging down on speculative stocks</li>
+                        <li>Consider the overall market trend</li>
+                        <li>Have a clear exit strategy</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div class="results-panel">
+                    <h3 style="margin-top: 0; margin-bottom: 25px;">Portfolio Summary</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Quantity:</span>
+                        <span class="result-value" id="totalQuantity">100 shares</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Investment:</span>
+                        <span class="result-value" id="totalInvestment">₹1,50,000</span>
+                    </div>
+                    
+                    <div class="result-item highlight">
+                        <span class="result-label">Average Price:</span>
+                        <span class="result-value" id="averagePrice">₹1,500</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Current Value:</span>
+                        <span class="result-value" id="currentValue">₹1,20,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Unrealized P&L:</span>
+                        <span class="result-value" id="unrealizedPL">-₹30,000</span>
+                    </div>
+                    
+                    <div class="result-item" style="border-bottom: none;">
+                        <span class="result-label">P&L Percentage:</span>
+                        <span class="result-value" id="plPercentage">-20.0%</span>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="portfolioChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="analysis-panel">
+                    <h4>Breakeven Analysis</h4>
+                    <div class="breakeven-info">
+                        <div class="breakeven-item">
+                            <div class="breakeven-value" id="breakevenPrice">₹1,500</div>
+                            <div class="breakeven-label">Breakeven Price</div>
+                        </div>
+                        <div class="breakeven-item" id="breakevenMove">
+                            <div class="breakeven-value" id="breakevenMoveValue">+25.0%</div>
+                            <div class="breakeven-label">Required Move</div>
+                        </div>
+                    </div>
+                    
+                    <div class="scenario-analysis">
+                        <h4>Price Scenario Analysis</h4>
+                        <div class="scenario-grid" id="scenarioGrid">
+                            <!-- Scenarios will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="transactions-table">
+                    <h4>Transaction History</h4>
+                    <div class="table-body">
+                        <table class="trans-table">
+                            <thead>
+                                <tr>
+                                    <th>Purchase</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th class="amount">Amount</th>
+                                    <th class="amount">Weight</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionTableBody">
+                                <!-- Transaction rows will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let chartInstance = null;
+        let transactionCount = 1;
+        
+        // Indian rupee formatter
+        function formatIndianRupee(amount) {
+            return '₹' + Math.round(amount).toLocaleString('en-IN');
+        }
+        
+        // Format input fields with commas
+        function formatNumberInput(input) {
+            let value = input.value.replace(/[^\d]/g, '');
+            if (value) {
+                input.value = parseInt(value).toLocaleString('en-IN');
+            }
+        }
+        
+        // Parse Indian formatted number
+        function parseIndianNumber(str) {
+            return parseFloat(str.replace(/[₹,]/g, '')) || 0;
+        }
+        
+        function addTransaction() {
+            transactionCount++;
+            const container = document.getElementById('transactionsContainer');
+            
+            const transactionHTML = `
+                <div class="transaction-entry" data-transaction="${transactionCount}">
+                    <div class="transaction-header">
+                        <span class="transaction-number">Purchase ${transactionCount}</span>
+                        <button class="remove-btn" onclick="removeTransaction(${transactionCount})" title="Remove this purchase">×</button>
+                    </div>
+                    <div class="transaction-grid">
+                        <div class="input-group">
+                            <label class="input-label">Quantity</label>
+                            <input type="number" class="quantity-input input-field" value="50" min="1" step="1">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Price (₹)</label>
+                            <input type="text" class="price-input input-field" value="1,300" placeholder="Purchase price">
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', transactionHTML);
+            
+            // Add event listeners to new inputs
+            const newTransaction = container.lastElementChild;
+            const priceInput = newTransaction.querySelector('.price-input');
+            const quantityInput = newTransaction.querySelector('.quantity-input');
+            
+            priceInput.addEventListener('input', function() {
+                formatNumberInput(this);
+                calculateAverage();
+            });
+            priceInput.addEventListener('blur', function() {
+                formatNumberInput(this);
+                calculateAverage();
+            });
+            
+            quantityInput.addEventListener('input', calculateAverage);
+            quantityInput.addEventListener('change', calculateAverage);
+            
+            calculateAverage();
+        }
+        
+        function removeTransaction(transactionId) {
+            const transaction = document.querySelector(`[data-transaction="${transactionId}"]`);
+            if (transaction && document.querySelectorAll('.transaction-entry').length > 1) {
+                transaction.remove();
+                calculateAverage();
+            }
+        }
+        
+        function calculateAverage() {
+            const currentPrice = parseIndianNumber(document.getElementById('currentPrice').value) || 0;
+            const transactions = [];
+            
+            // Collect all transactions
+            document.querySelectorAll('.transaction-entry').forEach((entry, index) => {
+                const quantity = parseInt(entry.querySelector('.quantity-input').value) || 0;
+                const price = parseIndianNumber(entry.querySelector('.price-input').value) || 0;
+                
+                if (quantity > 0 && price > 0) {
+                    transactions.push({
+                        index: index + 1,
+                        quantity: quantity,
+                        price: price,
+                        amount: quantity * price
+                    });
+                }
+            });
+            
+            if (transactions.length === 0) return;
+            
+            // Calculate totals
+            const totalQuantity = transactions.reduce((sum, t) => sum + t.quantity, 0);
+            const totalInvestment = transactions.reduce((sum, t) => sum + t.amount, 0);
+            const averagePrice = totalInvestment / totalQuantity;
+            const currentValue = totalQuantity * currentPrice;
+            const unrealizedPL = currentValue - totalInvestment;
+            const plPercentage = (unrealizedPL / totalInvestment) * 100;
+            
+            // Update display
+            document.getElementById('totalQuantity').textContent = totalQuantity.toLocaleString('en-IN') + ' shares';
+            document.getElementById('totalInvestment').textContent = formatIndianRupee(totalInvestment);
+            document.getElementById('averagePrice').textContent = formatIndianRupee(averagePrice);
+            document.getElementById('currentValue').textContent = formatIndianRupee(currentValue);
+            document.getElementById('unrealizedPL').textContent = (unrealizedPL >= 0 ? '+' : '') + formatIndianRupee(unrealizedPL);
+            document.getElementById('plPercentage').textContent = (plPercentage >= 0 ? '+' : '') + plPercentage.toFixed(1) + '%';
+            
+            // Update color coding
+            const plElements = [document.getElementById('unrealizedPL'), document.getElementById('plPercentage')];
+            plElements.forEach(element => {
+                // light tints stay readable on the dark results panel
+                element.style.color = unrealizedPL >= 0 ? '#86efac' : '#fca5a5';
+            });
+            
+            // Breakeven analysis
+            const breakevenPrice = averagePrice;
+            const breakevenMove = ((breakevenPrice - currentPrice) / currentPrice) * 100;
+            
+            document.getElementById('breakevenPrice').textContent = formatIndianRupee(breakevenPrice);
+            document.getElementById('breakevenMoveValue').textContent = (breakevenMove >= 0 ? '+' : '') + breakevenMove.toFixed(1) + '%';
+            
+            // Update breakeven styling
+            const breakevenItem = document.getElementById('breakevenMove');
+            const breakevenValue = document.getElementById('breakevenMoveValue');
+            if (breakevenMove > 0) {
+                breakevenItem.classList.add('negative');
+                breakevenValue.classList.add('negative');
+            } else {
+                breakevenItem.classList.remove('negative');
+                breakevenValue.classList.remove('negative');
+            }
+            
+            // Update transaction table
+            updateTransactionTable(transactions);
+            
+            // Update scenario analysis
+            updateScenarioAnalysis(averagePrice, totalQuantity, totalInvestment);
+            
+            // Update chart
+            updateChart(transactions, currentPrice, averagePrice);
+        }
+        
+        function updateTransactionTable(transactions) {
+            const tbody = document.getElementById('transactionTableBody');
+            const totalInvestment = transactions.reduce((sum, t) => sum + t.amount, 0);
+            
+            tbody.innerHTML = transactions.map(t => {
+                const weight = (t.amount / totalInvestment * 100).toFixed(1);
+                return `
+                    <tr>
+                        <td>Purchase ${t.index}</td>
+                        <td>${t.quantity.toLocaleString('en-IN')}</td>
+                        <td>${formatIndianRupee(t.price)}</td>
+                        <td class="amount">${formatIndianRupee(t.amount)}</td>
+                        <td class="amount">${weight}%</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function updateScenarioAnalysis(averagePrice, totalQuantity, totalInvestment) {
+            const scenarios = [
+                { label: '-20%', multiplier: 0.8 },
+                { label: '-10%', multiplier: 0.9 },
+                { label: 'Breakeven', multiplier: 1.0 },
+                { label: '+10%', multiplier: 1.1 },
+                { label: '+20%', multiplier: 1.2 }
+            ];
+            
+            const scenarioGrid = document.getElementById('scenarioGrid');
+            scenarioGrid.innerHTML = scenarios.map(scenario => {
+                const price = averagePrice * scenario.multiplier;
+                const value = totalQuantity * price;
+                const pl = value - totalInvestment;
+                const plClass = pl >= 0 ? 'profit' : 'loss';
+                
+                return `
+                    <div class="scenario-item">
+                        <div class="scenario-price">${formatIndianRupee(price)}</div>
+                        <div class="scenario-pl ${plClass}">${(pl >= 0 ? '+' : '')}${formatIndianRupee(pl)}</div>
+                        <div class="breakeven-label">${scenario.label}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function updateChart(transactions, currentPrice, averagePrice) {
+            const ctx = document.getElementById('portfolioChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            const labels = transactions.map((t, index) => `Purchase ${index + 1}`);
+            const purchasePrices = transactions.map(t => t.price);
+            
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Purchase Price',
+                        data: purchasePrices,
+                        borderColor: '#15803d',
+                        backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }, {
+                        label: 'Average Price',
+                        data: new Array(transactions.length).fill(averagePrice),
+                        borderColor: '#d97706',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }, {
+                        label: 'Current Price',
+                        data: new Array(transactions.length).fill(currentPrice),
+                        borderColor: '#dc2626',
+                        borderDash: [10, 5],
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#0f172a',
+                                padding: 15,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.dataset.label || '';
+                                    const value = context.parsed.y || 0;
+                                    return `${label}: ${formatIndianRupee(value)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            ticks: {
+                                callback: function(value) {
+                                    return formatIndianRupee(value);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function printResults() {
+            window.print();
+        }
+        
+        // Add event listeners for input formatting
+        document.addEventListener('DOMContentLoaded', function() {
+            // Format current price input
+            const currentPriceInput = document.getElementById('currentPrice');
+            currentPriceInput.addEventListener('input', function() {
+                formatNumberInput(this);
+                calculateAverage();
+            });
+            currentPriceInput.addEventListener('blur', function() {
+                formatNumberInput(this);
+                calculateAverage();
+            });
+            
+            // Format existing transaction inputs
+            document.querySelectorAll('.price-input').forEach(input => {
+                input.addEventListener('input', function() {
+                    formatNumberInput(this);
+                    calculateAverage();
+                });
+                input.addEventListener('blur', function() {
+                    formatNumberInput(this);
+                    calculateAverage();
+                });
+            });
+            
+            document.querySelectorAll('.quantity-input').forEach(input => {
+                input.addEventListener('input', calculateAverage);
+                input.addEventListener('change', calculateAverage);
+            });
+            
+            calculateAverage();
+        });
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

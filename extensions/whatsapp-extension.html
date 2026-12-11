@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7KZY0CS6R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-K7KZY0CS6R');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatShield: Privacy Blur &amp; Quick Chat — Chrome Extension for WhatsApp Web</title>
+    <meta name="description" content="ChatShield blurs messages, names and photos on WhatsApp Web so nobody can read over your shoulder, and opens chats by phone number without saving a contact. Free, private, no account.">
+    <meta name="google-adsense-account" content="ca-pub-3029851571351657">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://skrollmates.com/extensions/whatsapp-extension.html">
+    <meta property="og:title" content="ChatShield: Privacy Blur & Quick Chat">
+    <meta property="og:description" content="Blur messages, names and photos on WhatsApp Web, and open chats by phone number. Free Chrome extension — nothing leaves your device.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://skrollmates.com/extensions/whatsapp-extension.html">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/extensions/chatshield-promo.webp">
+    <meta property="og:image:width" content="1400">
+    <meta property="og:image:height" content="560">
+    <meta property="og:image:alt" content="ChatShield: Privacy Blur & Quick Chat">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="twitter:title" content="ChatShield: Privacy Blur & Quick Chat">
+    <meta name="twitter:description" content="Blur messages, names and photos on WhatsApp Web, and open chats by phone number. Free and private.">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3029851571351657"
+        crossorigin="anonymous"></script>
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "ChatShield: Privacy Blur & Quick Chat",
+        "softwareVersion": "3.1.0",
+        "operatingSystem": "Chrome",
+        "applicationCategory": "BrowserApplication",
+        "applicationSubCategory": "Privacy & Security",
+        "description": "Blur messages, names and photos on WhatsApp Web, and open chats by phone number. Not affiliated with WhatsApp or Meta.",
+        "url": "https://skrollmates.com/extensions/whatsapp-extension.html",
+        "downloadUrl": "https://chromewebstore.google.com/detail/whatsapp-chatshield-and-q/jikakmgcoakpdfeefigdhdlgndplcdkm",
+        "image": "https://skrollmates.com/assets/images/extensions/chatshield-icon.webp",
+        "screenshot": "https://skrollmates.com/assets/images/extensions/chatshield-1-overview.webp",
+        "author": { "@type": "Organization", "name": "Skrollmates", "url": "https://skrollmates.com/" },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+    <style>
+        .ext-hero {
+            padding: 56px 0 48px;
+            background:
+                radial-gradient(900px 360px at 85% -60px, rgba(20, 184, 166, 0.16), transparent 70%),
+                linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+        .ext-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .ext-badge { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+        .ext-badge img { width: 56px; height: 56px; border-radius: 14px; box-shadow: var(--shadow-md); }
+        .ext-badge span { font-size: 0.875rem; color: var(--muted); }
+        .ext-badge strong { display: block; color: var(--ink); font-size: 0.95rem; }
+        .ext-hero h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem); line-height: 1.1; }
+        .ext-hero h1 span { display: block; color: var(--brand); }
+        .ext-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+        .ext-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 0.875rem; color: var(--muted); }
+        .ext-meta span { display: inline-flex; align-items: center; gap: 6px; }
+        .ext-meta svg { color: var(--brand); }
+
+        .gallery {
+            display: grid;
+            grid-auto-flow: column;
+            grid-auto-columns: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            background: #fff;
+            scrollbar-width: none;
+        }
+        .gallery::-webkit-scrollbar { display: none; }
+        .gallery img { width: 100%; height: auto; scroll-snap-align: start; display: block; }
+        .gallery-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+        .gallery-dots button {
+            width: 8px; height: 8px; padding: 0;
+            border-radius: 999px; border: 0;
+            background: var(--border-strong);
+            cursor: pointer;
+            transition: width .2s ease, background-color .2s ease;
+        }
+        .gallery-dots button[aria-current="true"] { width: 24px; background: var(--brand); }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .feature { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+        .feature-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; margin-bottom: 14px;
+            border-radius: 10px; background: var(--brand-50); color: var(--brand); border: 1px solid var(--brand-100);
+        }
+        .feature h3 { font-size: 1.05rem; margin-bottom: 6px; }
+        .feature p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .split + .split { margin-top: 64px; }
+        .split img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+        .checks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+        .checks li { position: relative; padding-left: 30px; }
+        .checks li::before {
+            content: '';
+            position: absolute; left: 0; top: 3px;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--brand-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230f766e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat;
+            border: 1px solid var(--brand-100);
+        }
+
+        .quick-chat {
+            margin-top: 24px;
+            padding: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        .quick-chat label { display: block; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+        .quick-chat p { font-size: 0.875rem; color: var(--muted); margin-bottom: 12px; }
+        .quick-chat-row { display: flex; gap: 10px; }
+        .phone-input {
+            flex: 1; min-width: 0; height: 44px; padding: 0 14px;
+            border: 1px solid var(--border-strong); border-radius: 10px;
+            font-size: 1rem; color: var(--ink); background: var(--surface);
+        }
+        .phone-input:focus { outline: none; border-color: var(--brand-500); box-shadow: var(--ring); }
+        .quick-chat-error { color: var(--danger); font-size: 0.85rem; margin: 8px 0 0 !important; }
+
+        .steps { counter-reset: step; list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+        .steps li {
+            counter-increment: step;
+            position: relative;
+            padding: 56px 20px 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+        }
+        .steps li::before {
+            content: counter(step);
+            position: absolute; left: 20px; top: 18px;
+            width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            background: var(--brand); color: #fff; font-weight: 700; font-size: 0.85rem;
+        }
+        .steps strong { display: block; color: var(--ink); margin-bottom: 4px; }
+        .steps span { color: var(--muted); font-size: 0.95rem; }
+
+        .disclaimer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 860px) {
+            .ext-hero-grid, .split { grid-template-columns: 1fr; gap: 32px; }
+            .split-reverse > :first-child { order: 2; }
+        }
+    </style>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/" data-current="true">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main">
+        <section class="ext-hero">
+            <div class="container ext-hero-grid">
+                <div>
+                    <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/extensions/">Extensions</a></li><li aria-current="page">ChatShield</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Extensions", "item": "https://skrollmates.com/extensions/"}, {"@type": "ListItem", "position": 3, "name": "ChatShield", "item": "https://skrollmates.com/extensions/whatsapp-extension.html"}]}</script>
+        <!-- breadcrumb:end -->
+                    <div class="ext-badge">
+                        <img src="/assets/images/extensions/chatshield-icon.webp" alt="" width="56" height="56">
+                        <div><strong>ChatShield for Chrome</strong><span>Free extension for WhatsApp Web · by Skrollmates</span></div>
+                    </div>
+                    <h1>Keep your chats private on screen <span>ChatShield: Privacy Blur &amp; Quick Chat</span></h1>
+                    <p class="lead">Blur messages, names and photos on WhatsApp Web so nobody can read over your shoulder — and message any number without saving it as a contact.</p>
+                    <div class="ext-actions">
+                        <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/whatsapp-chatshield-and-q/jikakmgcoakpdfeefigdhdlgndplcdkm" target="_blank" rel="noopener">Add to Chrome — it’s free</a>
+                        <a class="btn btn-secondary btn-lg" href="#how-it-works">How it works</a>
+                    </div>
+                    <div class="ext-meta">
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Nothing leaves your device</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account needed</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light &amp; dark mode</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="gallery" id="gallery" tabindex="0" aria-label="ChatShield screenshots">
+                        <img src="/assets/images/extensions/chatshield-1-overview.webp" alt="ChatShield popup with privacy blur toggles next to a blurred WhatsApp Web chat list" width="1280" height="800">
+                        <img src="/assets/images/extensions/chatshield-2-hover-reveal.webp" alt="Hovering over a blurred message reveals only that message" width="1280" height="800" loading="lazy">
+                        <img src="/assets/images/extensions/chatshield-3-quick-chat.webp" alt="Quick chat: pick a country code, type a number and press Enter" width="1280" height="800" loading="lazy">
+                        <img src="/assets/images/extensions/chatshield-4-private.webp" alt="ChatShield in dark mode: nothing leaves your device, no account needed" width="1280" height="800" loading="lazy">
+                    </div>
+                    <div class="gallery-dots" id="galleryDots"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>You choose what to hide</h2>
+                <p class="lead">Turn each blur on or off, and set the strength for all of them with one slider.</p>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+                        <h3>Chat messages</h3>
+                        <p>Blur every message in the open conversation.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="12" y2="17"/></svg></span>
+                        <h3>Message previews</h3>
+                        <p>Hide the last-message preview in your chat list.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+                        <h3>Profile photos</h3>
+                        <p>Blur contact and group pictures.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 14.5c3 0 6 1.5 6 4.5"/></svg></span>
+                        <h3>Contact &amp; group names</h3>
+                        <p>Hide who you’re talking to, in the list and the chat header.</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+                        <h3>Media previews</h3>
+                        <p>Blur images in the media viewer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 0;">
+            <div class="container">
+                <div class="split">
+                    <div>
+                        <h2>Hover to reveal</h2>
+                        <p class="lead">Everything stays blurred until you point at it. Move the mouse away and it hides again — so only what you’re reading is ever visible.</p>
+                    </div>
+                    <img src="/assets/images/extensions/chatshield-2-hover-reveal.webp" alt="Only the hovered message is visible; the rest of the chat stays blurred" width="1280" height="800" loading="lazy">
+                </div>
+
+                <div class="split split-reverse">
+                    <img src="/assets/images/extensions/chatshield-3-quick-chat.webp" alt="ChatShield quick chat with a country code picker and phone number field" width="1280" height="800" loading="lazy">
+                    <div>
+                        <h2>Message any number. No contact needed.</h2>
+                        <p class="lead">Pick the country code, type the number and press Enter. The chat opens in your existing WhatsApp Web tab.</p>
+                        <ul class="checks">
+                            <li>Remembers your country code</li>
+                            <li>Checks the number length for the selected country</li>
+                            <li>Reuses your open WhatsApp Web tab</li>
+                        </ul>
+
+                        <div class="quick-chat">
+                            <label for="phoneInputTop">Try it here — no extension needed</label>
+                            <p>Enter a number with country code, e.g. 919876543210.</p>
+                            <div class="quick-chat-row">
+                                <input id="phoneInputTop" type="tel" inputmode="numeric" maxlength="16" placeholder="919876543210" class="phone-input" autocomplete="tel">
+                                <button id="startChatTopBtn" class="btn btn-primary" type="button">Open chat</button>
+                            </div>
+                            <p class="quick-chat-error" id="phoneError" role="alert" hidden>Please enter a valid number with country code (10–15 digits).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split">
+                    <div>
+                        <h2>Private by design</h2>
+                        <ul class="checks">
+                            <li><strong>Nothing leaves your device.</strong> No servers, no analytics, no tracking. Settings are saved locally in your browser.</li>
+                            <li><strong>No account needed.</strong> Install it and it works. Nothing to sign up for.</li>
+                            <li><strong>Minimal permissions.</strong> ChatShield only runs on web.whatsapp.com.</li>
+                            <li><strong>Light or dark.</strong> The popup follows your system theme.</li>
+                        </ul>
+                    </div>
+                    <img src="/assets/images/extensions/chatshield-4-private.webp" alt="ChatShield popup in dark mode" width="1280" height="800" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="how-it-works" style="padding-top: 0;">
+            <div class="container">
+                <h2>How it works</h2>
+                <ol class="steps">
+                    <li><strong>Install</strong><span>Add ChatShield from the <a href="https://chromewebstore.google.com/detail/whatsapp-chatshield-and-q/jikakmgcoakpdfeefigdhdlgndplcdkm" target="_blank" rel="noopener">Chrome Web Store</a>. It’s free.</span></li>
+                    <li><strong>Open WhatsApp Web</strong><span>Go to web.whatsapp.com and click the ChatShield icon in your toolbar.</span></li>
+                    <li><strong>Choose what to blur</strong><span>Switch on messages, previews, photos, names or media, and set the strength.</span></li>
+                    <li><strong>Hover to read</strong><span>Point at anything blurred to see it. If a change doesn’t apply, reload WhatsApp Web.</span></li>
+                </ol>
+
+                <p class="disclaimer">ChatShield is an independent extension and is not affiliated with, endorsed by, or sponsored by WhatsApp LLC or Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+    <script src="/assets/js/main.js" defer></script>
+    <script>
+        (function () {
+            // Quick chat demo (opens WhatsApp in a new tab)
+            var input = document.getElementById('phoneInputTop');
+            var error = document.getElementById('phoneError');
+            function startChat() {
+                var number = input.value.replace(/[\s+()-]/g, '');
+                if (!/^\d{10,15}$/.test(number)) {
+                    error.hidden = false;
+                    input.focus();
+                    return;
+                }
+                error.hidden = true;
+                var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                var url = isMobile
+                    ? 'https://wa.me/' + number
+                    : 'https://web.whatsapp.com/send/?phone=' + number + '&text&type=phone_number&app_absent=0';
+                window.open(url, '_blank', 'noopener');
+            }
+            document.getElementById('startChatTopBtn').addEventListener('click', startChat);
+            input.addEventListener('keydown', function (e) { if (e.key === 'Enter') startChat(); });
+
+            // Screenshot gallery (scroll-snap + dots + autoplay)
+            var gallery = document.getElementById('gallery');
+            var dots = document.getElementById('galleryDots');
+            var slides = gallery.querySelectorAll('img');
+            var current = 0;
+            slides.forEach(function (_s, i) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', 'Show screenshot ' + (i + 1));
+                b.addEventListener('click', function () { go(i); restart(); });
+                dots.appendChild(b);
+            });
+            function mark() {
+                dots.querySelectorAll('button').forEach(function (b, i) {
+                    b.setAttribute('aria-current', i === current ? 'true' : 'false');
+                });
+            }
+            function go(i) {
+                current = (i + slides.length) % slides.length;
+                gallery.scrollTo({ left: gallery.clientWidth * current, behavior: 'smooth' });
+                mark();
+            }
+            gallery.addEventListener('scroll', function () {
+                var i = Math.round(gallery.scrollLeft / gallery.clientWidth);
+                if (i !== current) { current = i; mark(); }
+            }, { passive: true });
+            var timer;
+            function restart() {
+                clearInterval(timer);
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    timer = setInterval(function () { go(current + 1); }, 5000);
+                }
+            }
+            gallery.addEventListener('pointerenter', function () { clearInterval(timer); });
+            gallery.addEventListener('pointerleave', restart);
+            mark();
+            restart();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7KZY0CS6R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);} 
+        gtag('js', new Date());
+
+        gtag('config', 'G-K7KZY0CS6R');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate Sukanya Samriddhi Yojana returns and maturity amount. SSY calculator with tax benefits and government interest rates.">
+    <title>SSY Calculator - Sukanya Samriddhi Yojana Calculator | Skrollmates</title>
+    <link rel="canonical" href="https://skrollmates.com/calculators/savings/ssy-calculator.html">
+    <meta property="og:title" content="SSY Calculator - Sukanya Samriddhi Yojana Calculator">
+    <meta property="og:description" content="Calculate SSY returns with tax benefits and government interest rates for girl child education.">
+    <meta property="og:url" content="https://skrollmates.com/calculators/savings/ssy-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="robots" content="index, follow">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3029851571351657"
+        crossorigin="anonymous"></script>
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <link rel="stylesheet" href="/assets/css/calculator.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SSY Calculator",
+        "description": "Calculate Sukanya Samriddhi Yojana returns and maturity amount with tax benefits",
+        "url": "https://skrollmates.com/calculators/savings/ssy-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+    <style>
+        /* Page-specific styles (shared calculator styles live in /assets/css/calculator.css) */
+        .milestone-table {
+            width: 100%;
+            background: white;
+            border-radius: 8px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .milestone-table h4 {
+            background: #0f766e;
+            color: white;
+            margin: 0;
+            padding: 15px;
+        }
+
+        .milestone-body {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .milestone-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .milestone-table th, .milestone-table td {
+            padding: 10px;
+            text-align: right;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .milestone-table th {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .milestone-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .age-display {
+            background: #fffbeb;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-size: 14px;
+            color: #e65100;
+        }
+    </style>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false" data-current="true">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html" aria-current="page">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main" class="calculator-container">
+        <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#savings">Savings &amp; Deposits</a></li><li aria-current="page">Sukanya Samriddhi</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Savings & Deposits", "item": "https://skrollmates.com/calculators/#savings"}, {"@type": "ListItem", "position": 4, "name": "Sukanya Samriddhi", "item": "https://skrollmates.com/calculators/savings/ssy-calculator.html"}]}</script>
+        <!-- breadcrumb:end -->
+        <h1>SSY Calculator</h1>
+        <p>Calculate Sukanya Samriddhi Yojana returns for your girl child's education and marriage expenses with tax benefits.</p>
+        
+        <div class="calc-grid">
+            <div class="inputs-section">
+                <div class="input-group">
+                    <label class="input-label" for="childAge">Girl Child's Current Age</label>
+                    <select id="childAge" class="select-field">
+                        <option value="1">1 Year</option>
+                        <option value="2">2 Years</option>
+                        <option value="3">3 Years</option>
+                        <option value="4">4 Years</option>
+                        <option value="5" selected>5 Years</option>
+                        <option value="6">6 Years</option>
+                        <option value="7">7 Years</option>
+                        <option value="8">8 Years</option>
+                        <option value="9">9 Years</option>
+                        <option value="10">10 Years</option>
+                    </select>
+                    <div class="age-display" id="ageDisplay">Account will mature when child turns 21 years</div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="annualInvestment">Annual Investment (₹)</label>
+                    <input type="number" id="annualInvestment" class="input-field" value="150000" min="250" max="150000" step="1000">
+                    <small style="color: #64748b;">Minimum: ₹250, Maximum: ₹1,50,000</small>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="interestRate">Interest Rate (% p.a.)</label>
+                    <input type="number" id="interestRate" class="input-field" value="8.0" min="7" max="10" step="0.1" readonly>
+                    <small style="color: #64748b;">Current government rate: 8.0% (updated quarterly)</small>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="investmentPeriod">Investment Period</label>
+                    <select id="investmentPeriod" class="select-field">
+                        <option value="15" selected>15 Years (Till 18th birthday)</option>
+                        <option value="14">14 Years</option>
+                        <option value="13">13 Years</option>
+                        <option value="12">12 Years</option>
+                        <option value="11">11 Years</option>
+                        <option value="10">10 Years (Minimum)</option>
+                    </select>
+                </div>
+                
+                <button onclick="calculateSSY()" class="calc-btn">Calculate SSY</button>
+                <button onclick="printResults()" class="print-btn">Print Results</button>
+                
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h4>Key Benefits</h4>
+                        <ul>
+                            <li>Tax deduction up to ₹1.5L under 80C</li>
+                            <li>Tax-free interest and maturity</li>
+                            <li>Highest interest among govt schemes</li>
+                            <li>Partial withdrawal after 18 years</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h4>Important Rules</h4>
+                        <ul>
+                            <li>Account opens for girl child ≤10 years</li>
+                            <li>Investment for 15 years minimum</li>
+                            <li>Account matures at 21 years</li>
+                            <li>50% withdrawal allowed after 18</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div class="results-panel">
+                    <h3 style="margin-top: 0; margin-bottom: 25px;">SSY Summary</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Annual Investment:</span>
+                        <span class="result-value" id="annualAmount">₹1,50,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Investment:</span>
+                        <span class="result-value" id="totalInvestment">₹22,50,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Interest Earned:</span>
+                        <span class="result-value" id="interestEarned">₹43,96,747</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Maturity Amount:</span>
+                        <span class="result-value" id="maturityAmount">₹66,46,747</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Tax Saved (30% slab):</span>
+                        <span class="result-value" id="taxSaved">₹6,75,000</span>
+                    </div>
+                    
+                    <div class="result-item" style="border-bottom: none;">
+                        <span class="result-label">Effective Returns:</span>
+                        <span class="result-value" id="effectiveReturns">8.0%</span>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="ssyChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="milestone-table">
+                    <h4>Year-wise Growth</h4>
+                    <div class="milestone-body">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Child Age</th>
+                                    <th>Investment</th>
+                                    <th>Interest</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="yearBreakdown">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let chartInstance = null;
+        
+        function calculateSSY() {
+            const childAge = parseInt(document.getElementById('childAge').value) || 5;
+            const annualInvestment = parseFloat(document.getElementById('annualInvestment').value) || 150000;
+            const interestRate = parseFloat(document.getElementById('interestRate').value) || 8.0;
+            const investmentPeriod = parseInt(document.getElementById('investmentPeriod').value) || 15;
+            
+            const maturityAge = 21;
+            const totalPeriod = maturityAge - childAge;
+            
+            let totalInvestment = annualInvestment * investmentPeriod;
+            let currentBalance = 0;
+            let yearBreakdown = [];
+            
+            // Calculate year-wise growth
+            for (let year = 1; year <= totalPeriod; year++) {
+                const currentAge = childAge + year - 1;
+                let yearlyInvestment = 0;
+                
+                // Investment only for the investment period
+                if (year <= investmentPeriod) {
+                    yearlyInvestment = annualInvestment;
+                    currentBalance += yearlyInvestment;
+                }
+                
+                // Calculate interest on current balance
+                const yearlyInterest = currentBalance * (interestRate / 100);
+                currentBalance += yearlyInterest;
+                
+                yearBreakdown.push({
+                    year: year,
+                    age: currentAge,
+                    investment: yearlyInvestment,
+                    interest: yearlyInterest,
+                    balance: currentBalance
+                });
+            }
+            
+            const maturityAmount = currentBalance;
+            const interestEarned = maturityAmount - totalInvestment;
+            const taxSaved = totalInvestment * 0.3; // 30% tax slab assumption
+            const effectiveReturns = interestRate; // SSY returns are tax-free
+            
+            // Update display
+            document.getElementById('annualAmount').textContent = '₹' + annualInvestment.toLocaleString('en-IN');
+            document.getElementById('totalInvestment').textContent = '₹' + totalInvestment.toLocaleString('en-IN');
+            document.getElementById('interestEarned').textContent = '₹' + Math.round(interestEarned).toLocaleString('en-IN');
+            document.getElementById('maturityAmount').textContent = '₹' + Math.round(maturityAmount).toLocaleString('en-IN');
+            document.getElementById('taxSaved').textContent = '₹' + Math.round(taxSaved).toLocaleString('en-IN');
+            document.getElementById('effectiveReturns').textContent = effectiveReturns.toFixed(1) + '%';
+            
+            // Update age display
+            document.getElementById('ageDisplay').textContent = 
+                `Account will mature when child turns ${maturityAge} years (${totalPeriod} years from now)`;
+            
+            // Update chart and breakdown
+            updateChart(totalInvestment, interestEarned, taxSaved);
+            updateBreakdown(yearBreakdown);
+        }
+        
+        function updateChart(investment, interest, taxSaved) {
+            const ctx = document.getElementById('ssyChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Total Investment', 'Interest Earned', 'Tax Saved'],
+                    datasets: [{
+                        data: [investment, Math.round(interest), Math.round(taxSaved)],
+                        backgroundColor: ['#0f766e', '#16a34a', '#d97706'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#0f172a',
+                                padding: 15,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    return `${label}: ₹${value.toLocaleString('en-IN')}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function updateBreakdown(breakdown) {
+            const tbody = document.getElementById('yearBreakdown');
+            tbody.innerHTML = '';
+            
+            breakdown.forEach((item) => {
+                const row = tbody.insertRow();
+                
+                row.insertCell(0).textContent = item.year;
+                row.insertCell(1).textContent = `${item.age} years`;
+                row.insertCell(2).textContent = item.investment > 0 ? '₹' + item.investment.toLocaleString('en-IN') : '-';
+                row.insertCell(3).textContent = '₹' + Math.round(item.interest).toLocaleString('en-IN');
+                row.insertCell(4).textContent = '₹' + Math.round(item.balance).toLocaleString('en-IN');
+                
+                // Highlight years where no investment is made
+                if (item.investment === 0) {
+                    row.style.backgroundColor = '#fffbeb';
+                }
+            });
+        }
+        
+        function printResults() {
+            window.print();
+        }
+        
+        // Update investment period options based on child age
+        function updateInvestmentPeriod() {
+            const childAge = parseInt(document.getElementById('childAge').value);
+            const maxPeriod = 18 - childAge;
+            const investmentPeriodSelect = document.getElementById('investmentPeriod');
+            
+            // Clear existing options
+            investmentPeriodSelect.innerHTML = '';
+            
+            // Add new options
+            for (let i = Math.min(15, maxPeriod); i >= 10; i--) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = i === 15 ? `${i} Years (Till 18th birthday)` : `${i} Years`;
+                if (i === 15 || (i === maxPeriod && maxPeriod < 15)) {
+                    option.selected = true;
+                }
+                investmentPeriodSelect.appendChild(option);
+            }
+        }
+        
+        // Calculate on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateInvestmentPeriod();
+            calculateSSY();
+            
+            // Auto-calculate on input change
+            document.getElementById('childAge').addEventListener('change', function() {
+                updateInvestmentPeriod();
+                calculateSSY();
+            });
+            
+            ['annualInvestment', 'interestRate', 'investmentPeriod'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateSSY);
+                document.getElementById(id).addEventListener('change', calculateSSY);
+            });
+        });
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

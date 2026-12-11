@@ -1,0 +1,164 @@
+/* Skrollmates.com Common Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+    color: #333;
+}
+.main-index-hero {
+    background: linear-gradient(90deg, #009688 0%, #00bcd4 100%);
+    color:#fff;
+    padding:18px 0 10px 0;
+    text-align:center;
+    border-radius:0 0 32px 32px;
+    box-shadow:0 6px 24px rgba(0,0,0,0.12);
+    margin-bottom:24px;
+    position: relative;
+}
+.main-index-hero { padding-top: 92px; } /* make space for fixed navbar */
+.main-index-hero .hero-logo { width:96px; margin-bottom:18px; box-shadow:0 2px 8px rgba(0,0,0,0.07); border-radius:50%; }
+.hero-sub { font-size:1.25em; font-weight:400; max-width:600px; margin:0 auto 18px auto; }
+.hero-link { color:#ffd600; font-weight:500; text-decoration:none; font-size:1.1em; }
+.main-index-hero img {
+    width:96px;
+    margin-bottom:18px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.07);
+    border-radius:50%;
+}
+.main-index {
+    max-width:950px;
+    margin:0 auto 24px auto;
+    background: #fff;
+    border-radius:24px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    padding:36px 22px;
+    border: 1px solid #EEEEEE;
+    transition: all 0.3s ease;
+}
+
+.main-index:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+.tool-card {
+    flex:1 1 320px;
+    max-width:340px;
+    background: linear-gradient(120deg, #e0f7fa 60%, #b2ebf2 100%);
+    border-radius:18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding:28px 20px;
+    text-align:center;
+    cursor:pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid #00bcd4;
+    position: relative;
+    overflow: hidden;
+}
+
+.tool-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #00897B, #00ACC1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.tool-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-color: #009688;
+}
+
+.tool-card:hover::before {
+    opacity: 1;
+}
+.footer {
+    text-align: center;
+    padding: 18px 0;
+    margin-top: 32px;
+    background: linear-gradient(90deg, #009688 0%, #00bcd4 100%);
+    color: #fff;
+    border-radius: 14px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+/* Add more styles as needed for all pages */
+/* Ensure single, consistent body rule */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: #333;
+}
+
+/* Cards container for featured tools */
+.cards-container { display:flex; flex-wrap:wrap; gap:32px; justify-content:center; }
+
+/* Section title utility */
+.section-title { color:#00695c; text-align:center; font-size:2em; margin-bottom:32px; }
+.section-subtitle { color:#00695c; text-align:center; font-size:1.7em; margin:48px 0 24px 0; }
+
+/* Tool card size variants */
+.tool-card--large { height:320px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+.tool-card--small { height:120px; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+.tool-card img { width:56px; margin-bottom:12px; }
+
+/* Info panel */
+.info-panel { 
+    max-width:700px; 
+    margin:32px auto; 
+    text-align:left; 
+    background:#f7f7f7; 
+    padding:24px 18px; 
+    border-radius:14px; 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid #EEEEEE;
+    transition: all 0.3s ease;
+}
+
+.info-panel:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Consolidated footer styling */
+.footer { text-align: center; padding: 18px 0; margin-top: 32px; background: linear-gradient(90deg, #009688 0%, #00bcd4 100%); color: #fff; border-radius: 14px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+.footer a { color: #00aced; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* Card link utility (replace inline anchor styles) */
+.card-link { text-decoration: none; color: inherit; }
+
+/* Tool card heading styles */
+.tool-card h3 { color: #0078d7; font-size: 1.3em; margin-bottom: 8px; }
+.tool-card h4 { color: #0078d7; font-size: 1.1em; margin-bottom: 8px; }
+
+/* Info panel heading styles */
+.info-panel h2 { color: #0078d7; margin-bottom: 10px; }
+.info-panel h3 { color: #00695c; margin-top: 24px; margin-bottom: 8px; }
+
+/* WhatsApp extension top input row */
+.top-input-row { display:flex; gap:12px; justify-content:center; align-items:center; margin-top:20px; }
+.phone-input { padding:10px; width:280px; font-size:1em; border-radius:5px; border:1px solid #ccc; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cards-container { gap:20px; }
+    .tool-card--large, .tool-card--small { width: 90%; max-width: 420px; }
+}
+
+/* FAQ accordion for loan pages */
+.loan-faq { max-width: 1100px; margin: 36px auto; padding: 18px; background: #fff; border-radius: 10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+.loan-faq h2 { margin-top: 0; color: #00796b; font-size: 1.6em; text-align: left; }
+.faq-item { border-top: 1px solid #e6f2f1; }
+.faq-item:first-of-type { border-top: none; }
+.faq-question { width: 100%; text-align: left; padding: 14px 12px; background: transparent; border: none; outline: none; font-size: 1.05em; cursor: pointer; color: #004d40; display:flex; align-items:center; justify-content:space-between; }
+.faq-question .chev { transition: transform 0.25s; }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; padding: 0 12px; color: #333; }
+.faq-item.open .faq-answer { padding-top: 12px; padding-bottom: 18px; }
+.faq-item.open .faq-answer { max-height: 420px; }
+.faq-item.open .faq-question .chev { transform: rotate(180deg); }
+

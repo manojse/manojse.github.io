@@ -1,246 +1,472 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7KZY0CS6R"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);} 
-            gtag('js', new Date());
-
-            gtag('config', 'G-K7KZY0CS6R');
-        </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7KZY0CS6R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-K7KZY0CS6R');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Free calculators and Chrome extensions by Manoj Barma — EMI calculators, loan tools, WhatsApp extension, and easy-to-use web utilities. Fast, private, and ad-supported.">
+    <title>Skrollmates — Free Financial Calculators for India</title>
+    <meta name="description" content="24 free financial calculators for India — EMI, home loan, SIP, FD, PPF, income tax, salary, GST and more. Fast, accurate and private: everything runs in your browser.">
     <meta name="google-adsense-account" content="ca-pub-3029851571351657">
-    <title>Skrollmates — Free Calculators & Extensions</title>
     <meta name="robots" content="index, follow">
-        <link rel="canonical" href="https://skrollmates.com/index.html">
-        <meta property="og:title" content="Skrollmates — Free Calculators & Extensions">
-        <meta property="og:description" content="Free calculators and Chrome extensions by Manoj Barma — EMI calculators, loan tools, WhatsApp extension, and easy-to-use web utilities.">
-        <meta property="og:type" content="website">
-        <meta property="og:url" content="https://skrollmates.com/index.html">
-    <meta property="og:image" content="https://skrollmates.com/skrollmates-512.webp">
-        <meta property="og:image:width" content="512">
-        <meta property="og:image:height" content="512">
-        <meta property="og:site_name" content="Skrollmates">
-        <meta property="og:locale" content="en_IN">
-        <meta property="og:image:alt" content="Skrollmates logo">
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:site" content="@skrollmates">
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            "name": "Skrollmates",
-            "url": "https://skrollmates.com",
-            "potentialAction": {
-                "@type": "SearchAction",
-                "target": "https://skrollmates.com/?s={search_term_string}",
-                "query-input": "required name=search_term_string"
-            }
-        }
-        </script>
-    <link rel="icon" href="/skrollmates-128.png" sizes="128x128" type="image/png">
-    <link rel="apple-touch-icon" href="/skrollmates-192.png">
-    <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="icon" href="/skrollmates-128.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="/skrollmates-192.png" sizes="192x192" type="image/png">
-    <link rel="icon" href="/skrollmates-512.png" sizes="512x512" type="image/png">
-    <!-- Prefer WebP where supported; keep PNGs for legacy clients -->
-    <link rel="icon" href="/skrollmates-128.webp" sizes="128x128" type="image/webp">
-    <link rel="icon" href="/skrollmates-192.webp" sizes="192x192" type="image/webp">
-    <link rel="icon" href="/skrollmates-512.webp" sizes="512x512" type="image/webp">
-    <link rel="preload" href="/skrollmates-512.webp" as="image">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#009688">
-    <meta name="msapplication-TileColor" content="#009688">
-    <meta name="msapplication-TileImage" content="/skrollmates-192.png">
-    <!-- AMP alternate removed: mobile-alternate link deleted -->
-    <!-- AMP variant removed: rel="amphtml" link deleted -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-        <noscript>
-            <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-        </noscript>
+    <link rel="canonical" href="https://skrollmates.com/">
+    <meta property="og:title" content="Skrollmates — Free Financial Calculators for India">
+    <meta property="og:description" content="EMI, SIP, FD, PPF, income tax, salary, GST and more. Free, fast and private.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://skrollmates.com/">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@skrollmates">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3029851571351657"
         crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="menu.css">
-    <style>
-        /* small page-specific overrides (prefer moving into styles.css when possible) */
-        body { background: linear-gradient(120deg, #e0f7fa 0%, #f7f7f7 100%); }
-    </style>
-    </head>
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Skrollmates",
+        "url": "https://skrollmates.com/",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://skrollmates.com/?s={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+</head>
 <body>
-    <nav class="navbar">
-    <div class="brand">
-            <img src="skrollmates.webp" alt="Skrollmates logo">
-            <span class="brand-name">Skrollmates</span>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
         </div>
-    <span class="menu-toggle" aria-label="Toggle menu" id="menuToggle" tabindex="1">&#9776;</span>
-        <ul id="mainMenu">
-            <li class="active"><a href="index.html">Home</a></li>
-            <li><a href="whatsapp-extension.html">WhatsApp Extension</a></li>
-            <li class="menu-dropdown">
-                <a href="javascript:void(0)" class="menu-dropdown-toggle" onclick="return false;">EMI Calculators <span class="dropdown-arrow">▼</span></a>
-                <ul class="menu-submenu">
-                    <li><a href="emi-calculator.html">General EMI Calculator</a></li>
-                    <li><a href="home-loan.html">Home Loan EMI</a></li>
-                    <li><a href="personal-loan.html">Personal Loan EMI</a></li>
-                    <li><a href="car-loan.html">Car Loan EMI</a></li>
-                    <li><a href="two-wheeler-loan.html">Two Wheeler Loan EMI</a></li>
-                    <li><a href="lap-loan.html">LAP Loan EMI</a></li>
-                </ul>
-            </li>
-            <li class="menu-dropdown">
-                <a href="javascript:void(0)" class="menu-dropdown-toggle" onclick="return false;">Investment Calculators <span class="dropdown-arrow">▼</span></a>
-                <ul class="menu-submenu">
-                    <li><a href="sip-calculator.html">SIP Calculator</a></li>
-                    <li><a href="lumpsum-calculator.html">Lumpsum Calculator</a></li>
-                    <li><a href="step-up-sip-calculator.html">Step-Up SIP Calculator</a></li>
-                    <li><a href="swp-calculator.html">SWP Calculator</a></li>
-                    <li><a href="mf-calculator.html">Mutual Fund Calculator</a></li>
-                </ul>
-            </li>
-            <li class="menu-dropdown">
-                <a href="javascript:void(0)" class="menu-dropdown-toggle" onclick="return false;">Savings Calculators <span class="dropdown-arrow">▼</span></a>
-                <ul class="menu-submenu">
-                    <li><a href="fd-calculator.html">FD Calculator</a></li>
-                    <li><a href="rd-calculator.html">RD Calculator</a></li>
-                    <li><a href="ppf-calculator.html">PPF Calculator</a></li>
-                    <li><a href="epf-calculator.html">EPF Calculator</a></li>
-                    <li><a href="ssy-calculator.html">SSY Calculator</a></li>
-                </ul>
-            </li>
-            <li class="menu-dropdown">
-                <a href="javascript:void(0)" class="menu-dropdown-toggle" onclick="return false;">Tax & Trading <span class="dropdown-arrow">▼</span></a>
-                <ul class="menu-submenu">
-                    <li><a href="income-tax-calculator.html">Income Tax Calculator</a></li>
-                    <li><a href="hra-calculator.html">HRA Calculator</a></li>
-                    <li><a href="salary-calculator.html">Salary Calculator</a></li>
-                    <li><a href="tds-calculator.html">TDS Calculator</a></li>
-                    <li><a href="gst-calculator.html">GST Calculator</a></li>
-                    <li><a href="brokerage-calculator.html">Brokerage Calculator</a></li>
-                    <li><a href="margin-calculator.html">Margin Calculator</a></li>
-                    <li><a href="stock-average-calculator.html">Stock Average Calculator</a></li>
-                </ul>
-            </li>
-            <li><a href="repo-rates.html">Repo Rates</a></li>
-            <li><a href="privacy-policy.html">Privacy Policy</a></li>
-        </ul>
-    </nav>
-    <div class="main-index-hero">
-    <img src="skrollmates.webp" alt="Skrollmates Logo" class="hero-logo">
-        <h1>Skrollmates.com</h1>
-        <p class="hero-sub">Explore calculators, Chrome extensions, and digital tools by <strong>Manoj Barma</strong> at <strong>Skrollmates.com</strong>. Free, secure, and easy to use for everyone.</p>
-    </div>
-    <div class="main-index">
+    </header>
+    <!-- site-header:end -->
 
-    <h2 class="section-title">Featured Tools & Extensions</h2>
-    <div class="cards-container">
-            <a href="whatsapp-extension.html" class="card-link">
-                <div class="tool-card tool-card--large">
-                    <img src="your-extension-image-url.webp" alt="WhatsApp Extension">
-                    <h3>WhatsApp ChatShield & Quick Chat</h3>
-                    <p>Chrome extension for WhatsApp Web: hide messages, quick chat, privacy, and more.</p>
-                    <span>Learn More</span>
+    <main id="main">
+        <section class="hero">
+            <div class="container">
+                <span class="hero-eyebrow">24 free calculators · No sign-up</span>
+                <h1>Every money decision, <em>calculated in seconds</em></h1>
+                <p class="lead">EMIs, SIPs, deposits, income tax and more — built for Indian rules and rupees. Everything runs in your browser, so your numbers never leave your device.</p>
+
+                <form class="search" role="search" action="/" onsubmit="return false;">
+                    <label class="visually-hidden" for="calc-search">Search calculators</label>
+                    <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input id="calc-search" name="s" type="search" placeholder="Search calculators — try “home loan” or “tax”" autocomplete="off">
+                </form>
+
+                <div class="popular">
+                    <span class="popular-label">Popular:</span>
+                <!-- popular:start -->
+                <a class="chip" href="/calculators/loans/emi-calculator.html">EMI Calculator</a>
+                <a class="chip" href="/calculators/loans/home-loan.html">Home Loan EMI</a>
+                <a class="chip" href="/calculators/investments/sip-calculator.html">SIP Calculator</a>
+                <a class="chip" href="/calculators/savings/fd-calculator.html">FD Calculator</a>
+                <a class="chip" href="/calculators/savings/ppf-calculator.html">PPF Calculator</a>
+                <a class="chip" href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a>
+                <!-- popular:end -->
                 </div>
-            </a>
-            <a href="emi-calculator.html" class="card-link">
-                <div class="tool-card tool-card--large">
-                    <img src="skrollmates.webp" alt="EMI Calculator">
-                    <h3>General EMI Calculator</h3>
-                    <p>Advanced EMI calculator with charts, pre-EMI, schedule, and PDF download.</p>
-                    <span>Try Now</span>
+
+                <div class="trust">
+                    <div class="trust-item">
+                        <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                        <div><strong>Private by design</strong><span>Calculations happen on your device. We never store what you enter.</span></div>
+                    </div>
+                    <div class="trust-item">
+                        <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                        <div><strong>Built for India</strong><span>Standard formulas, Indian tax rules and lakh/crore formatting.</span></div>
+                    </div>
+                    <div class="trust-item">
+                        <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>
+                        <div><strong>Instant and free</strong><span>No account, no download. Results update as you type.</span></div>
+                    </div>
                 </div>
-            </a>
-        </div>
-        
-    <h2 class="section-subtitle">Calculator Categories</h2>
-    <div class="cards-container">
-            <a href="sip-calculator.html" class="card-link">
-                <div class="tool-card tool-card--small">
-                    <h4>📈 Investment Calculators</h4>
-                    <p>SIP, Lumpsum, Step-Up SIP, SWP, Mutual Funds</p>
-                    <span>Explore</span>
-                </div>
-            </a>
-            <a href="home-loan.html" class="card-link">
-                <div class="tool-card tool-card--small">
-                    <h4>🏠 EMI Calculators</h4>
-                    <p>Home, Personal, Car, Two-Wheeler, LAP Loans</p>
-                    <span>Calculate</span>
-                </div>
-            </a>
-            <a href="fd-calculator.html" class="card-link">
-                <div class="tool-card tool-card--small">
-                    <h4>💰 Savings Calculators</h4>
-                    <p>FD, RD, PPF, EPF, SSY Calculators</p>
-                    <span>Plan Savings</span>
-                </div>
-            </a>
-            <a href="income-tax-calculator.html" class="card-link">
-                <div class="tool-card tool-card--small">
-                    <h4>📊 Tax & Trading</h4>
-                    <p>Income Tax, HRA, Salary, TDS, GST, Brokerage, Margin</p>
-                    <span>Calculate Tax</span>
-                </div>
-            </a>
-        </div>
-        
-    <h2 class="section-subtitle">Most Popular Calculators</h2>
-    <div class="cards-container">
-            <a href="sip-calculator.html" class="card-link">
-                <div class="tool-card tool-card--small">
-                    <h4>SIP Calculator</h4>
-                    <span>Calculate Returns</span>
-                </div>
-            </a>
-            <a href="income-tax-calculator.html" class="card-link">
-                <div class="tool-card tool-card--small">
-                    <h4>Income Tax Calculator</h4>
-                    <span>Calculate Tax</span>
-                </div>
-            </a>
-            <a href="fd-calculator.html" class="card-link">
-                <div class="tool-card tool-card--small">
-                    <h4>FD Calculator</h4>
-                    <span>Fixed Deposit</span>
-                </div>
-            </a>
-            <a href="ppf-calculator.html" class="card-link">
-                <div class="tool-card tool-card--small">
-                    <h4>PPF Calculator</h4>
-                    <span>Plan PPF</span>
-                </div>
-            </a>
-        </div>
-    <div class="info-panel">
-        <h2>Our Mission</h2>
-        <p>Skrollmates.com is dedicated to providing free, secure, and easy-to-use digital tools for everyone. Whether you need to calculate your loan EMI, manage privacy on WhatsApp, or access other productivity tools, our goal is to make your online experience smarter and safer.</p>
-        <h3>Security & Privacy</h3>
-        <p>All tools and extensions are designed with privacy in mind. We do not collect or store your personal data. Your information stays on your device.</p>
-        <h3>Quick Start Guide</h3>
-        <ol>
-                    <li>Browse the featured tools and calculators below.</li>
-                    <li>Click "Learn More" or "Try Now" to use a tool.</li>
-                    <li>For WhatsApp extension, install from the Chrome Web Store and follow the guide.</li>
-                </ol>
             </div>
-         
-    </div>
-     <div class="footer">
-            <p>&copy; 2025 Skrollmates.com. All rights reserved.</p>
-            <a href="privacy-policy.html" target="_blank">Privacy Policy</a>
-        </div>
-    <script src="https://unpkg.com/swiper/swiper-bundle.min.js" defer></script>
-    <script src="scripts.js" defer></script>
-    <script src="menu.js" defer></script>
-    <!-- menu.js will handle menu toggle logic -->
-</body>
+        </section>
 
+        <div class="container" id="calculators">
+        <!-- catalog:start -->
+        <section class="catalog-section" id="loans" aria-labelledby="cat-loans">
+            <div class="catalog-head">
+                <span class="cat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg></span>
+                <div>
+                    <h2 id="cat-loans">Loans &amp; EMI</h2>
+                    <p>Plan repayments with EMI schedules, pre-EMI interest and charts.</p>
+                </div>
+            </div>
+            <div class="tool-grid">
+                <a class="tool-card" href="/calculators/loans/emi-calculator.html" data-search="emi calculator monthly emi, pre-emi interest and a full repayment schedule. loans &amp; emi">
+                    <span class="tool-card-title">EMI Calculator</span>
+                    <span class="tool-card-desc">Monthly EMI, pre-EMI interest and a full repayment schedule.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/loans/home-loan.html" data-search="home loan emi emi, total interest and amortisation for home loans. loans &amp; emi">
+                    <span class="tool-card-title">Home Loan EMI</span>
+                    <span class="tool-card-desc">EMI, total interest and amortisation for home loans.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/loans/personal-loan.html" data-search="personal loan emi compare tenures and see the true cost of a personal loan. loans &amp; emi">
+                    <span class="tool-card-title">Personal Loan EMI</span>
+                    <span class="tool-card-desc">Compare tenures and see the true cost of a personal loan.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/loans/car-loan.html" data-search="car loan emi work out the emi and interest on a new or used car loan. loans &amp; emi">
+                    <span class="tool-card-title">Car Loan EMI</span>
+                    <span class="tool-card-desc">Work out the EMI and interest on a new or used car loan.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/loans/two-wheeler-loan.html" data-search="two-wheeler loan emi emi and interest for bike and scooter loans. loans &amp; emi">
+                    <span class="tool-card-title">Two-Wheeler Loan EMI</span>
+                    <span class="tool-card-desc">EMI and interest for bike and scooter loans.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/loans/lap-loan.html" data-search="loan against property emi and repayment schedule for lap loans. loans &amp; emi">
+                    <span class="tool-card-title">Loan Against Property</span>
+                    <span class="tool-card-desc">EMI and repayment schedule for LAP loans.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+            </div>
+        </section>
+        <section class="catalog-section" id="investments" aria-labelledby="cat-investments">
+            <div class="catalog-head">
+                <span class="cat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+                <div>
+                    <h2 id="cat-investments">Investments</h2>
+                    <p>Project mutual fund and SIP growth with compounding charts.</p>
+                </div>
+            </div>
+            <div class="tool-grid">
+                <a class="tool-card" href="/calculators/investments/sip-calculator.html" data-search="sip calculator future value of monthly sips, with a goal planner. investments">
+                    <span class="tool-card-title">SIP Calculator</span>
+                    <span class="tool-card-desc">Future value of monthly SIPs, with a goal planner.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/investments/lumpsum-calculator.html" data-search="lumpsum calculator growth of a one-time investment over time. investments">
+                    <span class="tool-card-title">Lumpsum Calculator</span>
+                    <span class="tool-card-desc">Growth of a one-time investment over time.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/investments/step-up-sip-calculator.html" data-search="step-up sip sip returns when you raise the amount every year. investments">
+                    <span class="tool-card-title">Step-Up SIP</span>
+                    <span class="tool-card-desc">SIP returns when you raise the amount every year.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/investments/swp-calculator.html" data-search="swp calculator how long a corpus lasts with monthly withdrawals. investments">
+                    <span class="tool-card-title">SWP Calculator</span>
+                    <span class="tool-card-desc">How long a corpus lasts with monthly withdrawals.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/investments/mf-calculator.html" data-search="mutual fund returns sip vs lumpsum returns after expense ratio. investments">
+                    <span class="tool-card-title">Mutual Fund Returns</span>
+                    <span class="tool-card-desc">SIP vs lumpsum returns after expense ratio.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+            </div>
+        </section>
+        <section class="catalog-section" id="savings" aria-labelledby="cat-savings">
+            <div class="catalog-head">
+                <span class="cat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg></span>
+                <div>
+                    <h2 id="cat-savings">Savings &amp; Deposits</h2>
+                    <p>Maturity values for deposits and government savings schemes.</p>
+                </div>
+            </div>
+            <div class="tool-grid">
+                <a class="tool-card" href="/calculators/savings/fd-calculator.html" data-search="fd calculator fixed deposit maturity and interest, with tax. savings &amp; deposits">
+                    <span class="tool-card-title">FD Calculator</span>
+                    <span class="tool-card-desc">Fixed deposit maturity and interest, with tax.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/savings/rd-calculator.html" data-search="rd calculator recurring deposit maturity, year by year. savings &amp; deposits">
+                    <span class="tool-card-title">RD Calculator</span>
+                    <span class="tool-card-desc">Recurring deposit maturity, year by year.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/savings/ppf-calculator.html" data-search="ppf calculator 15-year ppf maturity and yearly balance. savings &amp; deposits">
+                    <span class="tool-card-title">PPF Calculator</span>
+                    <span class="tool-card-desc">15-year PPF maturity and yearly balance.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/savings/epf-calculator.html" data-search="epf calculator retirement corpus from employee + employer epf. savings &amp; deposits">
+                    <span class="tool-card-title">EPF Calculator</span>
+                    <span class="tool-card-desc">Retirement corpus from employee + employer EPF.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/savings/ssy-calculator.html" data-search="sukanya samriddhi ssy maturity and milestones for your daughter. savings &amp; deposits">
+                    <span class="tool-card-title">Sukanya Samriddhi</span>
+                    <span class="tool-card-desc">SSY maturity and milestones for your daughter.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+            </div>
+        </section>
+        <section class="catalog-section" id="tax" aria-labelledby="cat-tax">
+            <div class="catalog-head">
+                <span class="cat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+                <div>
+                    <h2 id="cat-tax">Tax &amp; Salary</h2>
+                    <p>Income tax under both regimes, salary breakup, HRA, TDS and GST.</p>
+                </div>
+            </div>
+            <div class="tool-grid">
+                <a class="tool-card" href="/calculators/tax/income-tax-calculator.html" data-search="income tax calculator compare old vs new regime tax liability. tax &amp; salary">
+                    <span class="tool-card-title">Income Tax Calculator</span>
+                    <span class="tool-card-desc">Compare old vs new regime tax liability.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/tax/salary-calculator.html" data-search="salary calculator ctc to in-hand salary with deductions. tax &amp; salary">
+                    <span class="tool-card-title">Salary Calculator</span>
+                    <span class="tool-card-desc">CTC to in-hand salary with deductions.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/tax/hra-calculator.html" data-search="hra calculator hra exemption and tax saved on rent. tax &amp; salary">
+                    <span class="tool-card-title">HRA Calculator</span>
+                    <span class="tool-card-desc">HRA exemption and tax saved on rent.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/tax/tds-calculator.html" data-search="tds calculator tds on salary, interest, rent and more. tax &amp; salary">
+                    <span class="tool-card-title">TDS Calculator</span>
+                    <span class="tool-card-desc">TDS on salary, interest, rent and more.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/tax/gst-calculator.html" data-search="gst calculator add or remove gst with cgst/sgst split. tax &amp; salary">
+                    <span class="tool-card-title">GST Calculator</span>
+                    <span class="tool-card-desc">Add or remove GST with CGST/SGST split.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+            </div>
+        </section>
+        <section class="catalog-section" id="trading" aria-labelledby="cat-trading">
+            <div class="catalog-head">
+                <span class="cat-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                <div>
+                    <h2 id="cat-trading">Trading</h2>
+                    <p>Charges, margin and averaging for stock market traders.</p>
+                </div>
+            </div>
+            <div class="tool-grid">
+                <a class="tool-card" href="/calculators/trading/brokerage-calculator.html" data-search="brokerage calculator brokerage, stt, gst and net p&amp;l per trade. trading">
+                    <span class="tool-card-title">Brokerage Calculator</span>
+                    <span class="tool-card-desc">Brokerage, STT, GST and net P&amp;L per trade.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/trading/margin-calculator.html" data-search="margin calculator margin and leverage across segments. trading">
+                    <span class="tool-card-title">Margin Calculator</span>
+                    <span class="tool-card-desc">Margin and leverage across segments.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+                <a class="tool-card" href="/calculators/trading/stock-average-calculator.html" data-search="stock average average buy price across multiple purchases. trading">
+                    <span class="tool-card-title">Stock Average</span>
+                    <span class="tool-card-desc">Average buy price across multiple purchases.</span>
+                    <svg class="icon icon-sm tool-card-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                </a>
+            </div>
+        </section>
+        <p class="catalog-empty" hidden>No calculator matches your search. Try “loan”, “tax” or “SIP”.</p>
+        <!-- catalog:end -->
+        </div>
+
+        <section class="section">
+            <div class="container">
+                <div class="promo">
+                    <div>
+                        <p class="kicker">Chrome extension</p>
+                        <h2>ChatShield: Privacy Blur &amp; Quick Chat</h2>
+                        <p>Blur messages, names and photos on WhatsApp Web so nobody can read over your shoulder — hover to reveal. Message any number without saving it as a contact.</p>
+                        <div class="promo-actions">
+                            <a class="btn btn-light" href="https://chromewebstore.google.com/detail/whatsapp-chatshield-and-q/jikakmgcoakpdfeefigdhdlgndplcdkm" target="_blank" rel="noopener">Add to Chrome — free</a>
+                            <a class="btn btn-ghost" href="/extensions/whatsapp-extension.html">Learn more</a>
+                        </div>
+                    </div>
+                    <div class="promo-art">
+                        <img src="/assets/images/extensions/chatshield-1-overview.webp" alt="ChatShield popup with privacy blur toggles next to a blurred chat list" loading="lazy" width="1280" height="800">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container faq faq-list" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Are these calculators really free?</button>
+                <div class="faq-answer" hidden>Yes. Every calculator on Skrollmates is free to use with no sign-up. The site is supported by ads.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Is my financial data safe?</button>
+                <div class="faq-answer" hidden>All calculations run in your browser. The amounts you enter are not sent to a server or stored anywhere. See our <a href="/legal/privacy-policy.html">privacy policy</a>.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">How accurate are the results?</button>
+                <div class="faq-answer" hidden>The calculators use the standard formulas banks and fund houses use, with current Indian tax rules where relevant. Treat results as estimates for planning: your lender, bank or tax advisor has the final word.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" type="button" aria-expanded="false">Who builds Skrollmates?</button>
+                <div class="faq-answer" hidden>Skrollmates is an independent project that also makes the ChatShield: Privacy Blur &amp; Quick Chat and AWS Credential Bridge extensions for Chrome.</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+    <script src="/assets/js/main.js" defer></script>
+</body>
 </html>

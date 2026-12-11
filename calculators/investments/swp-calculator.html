@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7KZY0CS6R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);} 
+        gtag('js', new Date());
+
+        gtag('config', 'G-K7KZY0CS6R');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate SWP (Systematic Withdrawal Plan) returns and sustainability. Plan your retirement withdrawals with detailed projections and charts.">
+    <title>SWP Calculator - Systematic Withdrawal Plan Calculator | Skrollmates</title>
+    <link rel="canonical" href="https://skrollmates.com/calculators/investments/swp-calculator.html">
+    <meta property="og:title" content="SWP Calculator - Systematic Withdrawal Plan Calculator">
+    <meta property="og:description" content="Calculate SWP returns and plan your systematic withdrawals with detailed projections.">
+    <meta property="og:url" content="https://skrollmates.com/calculators/investments/swp-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="robots" content="index, follow">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3029851571351657"
+        crossorigin="anonymous"></script>
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <link rel="stylesheet" href="/assets/css/calculator.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SWP Calculator",
+        "description": "Calculate Systematic Withdrawal Plan returns and sustainability",
+        "url": "https://skrollmates.com/calculators/investments/swp-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+    <style>
+        /* Page-specific styles (shared calculator styles live in /assets/css/calculator.css) */
+        .warning-panel {
+            background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .sustainability-meter {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .meter-bar {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .meter-fill {
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false" data-current="true">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html" aria-current="page">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main" class="calculator-container">
+        <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#investments">Investments</a></li><li aria-current="page">SWP Calculator</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Investments", "item": "https://skrollmates.com/calculators/#investments"}, {"@type": "ListItem", "position": 4, "name": "SWP Calculator", "item": "https://skrollmates.com/calculators/investments/swp-calculator.html"}]}</script>
+        <!-- breadcrumb:end -->
+        <h1>SWP Calculator</h1>
+        <p>Calculate how long your investment will last with systematic withdrawals and plan your retirement income.</p>
+        
+        <div class="calc-grid">
+            <div class="inputs-section">
+                <div class="input-group">
+                    <label class="input-label" for="initialInvestment">Initial Investment (₹)</label>
+                    <input type="number" id="initialInvestment" class="input-field" value="2000000" min="10000" step="10000">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="monthlyWithdrawal">Monthly Withdrawal (₹)</label>
+                    <input type="number" id="monthlyWithdrawal" class="input-field" value="15000" min="1000" step="1000">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="annualReturn">Expected Annual Return (%)</label>
+                    <input type="number" id="annualReturn" class="input-field" value="10" min="1" max="25" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="inflationRate">Inflation Rate (%)</label>
+                    <input type="number" id="inflationRate" class="input-field" value="6" min="0" max="15" step="0.1">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="withdrawalPeriod">Withdrawal Period (Years)</label>
+                    <input type="number" id="withdrawalPeriod" class="input-field" value="20" min="1" max="50" step="1">
+                </div>
+                
+                <button onclick="calculateSWP()" class="calc-btn">Calculate SWP</button>
+                <button onclick="printResults()" class="print-btn">Print Results</button>
+                
+                <div class="info-box">
+                    <strong>SWP Benefits:</strong><br>
+                    • Regular income from investments<br>
+                    • Capital appreciation on remaining corpus<br>
+                    • Tax efficient compared to FDs<br>
+                    • Flexible withdrawal amounts
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div class="results-panel">
+                    <h3 style="margin-top: 0; margin-bottom: 25px;">SWP Summary</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Initial Corpus:</span>
+                        <span class="result-value" id="initialCorpus">₹20,00,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Withdrawals:</span>
+                        <span class="result-value" id="totalWithdrawals">₹36,00,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Remaining Corpus:</span>
+                        <span class="result-value" id="remainingCorpus">₹15,47,832</span>
+                    </div>
+                    
+                    <div class="result-item" style="border-bottom: none;">
+                        <span class="result-label">Corpus Duration:</span>
+                        <span class="result-value" id="corpusDuration">20+ Years</span>
+                    </div>
+                </div>
+                
+                <div class="sustainability-meter">
+                    <h4>Sustainability Score</h4>
+                    <div class="meter-bar">
+                        <div class="meter-fill" id="sustainabilityFill" style="width: 85%; background: linear-gradient(90deg, #16a34a 0%, #8bc34a 100%);"></div>
+                    </div>
+                    <div id="sustainabilityText">Excellent - Corpus will sustain for 20+ years</div>
+                </div>
+                
+                <div id="warningPanel" class="warning-panel" style="display: none;">
+                    <h4>⚠️ Warning</h4>
+                    <div id="warningText"></div>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="swpChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let chartInstance = null;
+        
+        function calculateSWP() {
+            const initialInvestment = parseFloat(document.getElementById('initialInvestment').value) || 2000000;
+            const monthlyWithdrawal = parseFloat(document.getElementById('monthlyWithdrawal').value) || 15000;
+            const annualReturn = parseFloat(document.getElementById('annualReturn').value) || 10;
+            const inflationRate = parseFloat(document.getElementById('inflationRate').value) || 6;
+            const withdrawalPeriod = parseFloat(document.getElementById('withdrawalPeriod').value) || 20;
+            
+            const monthlyReturn = annualReturn / 12 / 100;
+            const monthlyInflation = inflationRate / 12 / 100;
+            const totalMonths = withdrawalPeriod * 12;
+            
+            let corpus = initialInvestment;
+            let totalWithdrawn = 0;
+            const monthlyData = [];
+            let corpusExhaustedMonth = null;
+            
+            for (let month = 1; month <= totalMonths; month++) {
+                // Apply returns first
+                corpus = corpus * (1 + monthlyReturn);
+                
+                // Apply inflation to withdrawal amount
+                const inflationAdjustedWithdrawal = monthlyWithdrawal * Math.pow(1 + monthlyInflation, month - 1);
+                
+                // Withdraw
+                if (corpus >= inflationAdjustedWithdrawal) {
+                    corpus -= inflationAdjustedWithdrawal;
+                    totalWithdrawn += inflationAdjustedWithdrawal;
+                } else {
+                    // Corpus exhausted
+                    totalWithdrawn += corpus;
+                    corpus = 0;
+                    if (!corpusExhaustedMonth) {
+                        corpusExhaustedMonth = month;
+                    }
+                }
+                
+                if (month % 12 === 0 || month === totalMonths) {
+                    monthlyData.push({
+                        year: Math.ceil(month / 12),
+                        corpus: corpus,
+                        totalWithdrawn: totalWithdrawn
+                    });
+                }
+                
+                if (corpus <= 0) break;
+            }
+            
+            // Calculate sustainability score
+            const sustainabilityScore = corpusExhaustedMonth ? 
+                Math.min(100, (corpusExhaustedMonth / totalMonths) * 100) : 100;
+            
+            // Update display
+            document.getElementById('initialCorpus').textContent = '₹' + initialInvestment.toLocaleString('en-IN');
+            document.getElementById('totalWithdrawals').textContent = '₹' + Math.round(totalWithdrawn).toLocaleString('en-IN');
+            document.getElementById('remainingCorpus').textContent = '₹' + Math.round(corpus).toLocaleString('en-IN');
+            
+            if (corpusExhaustedMonth) {
+                const yearsToExhaustion = Math.floor(corpusExhaustedMonth / 12);
+                const monthsToExhaustion = corpusExhaustedMonth % 12;
+                document.getElementById('corpusDuration').textContent = 
+                    `${yearsToExhaustion} years ${monthsToExhaustion} months`;
+                
+                // Show warning
+                document.getElementById('warningPanel').style.display = 'block';
+                document.getElementById('warningText').textContent = 
+                    `Your corpus will be exhausted in ${yearsToExhaustion} years and ${monthsToExhaustion} months. Consider reducing withdrawal amount or increasing returns.`;
+            } else {
+                document.getElementById('corpusDuration').textContent = `${withdrawalPeriod}+ Years`;
+                document.getElementById('warningPanel').style.display = 'none';
+            }
+            
+            // Update sustainability meter
+            updateSustainabilityMeter(sustainabilityScore, corpusExhaustedMonth, withdrawalPeriod);
+            
+            // Update chart
+            updateChart(monthlyData, corpusExhaustedMonth);
+        }
+        
+        function updateSustainabilityMeter(score, exhaustedMonth, totalPeriod) {
+            const fill = document.getElementById('sustainabilityFill');
+            const text = document.getElementById('sustainabilityText');
+            
+            fill.style.width = score + '%';
+            
+            if (score >= 90) {
+                fill.style.background = 'linear-gradient(90deg, #16a34a 0%, #8bc34a 100%)';
+                text.textContent = 'Excellent - Corpus will sustain for the entire period';
+            } else if (score >= 70) {
+                fill.style.background = 'linear-gradient(90deg, #d97706 0%, #f59e0b 100%)';
+                text.textContent = 'Good - Minor adjustments may be needed';
+            } else if (score >= 50) {
+                fill.style.background = 'linear-gradient(90deg, #ea580c 0%, #d97706 100%)';
+                text.textContent = 'Moderate - Consider reducing withdrawal amount';
+            } else {
+                fill.style.background = 'linear-gradient(90deg, #dc2626 0%, #0f766e 100%)';
+                text.textContent = 'Poor - Significant adjustments needed';
+            }
+        }
+        
+        function updateChart(data, exhaustedMonth) {
+            const ctx = document.getElementById('swpChart').getContext('2d');
+            
+            const labels = data.map(d => `Year ${d.year}`);
+            const corpusValues = data.map(d => Math.round(d.corpus));
+            const withdrawalValues = data.map(d => Math.round(d.totalWithdrawn));
+            
+            // Destroy existing chart if it exists
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Remaining Corpus (₹)',
+                        data: corpusValues,
+                        borderColor: '#0f766e',
+                        backgroundColor: 'rgba(15, 118, 110, 0.1)',
+                        borderWidth: 3,
+                        fill: false,
+                        tension: 0.4
+                    }, {
+                        label: 'Total Withdrawn (₹)',
+                        data: withdrawalValues,
+                        borderColor: '#0f766e',
+                        backgroundColor: 'rgba(15, 118, 110, 0.1)',
+                        borderWidth: 3,
+                        fill: false,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#0f172a'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: '#0f172a',
+                                callback: function(value) {
+                                    return '₹' + (value / 100000).toFixed(1) + 'L';
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#0f172a'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function printResults() {
+            window.print();
+        }
+        
+        // Calculate on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateSWP();
+            
+            // Auto-calculate on input change
+            ['initialInvestment', 'monthlyWithdrawal', 'annualReturn', 'inflationRate', 'withdrawalPeriod'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateSWP);
+            });
+        });
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

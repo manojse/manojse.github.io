@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate GST inclusive and exclusive prices. GST calculator with different tax rates and reverse calculation.">
+    <title>GST Calculator - GST Tax Calculator with Rates | Skrollmates</title>
+    <link rel="canonical" href="https://skrollmates.com/calculators/tax/gst-calculator.html">
+    <meta property="og:title" content="GST Calculator - GST Tax Calculator with Rates">
+    <meta property="og:description" content="Calculate GST inclusive and exclusive prices with different tax rates.">
+    <meta property="og:url" content="https://skrollmates.com/calculators/tax/gst-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="robots" content="index, follow">
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <link rel="stylesheet" href="/assets/css/calculator.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "GST Calculator",
+        "description": "Calculate GST inclusive and exclusive prices with different tax rates",
+        "url": "https://skrollmates.com/calculators/tax/gst-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+    <style>
+        /* Page-specific styles (shared calculator styles live in /assets/css/calculator.css) */
+        .gst-rates-table {
+            width: 100%;
+            background: white;
+            border-radius: 8px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .gst-rates-table h4 {
+            background: #d97706;
+            color: white;
+            margin: 0;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false" data-current="true">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html" aria-current="page">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main" class="calculator-container">
+        <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#tax">Tax &amp; Salary</a></li><li aria-current="page">GST Calculator</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Tax & Salary", "item": "https://skrollmates.com/calculators/#tax"}, {"@type": "ListItem", "position": 4, "name": "GST Calculator", "item": "https://skrollmates.com/calculators/tax/gst-calculator.html"}]}</script>
+        <!-- breadcrumb:end -->
+        <h1>GST Calculator</h1>
+        <p>Calculate GST inclusive and exclusive prices with different tax rates and reverse calculations.</p>
+        
+        <div class="calc-grid">
+            <div class="inputs-section">
+                <div class="calc-mode">
+                    <div class="mode-button active" onclick="setMode('add')">Add GST</div>
+                    <div class="mode-button" onclick="setMode('remove')">Remove GST</div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="amount" id="amountLabel">Amount (Excluding GST)</label>
+                    <input type="number" id="amount" class="input-field" value="10000" min="0" step="0.01">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="gstRate">GST Rate (%)</label>
+                    <select id="gstRate" class="select-field">
+                        <option value="0">0% (Exempt)</option>
+                        <option value="0.25">0.25% (Rough Diamonds)</option>
+                        <option value="3">3% (Gold, Silver)</option>
+                        <option value="5">5% (Essential Items)</option>
+                        <option value="12">12% (Processed Food)</option>
+                        <option value="18" selected>18% (Most Services)</option>
+                        <option value="28">28% (Luxury Items)</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="quantity">Quantity</label>
+                    <input type="number" id="quantity" class="input-field" value="1" min="1" step="1">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="discount">Discount (%)</label>
+                    <input type="number" id="discount" class="input-field" value="0" min="0" max="100" step="0.1">
+                </div>
+                
+                <button onclick="calculateGST()" class="calc-btn">Calculate GST</button>
+                <button onclick="printResults()" class="print-btn">Print Results</button>
+                
+                <div class="gst-rates-table">
+                    <h4>GST Rates by Category</h4>
+                    <div class="rates-body">
+                        <table class="rates-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Rate</th>
+                                    <th>Examples</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr onclick="setGSTRate(0)">
+                                    <td>Exempt</td>
+                                    <td><span class="rate-badge">0%</span></td>
+                                    <td>Healthcare, Education</td>
+                                </tr>
+                                <tr onclick="setGSTRate(0.25)">
+                                    <td>Precious Metals</td>
+                                    <td><span class="rate-badge">0.25%</span></td>
+                                    <td>Rough Diamonds</td>
+                                </tr>
+                                <tr onclick="setGSTRate(3)">
+                                    <td>Precious Items</td>
+                                    <td><span class="rate-badge">3%</span></td>
+                                    <td>Gold, Silver Jewellery</td>
+                                </tr>
+                                <tr onclick="setGSTRate(5)">
+                                    <td>Essential Items</td>
+                                    <td><span class="rate-badge">5%</span></td>
+                                    <td>Milk, Sugar, Tea</td>
+                                </tr>
+                                <tr onclick="setGSTRate(12)">
+                                    <td>Processed Food</td>
+                                    <td><span class="rate-badge">12%</span></td>
+                                    <td>Processed Food, Computers</td>
+                                </tr>
+                                <tr onclick="setGSTRate(18)">
+                                    <td>Standard Rate</td>
+                                    <td><span class="rate-badge">18%</span></td>
+                                    <td>Most Services, Electronics</td>
+                                </tr>
+                                <tr onclick="setGSTRate(28)">
+                                    <td>Luxury Items</td>
+                                    <td><span class="rate-badge">28%</span></td>
+                                    <td>Cars, AC, Cigarettes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div class="results-panel">
+                    <h3 style="margin-top: 0; margin-bottom: 25px;">GST Calculation</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Base Amount:</span>
+                        <span class="result-value" id="baseAmount">₹10,000.00</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Discount Amount:</span>
+                        <span class="result-value" id="discountAmount">₹0.00</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Taxable Amount:</span>
+                        <span class="result-value" id="taxableAmount">₹10,000.00</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">CGST (9%):</span>
+                        <span class="result-value" id="cgstAmount">₹900.00</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">SGST (9%):</span>
+                        <span class="result-value" id="sgstAmount">₹900.00</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total GST:</span>
+                        <span class="result-value" id="totalGST">₹1,800.00</span>
+                    </div>
+                    
+                    <div class="result-item" style="border-bottom: none;">
+                        <span class="result-label">Final Amount:</span>
+                        <span class="result-value" id="finalAmount">₹11,800.00</span>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="gstChart" width="400" height="150"></canvas>
+                    </div>
+                </div>
+                
+                <div class="breakdown-card">
+                    <h4>GST Breakdown (Per Unit)</h4>
+                    <div class="breakdown-item">
+                        <span>Unit Price (Before GST):</span>
+                        <span id="unitPrice">₹10,000.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>GST per Unit:</span>
+                        <span id="gstPerUnit">₹1,800.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Unit Price (After GST):</span>
+                        <span id="unitPriceAfterGST">₹11,800.00</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Total Quantity:</span>
+                        <span id="totalQuantity">1</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Total Amount (All Units):</span>
+                        <span id="grandTotal">₹11,800.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let chartInstance = null;
+        let currentMode = 'add';
+        
+        function setMode(mode) {
+            currentMode = mode;
+            
+            // Update button states
+            document.querySelectorAll('.mode-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update label
+            const label = document.getElementById('amountLabel');
+            if (mode === 'add') {
+                label.textContent = 'Amount (Excluding GST)';
+            } else {
+                label.textContent = 'Amount (Including GST)';
+            }
+            
+            calculateGST();
+        }
+        
+        function calculateGST() {
+            const amount = parseFloat(document.getElementById('amount').value) || 0;
+            const gstRate = parseFloat(document.getElementById('gstRate').value) || 18;
+            const quantity = parseInt(document.getElementById('quantity').value) || 1;
+            const discount = parseFloat(document.getElementById('discount').value) || 0;
+            
+            let baseAmount, taxableAmount, totalGST, finalAmount;
+            
+            if (currentMode === 'add') {
+                // Adding GST to amount
+                baseAmount = amount;
+                const discountAmount = baseAmount * (discount / 100);
+                taxableAmount = baseAmount - discountAmount;
+                totalGST = taxableAmount * (gstRate / 100);
+                finalAmount = taxableAmount + totalGST;
+            } else {
+                // Removing GST from amount
+                finalAmount = amount;
+                const discountMultiplier = (100 - discount) / 100;
+                const gstMultiplier = 1 + (gstRate / 100);
+                baseAmount = finalAmount / (discountMultiplier * gstMultiplier);
+                const discountAmount = baseAmount * (discount / 100);
+                taxableAmount = baseAmount - discountAmount;
+                totalGST = taxableAmount * (gstRate / 100);
+            }
+            
+            const discountAmount = baseAmount * (discount / 100);
+            const cgstAmount = totalGST / 2;
+            const sgstAmount = totalGST / 2;
+            
+            // Calculate totals for all quantities
+            const totalBaseAmount = baseAmount * quantity;
+            const totalDiscountAmount = discountAmount * quantity;
+            const totalTaxableAmount = taxableAmount * quantity;
+            const totalCGST = cgstAmount * quantity;
+            const totalSGST = sgstAmount * quantity;
+            const totalGSTAmount = totalGST * quantity;
+            const grandTotal = finalAmount * quantity;
+            
+            // Update display
+            document.getElementById('baseAmount').textContent = '₹' + totalBaseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('discountAmount').textContent = '₹' + totalDiscountAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('taxableAmount').textContent = '₹' + totalTaxableAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('cgstAmount').textContent = '₹' + totalCGST.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('sgstAmount').textContent = '₹' + totalSGST.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('totalGST').textContent = '₹' + totalGSTAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('finalAmount').textContent = '₹' + grandTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            
+            // Update CGST/SGST labels
+            const halfRate = (gstRate / 2).toFixed(2);
+            document.querySelector('.result-item:nth-child(4) .result-label').textContent = `CGST (${halfRate}%):`;
+            document.querySelector('.result-item:nth-child(5) .result-label').textContent = `SGST (${halfRate}%):`;
+            
+            // Update breakdown
+            document.getElementById('unitPrice').textContent = '₹' + baseAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('gstPerUnit').textContent = '₹' + totalGST.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('unitPriceAfterGST').textContent = '₹' + finalAmount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            document.getElementById('totalQuantity').textContent = quantity;
+            document.getElementById('grandTotal').textContent = '₹' + grandTotal.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            
+            // Update chart
+            updateChart(totalTaxableAmount, totalCGST, totalSGST);
+        }
+        
+        function updateChart(taxable, cgst, sgst) {
+            const ctx = document.getElementById('gstChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Taxable Amount', 'CGST', 'SGST'],
+                    datasets: [{
+                        data: [taxable, cgst, sgst],
+                        backgroundColor: ['#d97706', '#16a34a', '#0f766e'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#0f172a',
+                                padding: 10,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    return `${label}: ₹${value.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function setGSTRate(rate) {
+            document.getElementById('gstRate').value = rate;
+            calculateGST();
+        }
+        
+        function printResults() {
+            window.print();
+        }
+        
+        // Calculate on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateGST();
+            
+            // Auto-calculate on input change
+            ['amount', 'gstRate', 'quantity', 'discount'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateGST);
+                document.getElementById(id).addEventListener('change', calculateGST);
+            });
+        });
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

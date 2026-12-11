@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K7KZY0CS6R"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);} 
+        gtag('js', new Date());
+
+        gtag('config', 'G-K7KZY0CS6R');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate salary breakdown with CTC, take-home pay, and tax deductions. Salary calculator with EPF, ESI, and professional tax.">
+    <title>Salary Calculator - CTC to Take Home Salary Calculator | Skrollmates</title>
+    <link rel="canonical" href="https://skrollmates.com/calculators/tax/salary-calculator.html">
+    <meta property="og:title" content="Salary Calculator - CTC to Take Home Salary Calculator">
+    <meta property="og:description" content="Calculate salary breakdown from CTC to take-home pay with all deductions.">
+    <meta property="og:url" content="https://skrollmates.com/calculators/tax/salary-calculator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://skrollmates.com/assets/images/brand/skrollmates-512.webp">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:site_name" content="Skrollmates">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image:alt" content="Skrollmates logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@skrollmates">
+    <meta name="robots" content="index, follow">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3029851571351657"
+        crossorigin="anonymous"></script>
+    <!-- site-head:start -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/brand/skrollmates-128.png" type="image/png" sizes="128x128">
+    <link rel="apple-touch-icon" href="/assets/images/brand/skrollmates-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <!-- site-head:end -->
+    <link rel="stylesheet" href="/assets/css/calculator.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Salary Calculator",
+        "description": "Calculate salary breakdown from CTC to take-home pay with deductions",
+        "url": "https://skrollmates.com/calculators/tax/salary-calculator.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+        }
+    }
+    </script>
+    <style>
+        /* Page-specific styles (shared calculator styles live in /assets/css/calculator.css) */
+        .breakdown-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .breakdown-table .amount {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .tax-breakdown h4 {
+            margin-top: 0;
+            color: #e65100;
+        }
+
+        .comparison-toggle {
+            background: #f0fdf4;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #16a34a;
+        }
+
+        .comparison-toggle h4 {
+            margin-top: 0;
+            color: #15803d;
+        }
+    </style>
+</head>
+<body>
+    <!-- site-header:start -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Skrollmates home">
+                <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                <span>Skrollmates</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <li class="nav-item has-mega">
+                        <button class="nav-link mega-toggle" type="button" aria-expanded="false" data-current="true">Calculators <svg class="icon icon-xs chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <div class="mega">
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/></svg>Loans &amp; EMI</p>
+                            <ul>
+                                <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                                <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                                <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                                <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                                <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                                <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Investments</p>
+                            <ul>
+                                <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                                <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                                <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                                <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                                <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M16 15h2"/></svg>Savings &amp; Deposits</p>
+                            <ul>
+                                <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                                <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                                <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                                <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                                <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Tax &amp; Salary</p>
+                            <ul>
+                                <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                                <li><a href="/calculators/tax/salary-calculator.html" aria-current="page">Salary Calculator</a></li>
+                                <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                                <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                                <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mega-col">
+                            <p class="mega-title"><svg class="icon icon-sm" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Trading</p>
+                            <ul>
+                                <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                                <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                                <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                            </ul>
+                        </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="/guides/repo-rates.html">Repo Rate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/extensions/">Extensions</a></li>
+                </ul>
+                <a class="btn btn-primary btn-sm nav-cta" href="/calculators/">All calculators</a>
+            </nav>
+        </div>
+    </header>
+    <!-- site-header:end -->
+
+    <main id="main" class="calculator-container">
+        <!-- breadcrumb:start -->
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/calculators/">Calculators</a></li><li><a href="/calculators/#tax">Tax &amp; Salary</a></li><li aria-current="page">Salary Calculator</li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://skrollmates.com/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://skrollmates.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "Tax & Salary", "item": "https://skrollmates.com/calculators/#tax"}, {"@type": "ListItem", "position": 4, "name": "Salary Calculator", "item": "https://skrollmates.com/calculators/tax/salary-calculator.html"}]}</script>
+        <!-- breadcrumb:end -->
+        <h1>Salary Calculator</h1>
+        <p>Calculate salary breakdown from CTC to take-home pay with all deductions including tax, EPF, ESI, and professional tax.</p>
+        
+        <div class="calc-grid">
+            <div class="inputs-section">
+                <div class="calc-mode">
+                    <div class="mode-button active" onclick="setMode('ctc')">CTC to Take Home</div>
+                    <div class="mode-button" onclick="setMode('takehome')">Take Home to CTC</div>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="salaryAmount" id="salaryLabel">Annual CTC (₹)</label>
+                    <input type="number" id="salaryAmount" class="input-field" value="1200000" min="0" step="10000">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="age">Age</label>
+                    <input type="number" id="age" class="input-field" value="30" min="18" max="65" step="1">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="taxRegime">Tax Regime</label>
+                    <select id="taxRegime" class="select-field">
+                        <option value="new">New Tax Regime</option>
+                        <option value="old" selected>Old Tax Regime</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="basicPercent">Basic Salary (% of CTC)</label>
+                    <input type="number" id="basicPercent" class="input-field" value="40" min="30" max="60" step="1">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="hraPercent">HRA (% of CTC)</label>
+                    <input type="number" id="hraPercent" class="input-field" value="20" min="0" max="40" step="1">
+                </div>
+                
+                <div class="input-group">
+                    <label class="input-label" for="otherAllowances">Other Allowances (₹/year)</label>
+                    <input type="number" id="otherAllowances" class="input-field" value="100000" min="0" step="10000">
+                </div>
+                
+                <div class="comparison-toggle">
+                    <h4>Optional Deductions</h4>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="includeEPF" checked>
+                        <label for="includeEPF">Include EPF (12%)</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="includeESI">
+                        <label for="includeESI">Include ESI (0.75%)</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="includePT" checked>
+                        <label for="includePT">Include Professional Tax</label>
+                    </div>
+                </div>
+                
+                <button onclick="calculateSalary()" class="calc-btn">Calculate Salary</button>
+                <button onclick="printResults()" class="print-btn">Print Results</button>
+                
+                <div class="tax-breakdown">
+                    <h4>Tax Regime Comparison</h4>
+                    <p><strong>Old Regime:</strong> Higher deductions (80C, HRA, etc.)</p>
+                    <p><strong>New Regime:</strong> Lower rates, fewer deductions</p>
+                    <p><strong>EPF:</strong> Only applicable if CTC ≤ ₹15,000/month basic</p>
+                    <p><strong>ESI:</strong> Only applicable if CTC ≤ ₹21,000/month</p>
+                </div>
+            </div>
+            
+            <div class="results-section">
+                <div class="results-panel">
+                    <h3 style="margin-top: 0; margin-bottom: 25px;">Salary Breakdown</h3>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Annual CTC:</span>
+                        <span class="result-value" id="annualCTC">₹12,00,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Gross Salary:</span>
+                        <span class="result-value" id="grossSalary">₹11,56,000</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Total Deductions:</span>
+                        <span class="result-value" id="totalDeductions">₹2,87,400</span>
+                    </div>
+                    
+                    <div class="result-item">
+                        <span class="result-label">Annual Take Home:</span>
+                        <span class="result-value" id="annualTakeHome">₹8,68,600</span>
+                    </div>
+                    
+                    <div class="result-item" style="border-bottom: none;">
+                        <span class="result-label">Monthly Take Home:</span>
+                        <span class="result-value" id="monthlyTakeHome">₹72,383</span>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="salaryChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+                
+                <div class="breakdown-cards">
+                    <div class="breakdown-card">
+                        <h4>Earnings Breakdown (Annual)</h4>
+                        <table class="breakdown-table">
+                            <tbody>
+                                <tr>
+                                    <td>Basic Salary</td>
+                                    <td class="amount" id="basicAmount">₹4,80,000</td>
+                                </tr>
+                                <tr>
+                                    <td>HRA</td>
+                                    <td class="amount" id="hraAmount">₹2,40,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Other Allowances</td>
+                                    <td class="amount" id="allowancesAmount">₹1,00,000</td>
+                                </tr>
+                                <tr style="background: #f0fdf4; font-weight: 600;">
+                                    <td>Gross Salary</td>
+                                    <td class="amount" id="grossAmount">₹8,20,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="breakdown-card">
+                        <h4>Deductions Breakdown (Annual)</h4>
+                        <table class="breakdown-table">
+                            <tbody>
+                                <tr>
+                                    <td>Income Tax</td>
+                                    <td class="amount" id="incomeTax">₹1,87,200</td>
+                                </tr>
+                                <tr>
+                                    <td>EPF (Employee)</td>
+                                    <td class="amount" id="epfAmount">₹57,600</td>
+                                </tr>
+                                <tr>
+                                    <td>ESI (Employee)</td>
+                                    <td class="amount" id="esiAmount">₹0</td>
+                                </tr>
+                                <tr>
+                                    <td>Professional Tax</td>
+                                    <td class="amount" id="ptAmount">₹2,400</td>
+                                </tr>
+                                <tr style="background: #fef2f2; font-weight: 600;">
+                                    <td>Total Deductions</td>
+                                    <td class="amount" id="totalDeductionsAmount">₹2,47,200</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- site-footer:start -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/">
+                    <img src="/assets/images/brand/skrollmates.webp" alt="" width="32" height="32">
+                    <span>Skrollmates</span>
+                </a>
+                <p>Free, private financial calculators for India. Everything runs in your browser — nothing you type is stored or sent anywhere.</p>
+                <ul class="footer-links">
+                    <li><a href="/guides/repo-rates.html">RBI Repo Rate</a></li>
+                    <li><a href="/extensions/whatsapp-extension.html">ChatShield extension</a></li>
+                    <li><a href="/extensions/aws-credential-bridge.html">AWS Credential Bridge</a></li>
+                    <li><a href="/legal/privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+                <div class="footer-col">
+                    <p class="footer-title">Loans &amp; EMI</p>
+                    <ul>
+                        <li><a href="/calculators/loans/emi-calculator.html">EMI Calculator</a></li>
+                        <li><a href="/calculators/loans/home-loan.html">Home Loan EMI</a></li>
+                        <li><a href="/calculators/loans/personal-loan.html">Personal Loan EMI</a></li>
+                        <li><a href="/calculators/loans/car-loan.html">Car Loan EMI</a></li>
+                        <li><a href="/calculators/loans/two-wheeler-loan.html">Two-Wheeler Loan EMI</a></li>
+                        <li><a href="/calculators/loans/lap-loan.html">Loan Against Property</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Investments</p>
+                    <ul>
+                        <li><a href="/calculators/investments/sip-calculator.html">SIP Calculator</a></li>
+                        <li><a href="/calculators/investments/lumpsum-calculator.html">Lumpsum Calculator</a></li>
+                        <li><a href="/calculators/investments/step-up-sip-calculator.html">Step-Up SIP</a></li>
+                        <li><a href="/calculators/investments/swp-calculator.html">SWP Calculator</a></li>
+                        <li><a href="/calculators/investments/mf-calculator.html">Mutual Fund Returns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Savings &amp; Deposits</p>
+                    <ul>
+                        <li><a href="/calculators/savings/fd-calculator.html">FD Calculator</a></li>
+                        <li><a href="/calculators/savings/rd-calculator.html">RD Calculator</a></li>
+                        <li><a href="/calculators/savings/ppf-calculator.html">PPF Calculator</a></li>
+                        <li><a href="/calculators/savings/epf-calculator.html">EPF Calculator</a></li>
+                        <li><a href="/calculators/savings/ssy-calculator.html">Sukanya Samriddhi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Tax &amp; Salary</p>
+                    <ul>
+                        <li><a href="/calculators/tax/income-tax-calculator.html">Income Tax Calculator</a></li>
+                        <li><a href="/calculators/tax/salary-calculator.html">Salary Calculator</a></li>
+                        <li><a href="/calculators/tax/hra-calculator.html">HRA Calculator</a></li>
+                        <li><a href="/calculators/tax/tds-calculator.html">TDS Calculator</a></li>
+                        <li><a href="/calculators/tax/gst-calculator.html">GST Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-title">Trading</p>
+                    <ul>
+                        <li><a href="/calculators/trading/brokerage-calculator.html">Brokerage Calculator</a></li>
+                        <li><a href="/calculators/trading/margin-calculator.html">Margin Calculator</a></li>
+                        <li><a href="/calculators/trading/stock-average-calculator.html">Stock Average</a></li>
+                    </ul>
+                </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Skrollmates.com. All rights reserved.</p>
+            <p>Results are estimates for planning only and are not financial advice.</p>
+        </div>
+    </footer>
+    <!-- site-footer:end -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let chartInstance = null;
+        let currentMode = 'ctc';
+        
+        function setMode(mode) {
+            currentMode = mode;
+            
+            // Update button states
+            document.querySelectorAll('.mode-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update label
+            const label = document.getElementById('salaryLabel');
+            if (mode === 'ctc') {
+                label.textContent = 'Annual CTC (₹)';
+            } else {
+                label.textContent = 'Desired Take Home (₹/year)';
+            }
+            
+            calculateSalary();
+        }
+        
+        function calculateSalary() {
+            const salaryAmount = parseFloat(document.getElementById('salaryAmount').value) || 1200000;
+            const age = parseInt(document.getElementById('age').value) || 30;
+            const taxRegime = document.getElementById('taxRegime').value;
+            const basicPercent = parseFloat(document.getElementById('basicPercent').value) || 40;
+            const hraPercent = parseFloat(document.getElementById('hraPercent').value) || 20;
+            const otherAllowances = parseFloat(document.getElementById('otherAllowances').value) || 100000;
+            
+            const includeEPF = document.getElementById('includeEPF').checked;
+            const includeESI = document.getElementById('includeESI').checked;
+            const includePT = document.getElementById('includePT').checked;
+            
+            let annualCTC, basicSalary, hra, grossSalary;
+            
+            if (currentMode === 'ctc') {
+                annualCTC = salaryAmount;
+                // Calculate components from CTC
+                const remainingAfterAllowances = annualCTC - otherAllowances;
+                basicSalary = (remainingAfterAllowances * basicPercent) / (basicPercent + hraPercent);
+                hra = (remainingAfterAllowances * hraPercent) / (basicPercent + hraPercent);
+                grossSalary = basicSalary + hra + otherAllowances;
+            } else {
+                // Reverse calculation from desired take home
+                // This is an iterative approximation
+                annualCTC = salaryAmount * 1.4; // Initial estimate
+                basicSalary = (annualCTC - otherAllowances) * (basicPercent / (basicPercent + hraPercent));
+                hra = (annualCTC - otherAllowances) * (hraPercent / (basicPercent + hraPercent));
+                grossSalary = basicSalary + hra + otherAllowances;
+            }
+            
+            // Calculate deductions
+            let epfDeduction = 0;
+            let esiDeduction = 0;
+            let ptDeduction = 0;
+            
+            if (includeEPF && basicSalary/12 <= 15000) {
+                epfDeduction = Math.min(basicSalary * 0.12, 21600); // Cap at ₹21,600
+            }
+            
+            if (includeESI && grossSalary/12 <= 21000) {
+                esiDeduction = grossSalary * 0.0075;
+            }
+            
+            if (includePT) {
+                ptDeduction = 2400; // Standard PT in most states
+            }
+            
+            // Calculate taxable income
+            let taxableIncome = grossSalary;
+            
+            // Standard deductions and exemptions
+            let standardDeduction = 50000;
+            let hraExemption = 0;
+            
+            if (taxRegime === 'old') {
+                // HRA exemption calculation (simplified)
+                hraExemption = Math.min(hra, basicSalary * 0.5, hra - (basicSalary * 0.1));
+                hraExemption = Math.max(0, hraExemption);
+                
+                // 80C deduction (EPF + other investments)
+                let section80C = epfDeduction + 100000; // Assuming ₹1L other investments
+                section80C = Math.min(section80C, 150000);
+                
+                taxableIncome = grossSalary - standardDeduction - hraExemption - section80C;
+            } else {
+                // New regime - no major deductions except standard
+                taxableIncome = grossSalary - standardDeduction;
+            }
+            
+            taxableIncome = Math.max(0, taxableIncome);
+            
+            // Calculate income tax
+            let incomeTax = calculateIncomeTax(taxableIncome, taxRegime, age);
+            
+            // Calculate total deductions and take home
+            const totalDeductions = incomeTax + epfDeduction + esiDeduction + ptDeduction;
+            const annualTakeHome = grossSalary - totalDeductions;
+            const monthlyTakeHome = annualTakeHome / 12;
+            
+            // Update display
+            document.getElementById('annualCTC').textContent = '₹' + annualCTC.toLocaleString('en-IN');
+            document.getElementById('grossSalary').textContent = '₹' + Math.round(grossSalary).toLocaleString('en-IN');
+            document.getElementById('totalDeductions').textContent = '₹' + Math.round(totalDeductions).toLocaleString('en-IN');
+            document.getElementById('annualTakeHome').textContent = '₹' + Math.round(annualTakeHome).toLocaleString('en-IN');
+            document.getElementById('monthlyTakeHome').textContent = '₹' + Math.round(monthlyTakeHome).toLocaleString('en-IN');
+            
+            // Update earnings breakdown
+            document.getElementById('basicAmount').textContent = '₹' + Math.round(basicSalary).toLocaleString('en-IN');
+            document.getElementById('hraAmount').textContent = '₹' + Math.round(hra).toLocaleString('en-IN');
+            document.getElementById('allowancesAmount').textContent = '₹' + otherAllowances.toLocaleString('en-IN');
+            document.getElementById('grossAmount').textContent = '₹' + Math.round(grossSalary).toLocaleString('en-IN');
+            
+            // Update deductions breakdown
+            document.getElementById('incomeTax').textContent = '₹' + Math.round(incomeTax).toLocaleString('en-IN');
+            document.getElementById('epfAmount').textContent = '₹' + Math.round(epfDeduction).toLocaleString('en-IN');
+            document.getElementById('esiAmount').textContent = '₹' + Math.round(esiDeduction).toLocaleString('en-IN');
+            document.getElementById('ptAmount').textContent = '₹' + Math.round(ptDeduction).toLocaleString('en-IN');
+            document.getElementById('totalDeductionsAmount').textContent = '₹' + Math.round(totalDeductions).toLocaleString('en-IN');
+            
+            // Update chart
+            updateChart(annualTakeHome, incomeTax, epfDeduction, esiDeduction, ptDeduction);
+        }
+        
+        function calculateIncomeTax(taxableIncome, regime, age) {
+            let tax = 0;
+            
+            if (regime === 'new') {
+                // New tax regime rates
+                if (taxableIncome > 300000) tax += Math.min(taxableIncome - 300000, 300000) * 0.05;
+                if (taxableIncome > 600000) tax += Math.min(taxableIncome - 600000, 300000) * 0.10;
+                if (taxableIncome > 900000) tax += Math.min(taxableIncome - 900000, 300000) * 0.15;
+                if (taxableIncome > 1200000) tax += Math.min(taxableIncome - 1200000, 300000) * 0.20;
+                if (taxableIncome > 1500000) tax += (taxableIncome - 1500000) * 0.30;
+            } else {
+                // Old tax regime rates
+                const exemptionLimit = age >= 60 ? (age >= 80 ? 500000 : 300000) : 250000;
+                
+                if (taxableIncome > exemptionLimit) {
+                    const taxableAfterExemption = taxableIncome - exemptionLimit;
+                    if (taxableAfterExemption > 0) tax += Math.min(taxableAfterExemption, 250000) * 0.05;
+                    if (taxableAfterExemption > 250000) tax += Math.min(taxableAfterExemption - 250000, 500000) * 0.20;
+                    if (taxableAfterExemption > 750000) tax += (taxableAfterExemption - 750000) * 0.30;
+                }
+            }
+            
+            // Add health and education cess
+            tax = tax * 1.04;
+            
+            return tax;
+        }
+        
+        function updateChart(takeHome, incomeTax, epf, esi, pt) {
+            const ctx = document.getElementById('salaryChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            const deductions = [];
+            const labels = [];
+            const colors = [];
+            
+            labels.push('Take Home');
+            deductions.push(Math.round(takeHome));
+            colors.push('#16a34a');
+            
+            if (incomeTax > 0) {
+                labels.push('Income Tax');
+                deductions.push(Math.round(incomeTax));
+                colors.push('#dc2626');
+            }
+            
+            if (epf > 0) {
+                labels.push('EPF');
+                deductions.push(Math.round(epf));
+                colors.push('#0f766e');
+            }
+            
+            if (esi > 0) {
+                labels.push('ESI');
+                deductions.push(Math.round(esi));
+                colors.push('#d97706');
+            }
+            
+            if (pt > 0) {
+                labels.push('Professional Tax');
+                deductions.push(Math.round(pt));
+                colors.push('#0f766e');
+            }
+            
+            chartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: deductions,
+                        backgroundColor: colors,
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#0f172a',
+                                padding: 15,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${label}: ₹${value.toLocaleString('en-IN')} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function printResults() {
+            window.print();
+        }
+        
+        // Calculate on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateSalary();
+            
+            // Auto-calculate on input change
+            ['salaryAmount', 'age', 'taxRegime', 'basicPercent', 'hraPercent', 'otherAllowances'].forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateSalary);
+                document.getElementById(id).addEventListener('change', calculateSalary);
+            });
+            
+            // Auto-calculate on checkbox change
+            ['includeEPF', 'includeESI', 'includePT'].forEach(id => {
+                document.getElementById(id).addEventListener('change', calculateSalary);
+            });
+        });
+    </script>
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
