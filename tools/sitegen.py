@@ -26,6 +26,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -48,7 +49,7 @@ CATEGORIES = [
             ("car-loan.html", "Car Loan EMI", "Work out the EMI and interest on a new or used car loan.", False),
             ("two-wheeler-loan.html", "Two-Wheeler Loan EMI", "EMI and interest for bike and scooter loans.", False),
             ("lap-loan.html", "Loan Against Property", "EMI and repayment schedule for LAP loans.", False),
-            ("repo-rate-impact.html", "Repo Rate Impact", "How a repo rate change moves your home loan EMI or tenure.", False),
+            ("repo-rate-impact.html", "Repo Rate Impact", "How a repo rate change moves your home loan EMI or tenure.", True),
         ],
     },
     {
@@ -98,6 +99,12 @@ CATEGORIES = [
         ],
     },
 ]
+
+# Extra search words for a calculator card (matched by the search box, not shown)
+SEARCH_KEYWORDS = {
+    "repo-rate-impact.html": "rbi mpc policy rate hike cut increase decrease interest rate change "
+                             "floating rate ebr eblr mclr home loan tenure extension",
+}
 
 # Non-calculator pages: path -> (title, breadcrumb parent title or None)
 OTHER_PAGES = {
@@ -321,7 +328,7 @@ def render_catalog():
     sections = []
     for cat in CATEGORIES:
         cards = "\n".join(
-            f"""                <a class="tool-card" href="{calc_url(cat['id'], f)}" data-search="{html.escape((name + ' ' + desc + ' ' + cat['name']).lower())}">
+            f"""                <a class="tool-card" href="{calc_url(cat['id'], f)}" data-search="{html.escape((name + ' ' + desc + ' ' + cat['name'] + ' ' + SEARCH_KEYWORDS.get(f, '')).strip().lower())}">
                     <span class="tool-card-title">{html.escape(name)}</span>
                     <span class="tool-card-desc">{html.escape(desc)}</span>
                     {icon('arrow', 'icon icon-sm tool-card-arrow')}
@@ -382,8 +389,22 @@ def sync_page(path):
     return full, text, new
 
 
-def render_sitemap():
+def last_modified(path):
+    """Date the page last changed: today if it has uncommitted edits, else its last commit date."""
     today = datetime.date.today().isoformat()
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", path], cwd=ROOT,
+                               capture_output=True, text=True, check=True).stdout.strip()
+        if dirty:
+            return today
+        date = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path], cwd=ROOT,
+                              capture_output=True, text=True, check=True).stdout.strip()
+        return date or today
+    except (OSError, subprocess.CalledProcessError):
+        return today
+
+
+def render_sitemap():
     entries = []
     for path in page_paths():
         if path == "404.html":
@@ -394,7 +415,7 @@ def render_sitemap():
             priority, freq = "0.3", "yearly"
         entries.append(f"""  <url>
     <loc>{SITE}{url_for(path)}</loc>
-    <lastmod>{today}</lastmod>
+    <lastmod>{last_modified(path)}</lastmod>
     <changefreq>{freq}</changefreq>
     <priority>{priority}</priority>
   </url>""")
@@ -431,9 +452,12 @@ def main():
 
     sitemap = os.path.join(ROOT, "sitemap.xml")
     old = open(sitemap, encoding="utf-8").read() if os.path.exists(sitemap) else ""
-    # Ignore lastmod-only differences so --check stays stable day to day.
-    if re.sub(r"<lastmod>.*?</lastmod>", "", old) != re.sub(r"<lastmod>.*?</lastmod>", "", render_sitemap()):
-        write(sitemap, old, render_sitemap())
+    new_sitemap = render_sitemap()
+    # --check ignores lastmod-only differences so it stays stable day to day;
+    # a normal run refreshes the dates.
+    strip = lambda t: re.sub(r"<lastmod>.*?</lastmod>", "", t)
+    if strip(old) != strip(new_sitemap) or (not check and old != new_sitemap):
+        write(sitemap, old, new_sitemap)
 
     redir_dir = os.path.join(ROOT, "_redirects")
     os.makedirs(redir_dir, exist_ok=True)
