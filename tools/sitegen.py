@@ -192,6 +192,7 @@ OTHER_PAGES = {
     "guides/interest-rates.html": "Latest Interest Rates",
     "legal/privacy-policy.html": "Privacy Policy",
     "legal/aws-credential-bridge-privacy-policy.html": "AWS Credential Bridge Privacy Policy",
+    "legal/chatshield-privacy-policy.html": "ChatShield Privacy Policy",
     "404.html": "Page not found",
 }
 

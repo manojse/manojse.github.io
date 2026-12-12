@@ -11,25 +11,25 @@
         gtag('config', 'G-K7KZY0CS6R');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChatShield: Privacy Blur &amp; Quick Chat — Chrome Extension for WhatsApp Web</title>
-    <meta name="description" content="ChatShield blurs messages, names and photos on WhatsApp Web so nobody can read over your shoulder, and opens chats by phone number without saving a contact. Free, private, no account.">
+    <title>ChatShield: Privacy Blur, Quick Replies &amp; Tasks — Chrome Extension for WhatsApp Web</title>
+    <meta name="description" content="ChatShield blurs messages, names and photos on WhatsApp Web, hides the whole screen with one key, adds / quick replies and turns messages into tasks with reminders. Free, private, no account.">
     <meta name="google-adsense-account" content="ca-pub-3029851571351657">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://skrollmates.com/extensions/whatsapp-extension.html">
-    <meta property="og:title" content="ChatShield: Privacy Blur & Quick Chat">
-    <meta property="og:description" content="Blur messages, names and photos on WhatsApp Web, and open chats by phone number. Free Chrome extension — nothing leaves your device.">
+    <meta property="og:title" content="ChatShield: Privacy Blur, Quick Replies & Tasks">
+    <meta property="og:description" content="Privacy blur, a panic key, / quick replies and message-to-task with reminders for WhatsApp Web. Free Chrome extension — nothing leaves your device.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://skrollmates.com/extensions/whatsapp-extension.html">
     <meta property="og:image" content="https://skrollmates.com/assets/images/extensions/chatshield-promo.webp">
     <meta property="og:image:width" content="1400">
     <meta property="og:image:height" content="560">
-    <meta property="og:image:alt" content="ChatShield: Privacy Blur & Quick Chat">
+    <meta property="og:image:alt" content="ChatShield: Privacy Blur, Quick Replies & Tasks">
     <meta property="og:site_name" content="Skrollmates">
     <meta property="og:locale" content="en_IN">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@skrollmates">
-    <meta name="twitter:title" content="ChatShield: Privacy Blur & Quick Chat">
-    <meta name="twitter:description" content="Blur messages, names and photos on WhatsApp Web, and open chats by phone number. Free and private.">
+    <meta name="twitter:title" content="ChatShield: Privacy Blur, Quick Replies & Tasks">
+    <meta name="twitter:description" content="Privacy blur, a panic key, / quick replies and message-to-task for WhatsApp Web. Free and private.">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3029851571351657"
         crossorigin="anonymous"></script>
     <!-- site-head:start -->
@@ -47,12 +47,13 @@
     {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
-        "name": "ChatShield: Privacy Blur & Quick Chat",
-        "softwareVersion": "3.1.0",
+        "name": "ChatShield: Privacy Blur, Quick Replies & Tasks",
+        "softwareVersion": "3.3.0",
         "operatingSystem": "Chrome",
         "applicationCategory": "BrowserApplication",
         "applicationSubCategory": "Privacy & Security",
-        "description": "Blur messages, names and photos on WhatsApp Web, and open chats by phone number. Not affiliated with WhatsApp or Meta.",
+        "description": "Privacy blur, quick chat by number, / quick replies and message-to-task for WhatsApp Web. Not affiliated with WhatsApp or Meta.",
+        "featureList": ["Privacy blur for messages, previews, photos, names and media", "Panic key (Alt+X) hides the whole screen", "Quick replies with / shortcuts", "Save any message as a task", "Task panel with reminders and desktop notifications", "Quick chat by phone number"],
         "url": "https://skrollmates.com/extensions/whatsapp-extension.html",
         "downloadUrl": "https://chromewebstore.google.com/detail/whatsapp-chatshield-and-q/jikakmgcoakpdfeefigdhdlgndplcdkm",
         "image": "https://skrollmates.com/assets/images/extensions/chatshield-icon.webp",
@@ -186,6 +187,19 @@
         .steps strong { display: block; color: var(--ink); margin-bottom: 4px; }
         .steps span { color: var(--muted); font-size: 0.95rem; }
 
+        a.feature { display: block; color: inherit; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
+        a.feature:hover { border-color: var(--brand-100); box-shadow: var(--shadow-md); }
+        .new-pill {
+            display: inline-block; margin-bottom: 10px; padding: 2px 10px;
+            border-radius: 999px; background: var(--brand); color: #fff;
+            font-size: 0.75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        }
+        kbd {
+            display: inline-block; padding: 1px 7px; border: 1px solid var(--border-strong); border-bottom-width: 2px;
+            border-radius: 6px; background: var(--surface); font-family: inherit; font-size: 0.85em; font-weight: 600; line-height: 1.4; color: var(--ink);
+        }
+        .split[id] { scroll-margin-top: 90px; }
+
         .disclaimer {
             margin-top: 40px;
             padding-top: 20px;
@@ -302,10 +316,10 @@
         <!-- breadcrumb:end -->
                     <div class="ext-badge">
                         <img src="/assets/images/extensions/chatshield-icon.webp" alt="" width="56" height="56">
-                        <div><strong>ChatShield for Chrome</strong><span>Free extension for WhatsApp Web · by Skrollmates</span></div>
+                        <div><strong>ChatShield for Chrome</strong><span>Free extension for WhatsApp Web · by Skrollmates · v3.3.0</span></div>
                     </div>
-                    <h1>Keep your chats private on screen <span>ChatShield: Privacy Blur &amp; Quick Chat</span></h1>
-                    <p class="lead">Blur messages, names and photos on WhatsApp Web so nobody can read over your shoulder — and message any number without saving it as a contact.</p>
+                    <h1>Keep your chats private and organised <span>ChatShield: Privacy Blur, Quick Replies &amp; Tasks</span></h1>
+                    <p class="lead">Blur messages, names and photos on WhatsApp Web so nobody can read over your shoulder. Reply with / shortcuts, turn messages into tasks with reminders, and hide everything with one key.</p>
                     <div class="ext-actions">
                         <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/whatsapp-chatshield-and-q/jikakmgcoakpdfeefigdhdlgndplcdkm" target="_blank" rel="noopener">Add to Chrome — it’s free</a>
                         <a class="btn btn-secondary btn-lg" href="#how-it-works">How it works</a>
@@ -313,16 +327,17 @@
                     <div class="ext-meta">
                         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Nothing leaves your device</span>
                         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account needed</span>
-                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Light &amp; dark mode</span>
+                        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Never sends messages for you</span>
                     </div>
                 </div>
 
                 <div>
                     <div class="gallery" id="gallery" tabindex="0" aria-label="ChatShield screenshots">
-                        <img src="/assets/images/extensions/chatshield-1-overview.webp" alt="ChatShield popup with privacy blur toggles next to a blurred WhatsApp Web chat list" width="1280" height="800">
-                        <img src="/assets/images/extensions/chatshield-2-hover-reveal.webp" alt="Hovering over a blurred message reveals only that message" width="1280" height="800" loading="lazy">
-                        <img src="/assets/images/extensions/chatshield-3-quick-chat.webp" alt="Quick chat: pick a country code, type a number and press Enter" width="1280" height="800" loading="lazy">
-                        <img src="/assets/images/extensions/chatshield-4-private.webp" alt="ChatShield in dark mode: nothing leaves your device, no account needed" width="1280" height="800" loading="lazy">
+                        <img src="/assets/images/extensions/chatshield-1-overview.webp" alt="ChatShield popup with Shield, Tasks and Quick replies tabs next to a blurred WhatsApp Web chat list" width="1280" height="800">
+                        <img src="/assets/images/extensions/chatshield-5-quick-replies.webp" alt="Typing / in a chat opens a menu of saved quick replies" width="1280" height="800" loading="lazy">
+                        <img src="/assets/images/extensions/chatshield-6-message-to-task.webp" alt="Hovering a group message shows a + Task button that saves it as a to-do" width="1280" height="800" loading="lazy">
+                        <img src="/assets/images/extensions/chatshield-7-task-panel-reminders.webp" alt="Task panel beside the chat with reminder times and a desktop notification" width="1280" height="800" loading="lazy">
+                        <img src="/assets/images/extensions/chatshield-8-panic-key.webp" alt="Pressing Alt+X blurs the whole WhatsApp Web screen" width="1280" height="800" loading="lazy">
                     </div>
                     <div class="gallery-dots" id="galleryDots"></div>
                 </div>
@@ -330,6 +345,35 @@
         </section>
 
         <section class="section">
+            <div class="container">
+                <h2>What’s new in 3.3.0</h2>
+                <p class="lead">ChatShield now helps you keep up with your chats, not just hide them.</p>
+                <div class="feature-grid">
+                    <a class="feature" href="#panic-key">
+                        <span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m1 1 22 22"/></svg></span>
+                        <h3>Panic key</h3>
+                        <p>Alt + X blurs the whole chat screen in one press.</p>
+                    </a>
+                    <a class="feature" href="#quick-replies">
+                        <span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="m10 7-2 6"/></svg></span>
+                        <h3>Quick replies</h3>
+                        <p>Type / in any chat to insert a saved reply.</p>
+                    </a>
+                    <a class="feature" href="#tasks">
+                        <span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg></span>
+                        <h3>Message to task</h3>
+                        <p>Save any message as a to-do with + Task.</p>
+                    </a>
+                    <a class="feature" href="#reminders">
+                        <span class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6M22 6l-3-3"/></svg></span>
+                        <h3>Task panel &amp; reminders</h3>
+                        <p>Tasks beside your chats, with desktop notifications.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 0;">
             <div class="container">
                 <h2>You choose what to hide</h2>
                 <p class="lead">Turn each blur on or off, and set the strength for all of them with one slider.</p>
@@ -373,6 +417,63 @@
                     <img src="/assets/images/extensions/chatshield-2-hover-reveal.webp" alt="Only the hovered message is visible; the rest of the chat stays blurred" width="1280" height="800" loading="lazy">
                 </div>
 
+                <div class="split split-reverse" id="panic-key">
+                    <img src="/assets/images/extensions/chatshield-8-panic-key.webp" alt="WhatsApp Web fully blurred with a Hidden by ChatShield card and a Show button" width="1280" height="800" loading="lazy">
+                    <div>
+                        <span class="new-pill">New</span>
+                        <h2>One key hides everything</h2>
+                        <p class="lead">Someone walks up behind you? Press <kbd>Alt</kbd> + <kbd>X</kbd> and the whole chat screen blurs instantly. Press it again, or click Show, to bring it back.</p>
+                        <ul class="checks">
+                            <li>Works in every open WhatsApp Web tab, and stays on after a reload</li>
+                            <li>Blocks clicks and typing while the screen is hidden</li>
+                            <li>Change the shortcut at <code>chrome://extensions/shortcuts</code>, or click Hide now in the popup</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="split" id="quick-replies">
+                    <div>
+                        <span class="new-pill">New</span>
+                        <h2>Type / and reply in seconds</h2>
+                        <p class="lead">Save the answers you send every day. In any chat, type / and pick a reply with the arrow keys and Enter, or click it.</p>
+                        <ul class="checks">
+                            <li><code>{name}</code> fills in the contact’s first name, <code>{date}</code> today’s date</li>
+                            <li>Add, edit and delete replies in the Quick replies tab of the popup</li>
+                            <li>The reply is only placed in the message box. ChatShield never sends anything for you</li>
+                        </ul>
+                    </div>
+                    <img src="/assets/images/extensions/chatshield-5-quick-replies.webp" alt="A quick replies menu listing /shipped, /bank and /thanks above the message box" width="1280" height="800" loading="lazy">
+                </div>
+
+                <div class="split split-reverse" id="tasks">
+                    <img src="/assets/images/extensions/chatshield-6-message-to-task.webp" alt="A + Task button on a group message, with saved messages marked Task and Done" width="1280" height="800" loading="lazy">
+                    <div>
+                        <span class="new-pill">New</span>
+                        <h2>Turn any message into a to-do</h2>
+                        <p class="lead">Hover over a message and click + Task. Requests buried in busy groups never get lost again.</p>
+                        <ul class="checks">
+                            <li>Each task remembers the chat or group and who asked</li>
+                            <li>Messages you’ve already saved are marked, so you don’t add them twice</li>
+                            <li>Click a task to jump straight to that chat and message</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="split" id="reminders">
+                    <div>
+                        <span class="new-pill">New</span>
+                        <h2>Your tasks, right beside your chats</h2>
+                        <p class="lead">Open the task panel on the right of WhatsApp Web, set a reminder, and get a desktop notification when it’s due.</p>
+                        <ul class="checks">
+                            <li>Show all tasks, or only the ones from the chat you have open</li>
+                            <li>Remind me in 1 hour, this evening, tomorrow morning or any time you pick</li>
+                            <li>Click the notification to open the chat</li>
+                            <li>The toolbar icon shows how many tasks are still open</li>
+                        </ul>
+                    </div>
+                    <img src="/assets/images/extensions/chatshield-7-task-panel-reminders.webp" alt="Task panel with three tasks, reminder presets and a desktop notification for a due task" width="1280" height="800" loading="lazy">
+                </div>
+
                 <div class="split split-reverse">
                     <img src="/assets/images/extensions/chatshield-3-quick-chat.webp" alt="ChatShield quick chat with a country code picker and phone number field" width="1280" height="800" loading="lazy">
                     <div>
@@ -395,19 +496,32 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="split">
-                    <div>
-                        <h2>Private by design</h2>
-                        <ul class="checks">
-                            <li><strong>Nothing leaves your device.</strong> No servers, no analytics, no tracking. Settings are saved locally in your browser.</li>
-                            <li><strong>No account needed.</strong> Install it and it works. Nothing to sign up for.</li>
-                            <li><strong>Minimal permissions.</strong> ChatShield only runs on web.whatsapp.com.</li>
-                            <li><strong>Light or dark.</strong> The popup follows your system theme.</li>
-                        </ul>
+        <section class="section" id="privacy" style="padding-top: 0;">
+            <div class="container">
+                <h2>Private by design</h2>
+                <p class="lead">Your messages, tasks and replies never leave your computer.</p>
+                <div class="feature-grid">
+                    <div class="feature">
+                        <h3>Nothing leaves your device</h3>
+                        <p>Settings, quick replies and tasks are saved only in your browser’s local storage. No servers, no analytics, no tracking.</p>
                     </div>
-                    <img src="/assets/images/extensions/chatshield-4-private.webp" alt="ChatShield popup in dark mode" width="1280" height="800" loading="lazy">
+                    <div class="feature">
+                        <h3>No account needed</h3>
+                        <p>Install it and it works. Nothing to sign up for.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Never sends for you</h3>
+                        <p>No automatic or bulk messages. Quick replies only fill the message box; you press send.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Only on WhatsApp Web</h3>
+                        <p>ChatShield runs on web.whatsapp.com and nowhere else. It uses storage, alarms and notifications only for your settings and reminders.</p>
+                    </div>
                 </div>
+                <p style="margin-top: 20px;">Read the full <a href="/legal/chatshield-privacy-policy.html">ChatShield privacy policy</a>.</p>
             </div>
         </section>
 
@@ -417,9 +531,10 @@
                 <ol class="steps">
                     <li><strong>Install</strong><span>Add ChatShield from the <a href="https://chromewebstore.google.com/detail/whatsapp-chatshield-and-q/jikakmgcoakpdfeefigdhdlgndplcdkm" target="_blank" rel="noopener">Chrome Web Store</a>. It’s free.</span></li>
                     <li><strong>Open WhatsApp Web</strong><span>Go to web.whatsapp.com and click the ChatShield icon in your toolbar.</span></li>
-                    <li><strong>Choose what to blur</strong><span>Switch on messages, previews, photos, names or media, and set the strength.</span></li>
-                    <li><strong>Hover to read</strong><span>Point at anything blurred to see it. If a change doesn’t apply, reload WhatsApp Web.</span></li>
+                    <li><strong>Choose what to blur</strong><span>On the Shield tab, switch on messages, previews, photos, names or media, and set the strength.</span></li>
+                    <li><strong>Save replies and tasks</strong><span>Add quick replies in the popup, type / in a chat to use them, and click + Task on any message.</span></li>
                 </ol>
+                <p style="margin-top: 16px; color: var(--muted);">If a change doesn’t apply, reload WhatsApp Web. Already installed? Chrome updates ChatShield automatically, and your blur settings are kept.</p>
 
                 <p class="disclaimer">ChatShield is an independent extension and is not affiliated with, endorsed by, or sponsored by WhatsApp LLC or Meta Platforms, Inc. WhatsApp is a trademark of WhatsApp LLC.</p>
             </div>

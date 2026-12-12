@@ -1,6 +1,6 @@
 # Skrollmates.com
 
-Free financial calculators for India, plus the page for the ChatShield: Privacy Blur & Quick Chat Chrome extension.
+Free financial calculators for India, plus the page for the ChatShield: Privacy Blur, Quick Replies & Tasks Chrome extension.
 The site is static HTML (no build step) hosted on Cloudflare at https://skrollmates.com.
 
 ## Folder structure
@@ -20,7 +20,7 @@ The site is static HTML (no build step) hosted on Cloudflare at https://skrollma
 │   └── tools/                  IFSC code finder, currency converter (live data)
 ├── extensions/                 ChatShield extension page
 ├── guides/                     Repo rate guide, latest interest rates
-├── legal/                      Privacy policy
+├── legal/                      Site privacy policy and per-extension privacy policies
 ├── assets/
 │   ├── css/
 │   │   ├── main.css            Design tokens, header, footer, home, shared UI (every page)
