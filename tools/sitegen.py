@@ -501,6 +501,8 @@ def sync_page(path):
         new = replace_block(new, "breadcrumb", render_breadcrumb(path))
     new = replace_block(new, "catalog", render_catalog())
     new = replace_block(new, "popular", render_popular())
+    if path == "404.html":
+        new = replace_block(new, "legacy-redirects", render_legacy_script())
     related = render_related(path)
     if related:
         if "<!-- related:start -->" not in new:
@@ -563,6 +565,21 @@ def render_redirects():
                 lines.append(f"{folder.rstrip('/')} {folder} 301")
             lines.append(f"{folder} /{path} 200")
     return "\n".join(lines) + "\n"
+
+
+def render_legacy_script():
+    """Old root URL -> new URL map for 404.html. GitHub Pages ignores
+    _redirects, so the 404 page sends visitors on old links to the new page."""
+    table = {"/" + old: new for old, new in sorted(legacy_redirects().items())}
+    return f"""<!-- legacy-redirects:start -->
+    <script>
+        (function () {{
+            var moved = {json.dumps(table, indent=12)[:-1]}        }};
+            var to = moved[location.pathname];
+            if (to) location.replace(to + location.search + location.hash);
+        }})();
+    </script>
+    <!-- legacy-redirects:end -->"""
 
 
 def main():
